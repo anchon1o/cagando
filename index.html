@@ -333,6 +333,10 @@ body.modo-advento .grella, body.modo-advento footer{display:none}
 .ver-todo{display:block; margin:6px auto 0; font-size:12px; opacity:.55}
 .portas > li{min-width:0}
 .aberta .tapa{pointer-events:none}
+/* marca de dobrado na bisagra ao abrir */
+.ventá.aberta::after{content:""; position:absolute; z-index:3; left:-3px; top:3px; bottom:3px; width:6px; border-radius:3px; pointer-events:none;
+  background:linear-gradient(90deg, #B8920F 0 35%, #FFE680 55%, #D9B11C 100%); box-shadow:0 0 2px rgba(0,0,0,.25); animation:dobra .5s .25s both}
+@keyframes dobra{from{opacity:0; transform:scaleY(.6)} to{opacity:1; transform:none}}
 .asa{position:absolute; z-index:3; top:0; bottom:0; left:-40%; width:40%; cursor:pointer; background:none; border:0; padding:0}
 
 .portas > li{position:relative}
