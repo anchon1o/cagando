@@ -351,6 +351,10 @@ html.adv .boton-rankings{visibility:hidden; pointer-events:none}
 body.modo-advento .boton-rankings{visibility:hidden; pointer-events:none}
 @media (prefers-reduced-motion:reduce){ .taboleiro::before, .hoxe .tapa{animation:none} .tapa{transition:none} }
 
+.visitas{margin:26px auto 0; width:max-content; max-width:100%; font-size:14px; font-weight:700; color:#000; background:#fff;
+  border:2px solid #000; border-radius:999px; padding:5px 14px; box-shadow:3px 3px 0 #000; font-variant-numeric:tabular-nums}
+.visitas[hidden]{display:none}
+.visitas span{font-weight:600; opacity:.6}
 footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center}
 .restaurar{font:inherit; font-size:14px; color:inherit; background:none; border:none; padding:0; text-decoration:underline; cursor:pointer}
 .restaurar[hidden]{display:none}
@@ -389,6 +393,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
       <p class="advento-axuda">Un xogo novo cada día ata o 24. Toca a tapa dunha portiña aberta para pechala. Abrir unha antes de tempo custa unha chocolatina 🍫: consíguea compartindo o calendario.</p>
     </section>
     <ul class="grella" id="grella"></ul>
+    <p class="visitas" id="visitas" hidden></p>
   </main>
 
   <footer>
@@ -1333,6 +1338,28 @@ async function dataReal(){
       }
     } catch(e){}
   }
+})();
+
+/* ---------- Contador de visitas (Supabase xogos: táboa cag_visitas) ----------
+   Conta unha visita por navegador e día; o resto de veces só le o número. */
+(async function contador(){
+  const el = document.getElementById('visitas');
+  const dia = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+  const K = 'cagando-visita-' + dia;
+  let xa = false; try { xa = localStorage.getItem(K) === '1'; } catch(e){}
+  try {
+    const CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+    const r = await fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_visita', {
+      method:'POST', headers:{'apikey':CHAVE, 'Authorization':'Bearer '+CHAVE, 'Content-Type':'application/json'},
+      body: JSON.stringify({sumar: !xa})
+    });
+    if (!r.ok) return;
+    const v = await r.json();
+    if (!xa) try { localStorage.setItem(K, '1'); } catch(e){}
+    const n = x => String(Math.round(Number(x) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    el.innerHTML = `👀 ${n(v.total)} visitas <span>· ${n(v.hoxe)} hoxe</span>`;
+    el.hidden = false;
+  } catch(e){}
 })();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
