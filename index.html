@@ -370,6 +370,8 @@ body.modo-advento .boton-rankings{visibility:hidden; pointer-events:none}
 .visitas{margin:26px auto 0; width:max-content; max-width:100%; font-size:14px; font-weight:700; color:#000; background:#fff;
   border:2px solid #000; border-radius:999px; padding:5px 14px; box-shadow:3px 3px 0 #000; font-variant-numeric:tabular-nums}
 .visitas[hidden]{display:none}
+a.visitas{display:block;text-decoration:none;cursor:pointer}
+a.visitas::after{content:" 📈"}
 .visitas span{font-weight:600; opacity:.6}
 footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8px 16px; flex-wrap:wrap; align-items:center}
 .restaurar{font:inherit; font-size:14px; color:inherit; background:none; border:none; padding:0; text-decoration:underline; cursor:pointer}
@@ -409,7 +411,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
       <p class="advento-axuda">Un xogo novo cada día ata o 24. Toca a tapa dunha portiña aberta para pechala. Abrir unha antes de tempo custa unha chocolatina 🍫: consíguea compartindo o calendario.</p>
     </section>
     <ul class="grella" id="grella"></ul>
-    <p class="visitas" id="visitas" hidden></p>
+    <a class="visitas" id="visitas" href="/stats.html" title="Ver estatísticas" hidden></a>
   </main>
 
   <footer>
