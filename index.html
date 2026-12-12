@@ -1152,12 +1152,7 @@ document.getElementById('abrir-rankings').hidden = !APPS.some(a => a.ranking);
    Para cambiar o reparto, edita a lista ADVENTO (día 1 = primeiro).
    Para probalo outro día: engade ?advento=12-05 ao enderezo.
    ========================================================= */
-const ADVENTO = [
-  "Imperdible","Pipas!","Refran\u00ADkenstein","Ferralla","Baralla","Calcetín",
-  "Conver\u00ADxencia","Dicotomías","Xaque á meta","Gachapaint","Larpeiras","Concellos",
-  "En bólas!","Invasons","Especula","División Imposible","ToupaFC","Avión de papel",
-  "Rucurrú!","Cadáver exquisito","A chave","Penaltito","Opera Time","Chis!"
-];
+const ADVENTO = ["Imperdible","Pipas!","Refran\u00ADkenstein","Ferralla","Baralla","Calcetín","Conver\u00ADxencia","Dicotomías","Xaque á meta","Gachapaint","Larpeiras","Concellos","En bólas!","Penaltito","Especula","División Imposible","ToupaFC","Avión de papel","Rucurrú!","Cadáver exquisito","A chave","Kartografía","Marcotráfico","50 cuentos"];
 /* en orde do 1 ao 24, todas iguais (4×6 en vertical, 6×4 en horizontal) */
 const DISPOSICION = Array.from({length:24}, (_, i) => i + 1);
 const CORES_PORTA = ['#E0312B','#2E8B57','#F28C28','#1E5BB8','#8E44AD','#169C8F'];

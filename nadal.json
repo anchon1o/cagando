@@ -1,0 +1,19 @@
+{
+  "nota": "Plan de Nadal a Reis (decidido o 12/12/2026). Aínda non se aplica na web.",
+  "arbore_25": [["Chamuscón",5],["Futbolas",5],["Mandato",10],["Roles Ocultos",10],["Laberintoff",15]],
+  "dias": {
+    "12-26": ["Xadrez","Ese bicho son eu"],
+    "12-27": ["Epostracismo","Queixo Rodante"],
+    "12-28": ["INOCENTADA"],
+    "12-29": ["SATB","Opera Time"],
+    "12-30": ["Invasons","Oído Fino"],
+    "12-31": ["Badaladas"],
+    "01-01": ["Chis!","In bocca al lupo"],
+    "01-02": ["ImproApp","Escaleta"],
+    "01-03": ["Matamiolos","Libro de heroes"],
+    "01-04": ["Particol","Rastral"],
+    "01-05": ["Tazos"]
+  },
+  "reis_06": {"ouro": ["Xogun","Forxa"], "incenso": ["Acordarche","Gymstrument","¡Prevenidas!"], "mirra": ["Mirra"]},
+  "sen_dia": ["O meu caos"]
+}
