@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="gl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trineo Turbo 🛷</title>
+<meta property="og:title" content="Trineo Turbo 🛷 · cagando">
+<meta property="og:description" content="Ninguén chegou ao récord mundial. Atréveste?">
+<meta name="theme-color" content="#0B1430">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0B1430;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:900;text-shadow:2px 2px 0 #000}
+.hud .pts{font-size:30px;letter-spacing:-1px}.hud .rec{font-size:12px;opacity:.9;text-align:right}.hud .rec b{display:block;font-size:16px;color:#F5D23A}
+.vidas{font-size:20px;margin-top:2px}
+.barra{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 62px);height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;pointer-events:none}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F5D23A,#E0312B);border-radius:9px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 84px);transform:translateX(-50%) scale(.6);opacity:0;background:#fff;color:#111;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;padding:7px 14px;font-weight:900;font-size:15px;white-space:nowrap;transition:all .25s cubic-bezier(.3,1.6,.6,1);pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:translateX(-50%) scale(1)}
+.capa{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,10,30,.72);z-index:10;overflow:auto}
+.capa.on{display:flex}
+.caixa{width:100%;max-width:380px;background:#FFF8E6;color:#111;border:4px solid #000;border-radius:22px;box-shadow:7px 7px 0 #000;padding:18px;text-align:center}
+.titulo{font-size:44px;font-weight:900;letter-spacing:-2px;line-height:.9;color:#E0312B;text-shadow:3px 3px 0 #000;-webkit-text-stroke:1.5px #000}
+.titulo span{color:#F5D23A}
+.caixa p{font-weight:650;margin:8px 0}
+.caixa input{font:inherit;font-weight:800;font-size:18px;width:100%;padding:10px 12px;border:3px solid #000;border-radius:12px;margin:6px 0;text-align:center}
+.btn{font:inherit;font-weight:900;font-size:20px;border:3px solid #000;background:#E0312B;color:#fff;border-radius:99px;padding:12px 22px;box-shadow:4px 4px 0 #000;cursor:pointer;width:100%;margin-top:8px}
+.btn.am{background:#F5D23A;color:#111}.btn.br{background:#fff;color:#111}.btn.ve{background:#25D366;color:#fff}
+.opcs{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.opcs button{width:52px;height:52px;border-radius:14px;border:3px solid #000;background:#fff;font-size:26px;cursor:pointer}
+.opcs button[aria-pressed=true]{outline:4px solid #E0312B;transform:scale(1.08)}
+.pequeno{font-size:12px;opacity:.7}
+.mini{display:flex;justify-content:space-between;font-size:13px;font-weight:800;padding:4px 2px;border-bottom:1px dashed #0003}
+.inocente{font-size:40px;font-weight:900;line-height:.95;color:#E0312B;text-shadow:3px 3px 0 #000;-webkit-text-stroke:1.5px #000;animation:boing .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes boing{from{transform:scale(.2) rotate(-12deg)}to{transform:none}}
+.monicreque{font-size:70px;line-height:1;animation:balanza 1.2s ease-in-out infinite alternate;display:inline-block}
+@keyframes balanza{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.tempo{font-size:34px;font-weight:900;color:#111}
+.ranking{margin-top:10px;text-align:left;max-height:160px;overflow:auto}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud" hidden><div><div class="pts" id="pts">0</div><div class="vidas" id="vidas">❤️❤️❤️</div></div><div class="rec">RÉCORD MUNDIAL<b id="rec">—</b><span id="recn"></span></div></div>
+<div class="barra" id="barraR" hidden><i id="barraI"></i></div>
+<div class="toast" id="toast"></div>
+
+<!-- portada -->
+<div class="capa on" id="cPortada"><div class="caixa">
+  <div class="titulo">TRINEO<br><span>TURBO</span></div>
+  <p id="convite">Ninguén chegou ao récord mundial.<br>Atréveste?</p>
+  <p class="pequeno" style="margin-bottom:0">Escolle o teu Papá Noel</p>
+  <div class="opcs" id="oPN"><button data-v="🎅" aria-pressed="true">🎅</button><button data-v="🤶">🤶</button><button data-v="🧑‍🎄">🧑‍🎄</button><button data-v="🦹">🦹</button></div>
+  <p class="pequeno" style="margin-bottom:0">E a cor do trineo</p>
+  <div class="opcs" id="oCor"><button data-v="#E0312B" aria-pressed="true" style="background:#E0312B"></button><button data-v="#1FA35B" style="background:#1FA35B"></button><button data-v="#2F6FE0" style="background:#2F6FE0"></button><button data-v="#F5D23A" style="background:#F5D23A"></button></div>
+  <input id="iNome" maxlength="16" placeholder="O teu nome para o ranking" autocomplete="off">
+  <button class="btn" id="bXogar">XOGAR 🛷</button>
+  <p class="pequeno">Arrastra o dedo arriba e abaixo para esquivar. 3 vidas.</p>
+</div></div>
+
+<!-- pausa -->
+<div class="capa" id="cPausa"><div class="caixa"><div class="titulo" style="font-size:34px">PAUSA</div><p>Toca para seguir. Non perdas o ritmo!</p><button class="btn am" id="bSeguir">SEGUIR ▶</button></div></div>
+
+<!-- récord -->
+<div class="capa" id="cRecord"><div class="caixa"><div class="titulo" style="font-size:34px">NOVO RÉCORD<br><span>MUNDIAL!</span></div><p class="tempo" id="rPts"></p><p>Confirma o teu nome para o salón da fama:</p><input id="iNome2" maxlength="16"><button class="btn am" id="bGardar">GARDAR RÉCORD 🏆</button></div></div>
+
+<!-- inocentada -->
+<div class="capa" id="cIno"><div class="caixa">
+  <div class="monicreque">🃏</div>
+  <div class="inocente">INOCENTE,<br>INOCENTE!</div>
+  <p>Levas</p><div class="tempo" id="iTempo"></div>
+  <p>xogando a un xogo <b>que non se pode perder</b>.<br>Apartamos por ti <b id="iApart">0</b> obstáculos 😇</p>
+  <p id="iPeg" style="font-size:18px;font-weight:900"></p>
+  <button class="btn" id="bVinganza">AGORA ÉCHE A TI 😈</button>
+</div></div>
+
+<!-- vinganza -->
+<div class="capa" id="cVin"><div class="caixa">
+  <div class="titulo" style="font-size:32px">A TÚA<br><span>VINGANZA</span></div>
+  <p>Pásallo a quen queiras. Cada minuto que perdan conta para ti no ranking.</p>
+  <button class="btn ve" id="bWA">Enviar por WhatsApp</button>
+  <button class="btn am" id="bComp">Compartir…</button>
+  <button class="btn br" id="bCopiar">Copiar ligazón</button>
+  <p class="pequeno" style="margin-top:10px">🤫 Non o contes: deixa que piquen.</p>
+  <div class="ranking" id="rank"></div>
+  <a href="/" style="display:block;margin-top:10px;font-weight:900;color:#111">← cagar.vercel.app</a>
+</div></div>
+
+<script>
+const SB='https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/', CH='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+const rpc=(f,b)=>fetch(SB+f,{method:'POST',keepalive:true,headers:{apikey:CH,Authorization:'Bearer '+CH,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.ok?r.json().catch(()=>null):null).catch(()=>null);
+const Q=new URLSearchParams(location.search), DE=Q.get('de')||null;
+const LS={get:(k)=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let MEU=LS.get('tri-id'), NOME_DE='';
+if(DE) rpc('tri_info',{p_id:DE}).then(r=>{if(r&&r.nome){NOME_DE=r.nome;convite.innerHTML=`<b>${esc(r.nome)}</b> desafíache: ninguén chegou ao récord mundial.<br>Atréveste?`}});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- opcións ----------
+let PN='🎅', COR='#E0312B';
+for(const [id,set] of [['oPN',v=>PN=v],['oCor',v=>COR=v]]) document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v)};
+iNome.value=LS.get('tri-nome')||'';
+// ---------- son ----------
+let AC=null; const son=(f,d=.08,t='square',v=.05)=>{try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+// ---------- lenzo ----------
+const cv=document.getElementById('cv'), cx=cv.getContext('2d'); let W,H,DPR;
+function axusta(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)} axusta(); addEventListener('resize',axusta);
+const MUNDOS=[{n:'Tellados da cidade',c1:'#0B1430',c2:'#1B2A5A',t:'#2A1B3D'},{n:'O porto',c1:'#06202B',c2:'#11506A',t:'#0E2F3A'},{n:'Praza da catedral',c1:'#1A0F2E',c2:'#4A2A6A',t:'#2A1A3A'},{n:'Neveira',c1:'#2A3A5A',c2:'#7A90B8',t:'#E8EEF8'},{n:'Treboada',c1:'#050508',c2:'#25253A',t:'#151520'},{n:'Aurora boreal',c1:'#03121A',c2:'#0D4A3A',t:'#0A2420'}];
+// ---------- estado ----------
+let S=null;
+function novo(){return {t:0,x:0.26,y:.5,ty:.5,vel:1,pts:0,mult:1,combo:0,vidas:3,obs:[],tell:[],neve:[],xogando:false,ultToque:0,apart:0,toques:0,proxGolpe:95,proxVida:-1,mundo:0,rec:0,ritmo:40,ultRec:-99,ptsAnt:0,recNome:'Breogán',recPaso:0,fin:false,seg0:0,ultEnvio:0,fogos:[]}}
+// récord: calcúlase para que se bata entre os 15 e os 22 minutos
+const FIN=Q.has('proba')?40:(15+Math.random()*7)*60;  // ?proba = versión curta para probar
+const ETAPAS=[.55,.8,1];   // o récord 'cambia de dono' en cada etapa
+function recordAgora(){  // proxecta os puntos ao ritmo actual para que se alcance no momento previsto
+  const tObx=FIN*ETAPAS[S.recPaso], falta=Math.max(4,tObx-S.t);
+  const obx=Math.round((S.pts+S.ritmo*falta*1.04)/100)*100;
+  return S.t<tObx-3?Math.max(S.rec,obx):S.rec;}
+const NOMES=['Breogán','Uxía','Xiana','Brais','Antía','Iago','Noa','Lois','Sabela','Martiño'];
+// ---------- control ----------
+function pos(e){const p=e.touches?e.touches[0]:e;return p.clientY/H}
+let premido=false;
+cv.addEventListener('pointerdown',e=>{premido=true;if(S&&S.xogando){S.ty=pos(e);S.ultToque=S.t;S.toques++}});
+addEventListener('pointermove',e=>{if(S&&S.xogando&&(premido||e.pointerType==='mouse')){S.ty=pos(e);S.ultToque=S.t}});
+addEventListener('pointerup',()=>premido=false);
+// ---------- avisos ----------
+let tT=0; function aviso(t,ms=1800){toast.textContent=t;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('on'),ms)}
+const ANIMOS=['Estás no top 100 mundial! 🌍','Só o 2 % chega aquí','Estás no top 10! 🔥','Que reflexos! ⚡','314 persoas xogando agora','Récord persoal! 🎉','Isto xa é nivel profesional','Nin Rudolph esquiva así 🦌'];
+// ---------- obstáculos ----------
+const TIPOS=['gaivota','foguete','dron','globo','estrela'];
+function crea(){const tipo=TIPOS[Math.floor(Math.random()*Math.min(TIPOS.length,2+S.mundo))];
+ const y=.12+Math.random()*.68; S.obs.push({x:1.1,y,by:y,tipo,f:Math.random()*6,r:tipo==='globo'?.045:.035,pasou:false,desv:0})}
+function golpe(){S.vidas--;son(110,.35,'sawtooth',.12);sacudir=14;aviso(S.vidas===1?'⚠️ ÚLTIMA VIDA!':'Ai! 💥',1400);
+ if(S.vidas===1) S.proxVida=S.t+6+Math.random()*5;}
+let sacudir=0;
+// ---------- bucle ----------
+let ult=0;
+function paso(ts){requestAnimationFrame(paso);const dt=Math.min(.05,(ts-ult)/1000||0);ult=ts;
+ if(!S){debuxa(0);return}
+ if(S.xogando&&!S.fin){
+  S.t+=dt;
+  if(S.t-S.ultToque>4){pausa();}
+  S.vel=1+S.t/140; // vaise acelerando
+  const m=Math.min(MUNDOS.length-1,Math.floor(S.t/150)); if(m!==S.mundo){S.mundo=m;aviso('🌍 '+MUNDOS[m].n,2200);son(660,.3,'triangle',.08)}
+  S.y+=(S.ty-S.y)*Math.min(1,dt*14); S.y=Math.max(.1,Math.min(.82,S.y));
+  // obstáculos
+  if(Math.random()<dt*(1.1+S.t/90)) crea();
+  for(const o of S.obs){o.x-=dt*.42*S.vel; o.f+=dt*3;
+   let yb=o.by+Math.sin(o.f)*.03;
+   // A AXUDA: se vai bater, desvíase coma se voase así
+   const dx=o.x-S.x, dy=yb+o.desv-S.y, lim=o.r+.055;
+   if(dx>-.06&&dx<.32&&Math.abs(dy)<lim+.02){const sg=dy===0?(Math.random()<.5?-1:1):Math.sign(dy);o.desv+=sg*dt*(.9+S.vel*.4);if(!o.contou){o.contou=1;S.apart++}}
+   o.y=yb+o.desv;
+   if(!o.pasou&&o.x<S.x-.03){o.pasou=true;const d=Math.abs(o.y-S.y);
+     if(d<lim+.05){S.combo++;S.mult=Math.min(10,1+Math.floor(S.combo/3));S.pts+=500*S.mult;aviso(['POR UN PELO! +','UF! +','CASE! +','ZAS! +'][S.combo%4]+500*S.mult,900);son(880+S.combo*20,.08,'square',.04)}
+     else S.pts+=50*S.mult;}
+  }
+  S.obs=S.obs.filter(o=>o.x>-.2);
+  S.pts+=Math.floor(dt*(30+S.t*1.6)*S.mult);
+  // sustos guionizados: perdes vidas pero nunca a última
+  if(S.t>S.proxGolpe&&S.vidas>1){golpe();S.proxGolpe=S.t+90+Math.random()*80}
+  if(S.proxVida>0&&S.t>S.proxVida){S.proxVida=-1;S.vidas=Math.min(3,S.vidas+1);S.pts+=1000;aviso('🎁 Agasallo: +1 vida!',1600);son(990,.25,'triangle',.08)}
+  if(Math.random()<dt/25) aviso(ANIMOS[Math.floor(Math.random()*ANIMOS.length)],1700);
+  if(S.combo&&Math.random()<dt/6){S.combo=0;S.mult=1}
+  // récord que se move
+  if(S.t-S.ultRec>6){const r=(S.pts-S.ptsAnt)/Math.max(1,S.t-S.ultRec);S.ritmo=S.ultRec<0?r:S.ritmo*.6+r*.4;S.ptsAnt=S.pts;S.ultRec=S.t;S.rec=recordAgora()}
+  const tObx=FIN*ETAPAS[S.recPaso];
+  if(S.recPaso<2&&S.t>=tObx-2&&S.pts>S.rec*.9){S.recPaso++;S.recNome=NOMES[(S.recPaso*3+Math.floor(Math.random()*3))%NOMES.length];S.ultRec=-99;S.rec=Math.round(S.rec*1.0+S.ritmo*FIN*(ETAPAS[S.recPaso]-ETAPAS[S.recPaso-1]));aviso('⚡ '+S.recNome+' acaba de bater o récord!',2600);son(330,.4,'sawtooth',.06)}
+  if(S.recPaso>=2&&S.t>=FIN-2&&S.pts<S.rec*.98) S.pts+=Math.floor((S.rec-S.pts)*dt*.4); // empurrón final
+  if(S.recPaso>=2&&S.t>=FIN*.95&&S.pts>=S.rec){S.fin=true;recordFinal()}
+  // gardar tempo cada 20 s
+  if(MEU&&S.t-S.ultEnvio>20){S.ultEnvio=S.t;rpc('tri_tempo',{p_id:MEU,p_seg:Math.floor(S.seg0+S.t),p_fin:false})}
+  hudAct();
+ }
+ debuxa(dt);
+}
+function hudAct(){pts.textContent=S.pts.toLocaleString('gl');vidas.textContent='❤️'.repeat(S.vidas)+'🖤'.repeat(3-S.vidas);rec.textContent=S.rec.toLocaleString('gl');recn.textContent=S.recNome;barraI.style.width=Math.min(100,100*S.pts/S.rec)+'%'}
+// ---------- debuxo ----------
+const neve=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,r:1+Math.random()*2.2}));
+const tell=Array.from({length:14},(_,i)=>({x:i/12,h:.12+Math.random()*.1,ch:Math.random()<.6}));
+let fx=0;
+function debuxa(dt){const M=MUNDOS[S?S.mundo:0], v=S&&S.xogando&&!S.fin?S.vel:.3;
+ cx.save(); if(sacudir>0){cx.translate((Math.random()-.5)*sacudir,(Math.random()-.5)*sacudir);sacudir*=.88;if(sacudir<.5)sacudir=0}
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,M.c1);g.addColorStop(1,M.c2);cx.fillStyle=g;cx.fillRect(-20,-20,W+40,H+40);
+ // lúa
+ cx.fillStyle='#FFF6D0';cx.globalAlpha=.9;cx.beginPath();cx.arc(W*.8,H*.14,Math.min(W,H)*.06,0,7);cx.fill();cx.globalAlpha=1;
+ // neve
+ cx.fillStyle='#fff';for(const n of neve){n.y+=n.v*dt;n.x-=dt*.05*v;if(n.y>1)n.y=0;if(n.x<0)n.x=1;cx.globalAlpha=.7;cx.beginPath();cx.arc(n.x*W,n.y*H,n.r,0,7);cx.fill()}cx.globalAlpha=1;
+ // tellados
+ fx=(fx+dt*.12*v)%(1/12);
+ for(let i=0;i<tell.length;i++){const t=tell[i];const x=(i/12-fx)*W;const tw=W/12+1;const top=H*(1-t.h);
+  cx.fillStyle=M.t;cx.fillRect(x,top,tw,H-top);cx.fillStyle='#000';cx.globalAlpha=.25;cx.fillRect(x,top,tw,4);cx.globalAlpha=1;
+  if(t.ch){cx.fillStyle='#7A3A2A';cx.fillRect(x+tw*.3,top-H*.04,tw*.25,H*.04);cx.fillStyle='#F5D23A';cx.globalAlpha=.6;cx.fillRect(x+tw*.55,top+H*.03,tw*.18,H*.025);cx.globalAlpha=1}}
+ if(!S){cx.restore();return}
+ // obstáculos
+ const R=Math.min(W,H);
+ for(const o of S.obs){const X=o.x*W,Y=o.y*H,r=o.r*R*1.6;cx.save();cx.translate(X,Y);
+  if(o.tipo==='gaivota'){cx.strokeStyle='#fff';cx.lineWidth=r*.28;cx.lineCap='round';const a=Math.sin(o.f*3)*.5;cx.beginPath();cx.moveTo(-r,-r*a);cx.quadraticCurveTo(-r*.4,-r*.6,0,0);cx.quadraticCurveTo(r*.4,-r*.6,r,-r*a);cx.stroke();cx.fillStyle='#F5A623';cx.beginPath();cx.arc(0,r*.05,r*.15,0,7);cx.fill()}
+  else if(o.tipo==='foguete'){cx.rotate(-.5);cx.fillStyle='#E0312B';cx.fillRect(-r*.25,-r,r*.5,r*1.6);cx.fillStyle='#fff';cx.beginPath();cx.moveTo(-r*.25,-r);cx.lineTo(0,-r*1.5);cx.lineTo(r*.25,-r);cx.fill();cx.fillStyle='#F5D23A';cx.beginPath();cx.moveTo(-r*.2,r*.6);cx.lineTo(0,r*(1.1+Math.random()*.5));cx.lineTo(r*.2,r*.6);cx.fill()}
+  else if(o.tipo==='dron'){cx.fillStyle='#333';cx.fillRect(-r,-r*.15,r*2,r*.3);cx.fillRect(-r*.35,-r*.35,r*.7,r*.6);cx.fillStyle=(o.f*4|0)%2?'#E0312B':'#25D366';cx.beginPath();cx.arc(0,0,r*.15,0,7);cx.fill();cx.strokeStyle='#aaa';cx.lineWidth=2;cx.beginPath();cx.moveTo(-r*1.3,-r*.3);cx.lineTo(-r*.7,-r*.3);cx.moveTo(r*.7,-r*.3);cx.lineTo(r*1.3,-r*.3);cx.stroke()}
+  else if(o.tipo==='globo'){cx.fillStyle=['#E0312B','#2F6FE0','#F5D23A','#1FA35B'][Math.floor(o.by*10)%4];cx.beginPath();cx.ellipse(0,0,r*.8,r,0,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,r);cx.lineTo(Math.sin(o.f)*4,r*2);cx.stroke()}
+  else {cx.fillStyle='#F5D23A';cx.rotate(o.f);cx.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5,rr=k%2?r*.45:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.fill()}
+  cx.restore()}
+ // trineo
+ const X=S.x*W,Y=S.y*H,s=R*.055,inc=(S.ty-S.y)*2.5;
+ cx.save();cx.translate(X,Y);cx.rotate(Math.max(-.4,Math.min(.4,inc)));
+ cx.fillStyle='#8B5A2B';for(let k=0;k<2;k++){cx.save();cx.translate(s*(1.9+k*.9),-s*.2+Math.sin(S.t*12+k)*2);cx.beginPath();cx.ellipse(0,0,s*.45,s*.25,0,0,7);cx.fill();cx.fillRect(s*.25,-s*.45,s*.15,s*.3);cx.restore()}
+ cx.strokeStyle='#C9A26A';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(s*.9,-s*.1);cx.lineTo(s*1.6,-s*.2);cx.stroke();
+ cx.fillStyle=COR;cx.strokeStyle='#000';cx.lineWidth=3;cx.beginPath();cx.moveTo(-s,-s*.3);cx.lineTo(s*.9,-s*.3);cx.quadraticCurveTo(s*1.1,s*.4,s*.6,s*.5);cx.lineTo(-s,s*.5);cx.closePath();cx.fill();cx.stroke();
+ cx.strokeStyle='#F5D23A';cx.beginPath();cx.moveTo(-s*1.2,s*.75);cx.lineTo(s*1.1,s*.75);cx.quadraticCurveTo(s*1.4,s*.75,s*1.3,s*.45);cx.stroke();
+ cx.font=(s*1.3)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(PN,-s*.15,-s*.75);
+ cx.restore();
+ // estela
+ if(S.xogando&&!S.fin){cx.fillStyle='#F5D23A';for(let k=0;k<6;k++){cx.globalAlpha=.5-k*.08;cx.beginPath();cx.arc(X-s*1.3-k*s*.5,Y+s*.75+Math.sin(S.t*20+k)*2,s*.12*(1-k/7),0,7);cx.fill()}cx.globalAlpha=1}
+ cx.restore();
+}
+requestAnimationFrame(paso);
+// ---------- fluxo ----------
+function pausa(){S.xogando=false;cPausa.classList.add('on')}
+bSeguir.onclick=()=>{cPausa.classList.remove('on');S.xogando=true;S.ultToque=S.t};
+bXogar.onclick=async()=>{const n=iNome.value.trim()||'Anónimo';LS.set('tri-nome',n);
+ cPortada.classList.remove('on');hud.hidden=false;barraR.hidden=false;
+ S=novo();S.xogando=true;S.ultToque=0;S.rec=Math.round(40*FIN*.55*1.6/100)*100;aviso('Arrastra para esquivar! 👆',2200);son(523,.15,'triangle',.08);
+ // cada partida nova conta como unha visita á broma, aínda que xa xogaras
+ if(!MEU||LS.get('tri-de')!==String(DE)){const id=await rpc('tri_alta',{p_nome:n,p_de:DE});if(id){MEU=id;LS.set('tri-id',id);LS.set('tri-de',String(DE))}}
+ else rpc('tri_nome',{p_id:MEU,p_nome:n});
+};
+function recordFinal(){son(523,.2,'triangle',.1);setTimeout(()=>son(784,.4,'triangle',.1),180);rPts.textContent=S.pts.toLocaleString('gl');iNome2.value=LS.get('tri-nome')||'';cRecord.classList.add('on')}
+bGardar.onclick=()=>{const n=iNome2.value.trim()||LS.get('tri-nome')||'Anónimo';LS.set('tri-nome',n);if(MEU){rpc('tri_nome',{p_id:MEU,p_nome:n});rpc('tri_tempo',{p_id:MEU,p_seg:Math.floor(S.t),p_fin:true})}
+ cRecord.classList.remove('on');
+ const m=Math.floor(S.t/60),s=Math.floor(S.t%60);iTempo.textContent=`${m} min ${String(s).padStart(2,'0')} s`;iApart.textContent=S.apart;
+ iPeg.textContent=NOME_DE?`Pegoucho ${NOME_DE} 🃏`:'Pegoucho ancho 🃏';
+ cIno.classList.add('on');for(let k=0;k<8;k++)setTimeout(()=>son(300+Math.random()*700,.12,'square',.05),k*90)};
+const ligazon=()=>location.origin+location.pathname+(MEU?'?de='+MEU:'');
+const MSX='🛷 Ninguén consegue bater o récord do Trineo Turbo… ti serías capaz? ';
+bVinganza.onclick=()=>{cIno.classList.remove('on');cVin.classList.add('on');cargaRank()};
+bWA.onclick=()=>open('https://wa.me/?text='+encodeURIComponent(MSX+ligazon()),'_blank');
+bComp.onclick=()=>navigator.share?navigator.share({title:'Trineo Turbo',text:MSX,url:ligazon()}).catch(()=>{}):bCopiar.onclick();
+bCopiar.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(MSX+ligazon()):Promise.reject()).then(()=>aviso('Copiada! 😈'),()=>prompt('Copia isto:',MSX+ligazon()))};
+async function cargaRank(){const r=await rpc('tri_ranking');if(!r||!r.length){rank.innerHTML='';return}
+ rank.innerHTML='<p style="font-weight:900;margin:6px 0 2px">⏱️ Tempo roubado</p>'+r.map((x,i)=>`<div class="mini"><span>${i+1}. ${esc(x.nome||'Anónimo')} · ${x.picados} 🃏</span><span>${Math.floor(x.segundos/60)} min</span></div>`).join('')}
+addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.xogando){pausa();if(MEU)rpc('tri_tempo',{p_id:MEU,p_seg:Math.floor(S.t),p_fin:false})}});
+</script></body></html>
