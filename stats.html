@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>cagando · estatísticas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5D23A;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:34px;margin:0 0 2px;letter-spacing:-1px}h1 a{color:inherit;text-decoration:none}
+.sub{margin:0 0 18px;font-weight:600;opacity:.7}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tile{background:#fff;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;padding:10px 12px}
+.tile b{display:block;font-size:26px;line-height:1.1}.tile span{font-size:12px;font-weight:700;opacity:.65}
+.card{background:#fff;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;padding:14px 14px 10px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 8px}
+.rango{display:flex;gap:6px;margin-bottom:8px}.rango button{font:inherit;font-size:13px;font-weight:700;border:2px solid #000;background:#fff;border-radius:99px;padding:3px 10px;cursor:pointer}
+.rango button[aria-pressed=true]{background:#000;color:#fff}
+svg{display:block;width:100%;height:auto}
+.barras{display:grid;gap:6px}.fila{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.fila .b{height:18px;background:#E0312B;border:2px solid #000;border-radius:6px;min-width:4px}.fila .n{text-align:right;font-variant-numeric:tabular-nums}
+.fila .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacio{opacity:.6;font-weight:600;font-size:14px;margin:6px 0}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}.fila{grid-template-columns:96px 1fr 36px}}
+</style></head><body><main>
+<h1><a href="/">cagando</a> 📈</h1><p class="sub">Estatísticas · unha visita por persoa e día</p>
+<div class="tiles" id="tiles"></div>
+<div class="card"><h2>Visitas por día</h2><div class="rango" id="rango"><button data-d="14">14 días</button><button data-d="30" aria-pressed="true">30 días</button><button data-d="0">Todo</button></div><div id="graf"></div></div>
+<div class="card"><h2>Que se xoga máis (clics desde cagando)</h2><div class="barras" id="clics"></div></div>
+</main>
+<script>
+const CH='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const dmes=d=>{const [y,m,dd]=d.split('-');return +dd+'/'+(+m)};
+let D=null, rango=30;
+function tiles(v){const tot=v.reduce((a,b)=>a+b.n,0), hoxe=v.length?v[v.length-1].n:0, ult7=v.slice(-7).reduce((a,b)=>a+b.n,0)/Math.min(7,v.length||1), mx=v.reduce((a,b)=>b.n>a.n?b:a,{n:0,dia:''});
+ tiles_.innerHTML=[[fmt(tot),'visitas en total'],[fmt(hoxe),'hoxe'],[ult7.toFixed(1).replace('.',','),'media 7 días'],[mx.n+(mx.dia?' <small style="font-size:13px">('+dmes(mx.dia)+')</small>':''),'mellor día']].map(([b,s])=>'<div class="tile"><b>'+b+'</b><span>'+s+'</span></div>').join('')}
+const tiles_=document.getElementById('tiles');
+function graf(){const v=rango?D.visitas.slice(-rango):D.visitas; const W=720,H=260,pl=34,pb=26,pt=12,pr=8;
+ const mx=Math.max(4,...v.map(x=>x.n)); const st=Math.ceil(mx/4); const top=st*4; const bw=(W-pl-pr)/v.length;
+ let s='<svg viewBox="0 0 '+W+' '+H+'">';
+ for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4); s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#000" stroke-opacity=".12"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" font-weight="700">'+st*i+'</text>'}
+ const cada=Math.ceil(v.length/10);
+ v.forEach((x,i)=>{const h=(H-pt-pb)*x.n/top, X=pl+i*bw+bw*.15, w=bw*.7, Y=H-pb-h; const fin=new Date(x.dia+'T12:00').getDay()%6===0;
+  s+='<rect x="'+X+'" y="'+Y+'" width="'+w+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(i===v.length-1?'#E0312B':'#111')+'" opacity="'+(fin?.75:1)+'"><title>'+dmes(x.dia)+': '+x.n+'</title></rect>';
+  if(bw>22&&x.n) s+='<text x="'+(X+w/2)+'" y="'+(Y-4)+'" text-anchor="middle" font-size="11" font-weight="700">'+x.n+'</text>';
+  if(i%cada===0||i===v.length-1) s+='<text x="'+(X+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" font-weight="600">'+dmes(x.dia)+'</text>'});
+ document.getElementById('graf').innerHTML=s+'</svg>'}
+function clics(c){const el=document.getElementById('clics'); if(!c.length){el.innerHTML='<p class="vacio">Aínda non hai clics rexistrados: empezan a contarse desde hoxe.</p>';return}
+ const mx=c[0].n; el.innerHTML=c.slice(0,25).map(x=>'<div class="fila"><span class="nm">'+x.nome.replace(/[<&]/g,'')+'</span><div class="b" style="width:'+Math.max(2,100*x.n/mx)+'%"></div><span class="n">'+fmt(x.n)+'</span></div>').join('')}
+document.getElementById('rango').onclick=e=>{const b=e.target.closest('button');if(!b)return;rango=+b.dataset.d;[...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',x===b));graf()};
+fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_estatisticas',{method:'POST',headers:{apikey:CH,Authorization:'Bearer '+CH,'Content-Type':'application/json'},body:'{}'})
+ .then(r=>r.json()).then(d=>{D=d;tiles(d.visitas);graf();clics(d.clics)}).catch(()=>{tiles_.innerHTML='<p class="vacio">Non se puideron cargar os datos.</p>'});
+</script></body></html>
