@@ -144,7 +144,7 @@ const $ = id => document.getElementById(id);
 const ls = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(_){return d}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 let lang = ls.get('mirra-lang','gl'); if(!T[lang]) lang='gl';
 let g = Math.max(0, +ls.get('mirra-g',0) || 0);
-let ultimo = -1;
+let ultimo = -1; const baralla = {};
 
 function textos(){
   const t = T[lang]; document.documentElement.lang = lang;
@@ -153,8 +153,16 @@ function textos(){
   $('sub').textContent = t.sub; $('lblRec').textContent = t.rec; $('recTit').textContent = t.recTit; $('recSub').textContent = t.recSub; $('recTi').textContent = t.recTi; $('recOk').textContent = t.recOk; $('recNome').placeholder = t.recPh; document.querySelectorAll('[data-pechar]').forEach(b => b.textContent = t.pechar); $('prTit').textContent = t.prTit; $('prTxt').textContent = t.prTxt; $('prPe').textContent = t.prPe; $('lblMirra').textContent = t.mirra; $('lblUtil').textContent = t.util; $('volver').textContent = t.volver;
 }
 function dato(){
-  const el = $('dato'), d = (window.MIRRA_FRASES && MIRRA_FRASES[lang]) || T[lang].datos; let txt;
-  if (!g) txt = T[lang].vacio; else { let i; do { i = Math.random()*d.length|0 } while (i===ultimo && d.length>1); ultimo = i; txt = enche(d[i]); }
+  const el = $('dato'); let txt;
+  if (!g) txt = T[lang].vacio;
+  else if (window.mirraBaralla){
+    // percorre unha baralla barallada: non se repite ningunha ata esgotar todas
+    let sem = +ls.get('mirra-sem', 0); if (!sem){ sem = 1 + (Math.random()*1e9|0); ls.set('mirra-sem', sem); }
+    if (!baralla[lang] || baralla[lang].sem !== sem) baralla[lang] = {sem, f: mirraBaralla(lang, sem)};
+    let pos = +ls.get('mirra-pos', 0);
+    if (pos >= baralla[lang].f.length){ pos = 0; sem = 1 + (Math.random()*1e9|0); ls.set('mirra-sem', sem); baralla[lang] = {sem, f: mirraBaralla(lang, sem)}; }
+    txt = enche(baralla[lang].f[pos]); ls.set('mirra-pos', pos + 1);
+  } else { const d = T[lang].datos; let i; do { i = Math.random()*d.length|0 } while (i===ultimo && d.length>1); ultimo = i; txt = enche(d[i]); }
   el.classList.add('fora'); clearTimeout(dato.t);
   dato.t = setTimeout(()=>{ el.textContent = txt; el.classList.remove('fora'); }, 180);
 }
@@ -377,7 +385,7 @@ document.querySelectorAll('.capa').forEach(c => c.addEventListener('click', e =>
 
 textos(); pintaCant();
 for (let i=0;i<alvo();i++) novaLagrima(false);
-$('dato').textContent = g ? enche(((window.MIRRA_FRASES||{})[lang]||T[lang].datos)[0]) : T[lang].vacio;
+if (g) dato(); else $('dato').textContent = T[lang].vacio;
 asegurarId().catch(()=>{});
 requestAnimationFrame(bucle);
 </script>

@@ -170,46 +170,237 @@ const PARES = [
 ['Ano novo, mirra nova. A mesma mirra.','Año nuevo, mirra nueva. La misma mirra.'],
 ['Propósito de ano novo: menos mirra. Xa vemos que non.','Propósito de año nuevo: menos mirra. Ya vemos que no.']
 ];
+const CAEU = [
+['La mirra és la resina de l’arbust Commiphora myrrha. Tu tens un mòbil.','Mirra Commiphora myrrha zuhaixkaren erretxina da. Zuk mugikorra duzu.'],
+['Un Rei Mag va portar mirra. Els altres van portar coses útils.','Errege Mago batek mirra ekarri zuen. Besteek gauza erabilgarriak.'],
+['La mirra fa olor de… mirra.','Mirrak… mirra usaina du.'],
+['La mirra no té wifi.','Mirrak ez du wifirik.'],
+['Ningú a la història ha demanat més mirra. Excepte tu, ara mateix.','Historian inork ez du mirra gehiago eskatu. Zuk izan ezik, oraintxe.'],
+['La mirra valia tant com l’or. Avui no.','Mirrak urreak adina balio zuen. Gaur ez.'],
+['Aquesta mirra és digital: encara serveix menys.','Mirra hau digitala da: are gutxiagorako balio du.'],
+['La mirra té moltes propietats. Cap d’elles és aquesta app.','Mirrak propietate asko ditu. Bat ere ez da aplikazio hau.'],
+['Baltasar encara no ha respost les reclamacions.','Baltasarrek oraindik ez die erreklamazioei erantzun.'],
+['Això que fas tampoc serveix per a res.','Egiten ari zarena ere ez du ezertarako balio.'],
+['Portes {g} g de mirra. Ningú t’ho preguntarà mai.','{g} g mirra dituzu. Inork ez dizu inoiz galdetuko.'],
+['{g} g de mirra i encara no saps per a què serveix.','{g} g mirra, eta oraindik ez dakizu zertarako den.'],
+['El nen Jesús va agrair l’or. Amb la mirra va posar cara de compromís.','Jesus haurrak urrea eskertu zuen. Mirrarekin, konpromiso-aurpegia jarri zuen.'],
+['La mirra no cotitza en borsa. Ni ho vol.','Mirra ez dago burtsan. Ezta nahi ere.'],
+['No hi ha cap app de mirra millor que aquesta. Perquè no n’hi ha cap.','Ez dago mirra aplikazio hoberik. Ez baitago bat ere.'],
+['Si preguntes a la mirra què fa, no respon.','Mirrari zer egiten duen galdetzen badiozu, ez du erantzuten.'],
+['La mirra no es pot tornar sense tiquet.','Mirra ezin da tiketik gabe itzuli.'],
+['Melcior va portar or. Gaspar, encens. El tercer va improvisar.','Meltxorrek urrea ekarri zuen. Gasparrek, intsentsua. Hirugarrenak inprobisatu egin zuen.'],
+['La mirra és amarga. Com aquesta app.','Mirra mingotsa da. Aplikazio hau bezala.'],
+['Hi ha gent que corre maratons. Tu ets aquí, acumulant mirra.','Batzuk maratoiak egiten ari dira. Zu hemen, mirra pilatzen.'],
+['La teva mare estaria orgullosa. O no.','Zure ama harro egongo litzateke. Edo ez.'],
+['Cada cop que prems, una cabra a Somàlia arronsa les espatlles.','Sakatzen duzun bakoitzean, Somaliako ahuntz batek sorbaldak altxatzen ditu.'],
+['La mirra no engreixa. Tampoc alimenta.','Mirrak ez du gizentzen. Ez du elikatzen ere.'],
+['Aquesta mirra és 100 % natural i 0 % útil.','Mirra hau % 100 naturala da eta % 0 erabilgarria.'],
+['La mirra no té cobertura.','Mirrak ez du estaldurarik.'],
+['Això no és un joc. Els jocs tenen objectiu.','Hau ez da joko bat. Jokoek helburua dute.'],
+['Si cremes mirra, fa fum. Si no, també és mirra.','Mirra erretzen baduzu, kea egiten du. Bestela, mirra da hala ere.'],
+['Els egipcis feien servir mirra per embalsamar. Tu, per matar el temps.','Egiptoarrek mirra erabiltzen zuten baltsamatzeko. Zuk, denbora pasatzeko.'],
+['La mirra no té fills. Té llàgrimes.','Mirrak ez du seme-alabarik. Malkoak ditu.'],
+['A les boletes de resina en diuen “llàgrimes”. Ara entens per què.','Erretxina-bolei “malkoak” deitzen zaie. Orain ulertzen duzu zergatik.'],
+['No premis tant, que la mirra es cansa. Mentida, no es cansa.','Ez sakatu hainbeste, mirra nekatu egiten da eta. Gezurra, ez da nekatzen.'],
+['La mirra fa 3.000 anys que és un regal estrany.','Mirrak 3.000 urte daramatza opari arraroa izaten.'],
+['Hi ha qui col·lecciona segells. Tu, mirra imaginària.','Batzuek zigiluak biltzen dituzte. Zuk, irudizko mirra.'],
+['Aquesta frase tampoc serveix per a res.','Esaldi honek ere ez du ezertarako balio.'],
+['El botó de menys existeix perquè te’n penedeixis.','Gutxiago botoia damutu zaitezen dago.'],
+['La mirra no opina. Això ja la fa millor que molta gent.','Mirrak ez du iritzirik ematen. Horrek jende asko baino hobea egiten du.'],
+['La mirra no sap que existeixes.','Mirrak ez daki existitzen zarenik.'],
+['Pots explicar a algú que tens {g} g de mirra. Millor no.','Norbaiti {g} g mirra dituzula esan diezaiokezu. Hobe ez.'],
+['Hisenda encara no grava la mirra. Encara.','Ogasunak oraindik ez dio mirrari zergarik jartzen. Oraindik.'],
+['La mirra no entra a l’examen.','Mirra ez da azterketan sartzen.'],
+['Amb mirra no es fa brou.','Mirrarekin ez da salda egiten.'],
+['La mirra no sap nedar. Ni li cal.','Mirrak ez daki igerian. Ez du behar ere.'],
+['Si veus això, hauries d’estar fent una altra cosa.','Hau ikusten baduzu, beste zerbait egiten egon beharko zenuke.'],
+['Els Reis no tenen política de devolucions.','Erregeek ez dute itzulketa-politikarik.'],
+['La mirra està de moda des de l’any 0.','Mirra modan dago 0 urtetik.'],
+['La mirra no cura res. Bé, potser una ferida. No ho provis.','Mirrak ez du ezer sendatzen. Beno, agian zauri bat. Ez probatu.'],
+['Això és el més a prop que estaràs mai d’un Rei Mag.','Hau da inoiz Errege Mago batetik egongo zaren gertuena.'],
+['La mirra és com el teu cunyat: hi és i ningú no sap per a què.','Mirra zure koinatua bezalakoa da: hor dago eta inork ez daki zertarako.'],
+['El camell del tercer Rei anava carregat de decepció.','Hirugarren Erregearen gamelua etsipenez kargatuta zihoan.'],
+['Hi ha un món sencer allà fora. Té menys mirra, això sí.','Mundu oso bat dago kanpoan. Mirra gutxiago du, hori bai.'],
+['La mirra no vota.','Mirrak ez du botoa ematen.'],
+['La mirra no té ansietat. Aprèn-ne.','Mirrak ez du antsietaterik. Ikasi beragandik.'],
+['Cap influencer anuncia mirra. Per alguna cosa serà.','Ezein influencerrek ez du mirra iragartzen. Arrazoiren bat egongo da.'],
+['La mirra no té algorisme.','Mirrak ez du algoritmorik.'],
+['Prémer aquí crema 0,0001 calories. Alguna cosa és alguna cosa.','Hemen sakatzeak 0,0001 kaloria erretzen ditu. Zerbait da zerbait.'],
+['El tercer Rei va pensar: “això no ho tindrà ningú”. Va encertar.','Hirugarren Erregeak pentsatu zuen: “hau ez du inork izango”. Asmatu zuen.'],
+['La mirra no es descarrega. S’acumula.','Mirra ez da deskargatzen. Pilatu egiten da.'],
+['La mirra no té versió prèmium.','Mirrak ez du premium bertsiorik.'],
+['Aquesta app no recull les teves dades. Què en faria?','Aplikazio honek ez ditu zure datuak biltzen. Zer egingo luke haiekin?'],
+['Tu prems. La mirra cau. La vida continua.','Zuk sakatu. Mirra erori. Bizitzak jarraitu.'],
+['Si la mirra parlés, et demanaria que paressis.','Mirrak hitz egingo balu, gelditzeko eskatuko lizuke.'],
+['La mirra no té data de caducitat. Aquesta app potser sí.','Mirrak ez du iraungitze-datarik. Aplikazio honek agian bai.'],
+['L’or val diners. L’encens fa bona olor. La mirra… hi és.','Urreak dirua balio du. Intsentsuak usain ona du. Mirra… hor dago.'],
+['La mirra és el mitjó de Nadal dels Reis d’Orient.','Mirra Errege Magoen Gabonetako galtzerdia da.'],
+['Això és un encenser. No el confonguis amb una paella.','Hau intsentsuontzi bat da. Ez nahastu zartagin batekin.'],
+['La mirra crema a poc a poc. Com un dilluns.','Mirra poliki erretzen da. Astelehen bat bezala.'],
+['La mirra no s’acaba. La teva paciència, sí.','Mirra ez da agortzen. Zure pazientzia, bai.'],
+['Avui és un gran dia per no fer res amb mirra.','Gaur egun ona da mirrarekin ezer ez egiteko.'],
+['La mirra no té mal dia. Té dies.','Mirrak ez du egun txarrik. Egunak ditu.'],
+['Si creus que això és inútil, espera a veure la frase següent.','Hau alferrikakoa dela uste baduzu, itxaron hurrengo esaldia ikusi arte.'],
+['La frase anterior era millor.','Aurreko esaldia hobea zen.'],
+['La mirra no té lletra petita. No té lletra.','Mirrak ez du letra txikirik. Ez du letrarik.'],
+['El tercer Rei va arribar tard i només quedava mirra al súper.','Hirugarren Erregea berandu iritsi zen eta supermerkatuan mirra besterik ez zegoen.'],
+['Mirra: el regal al qual dius “ai, que original”.','Mirra: “ai, ze originala” esaten diozun oparia.'],
+['La mirra no té instruccions perquè no hi ha res a fer.','Mirrak ez du jarraibiderik, ez baitago ezer egiteko.'],
+['La mirra no és al núvol. És a l’encenser.','Mirra ez dago hodeian. Intsentsuontzian dago.'],
+['El fum puja. La utilitat, no.','Kea igotzen da. Erabilgarritasuna, ez.'],
+['Portes {g} g. Hi ha anys de feina aquí. Bé, segons.','{g} g dituzu. Urteetako lana dago hor. Beno, segundoetakoa.'],
+['{g} g de mirra. Això, en or, seria molt. Però no és or.','{g} g mirra. Hori, urrean, asko izango litzateke. Baina ez da urrea.'],
+['Amb {g} g de mirra perfumaries una església. No tens església.','{g} g mirrarekin eliza bat lurrinduko zenuke. Ez duzu elizarik.'],
+['La mirra és feliç. O això sembla.','Mirra zoriontsua da. Edo hala dirudi.'],
+['Una llàgrima més. La mirra no plora, només cau.','Malko bat gehiago. Mirrak ez du negar egiten, erori besterik ez.'],
+['La mirra no comparteix les teves idees. No té idees.','Mirrak ez ditu zure ideiak partekatzen. Ez du ideiarik.'],
+['La mirra mai no ha estat número u a Spotify.','Mirra ez da inoiz Spotifyn lehen postuan egon.'],
+['Ser el tercer Rei és com ser el baix en un grup de rock.','Hirugarren Errege izatea rock talde bateko baxu-jotzailea izatea bezala da.'],
+['La mirra no té acords. Només fum.','Mirrak ez du akorderik. Kea besterik ez.'],
+['Si això fos una òpera, la mirra cantaria al cor.','Hau opera bat balitz, mirrak koruan abestuko luke.'],
+['La mirra és en clau de fa. No l’escolta mai ningú.','Mirra fa gakoan dago. Inork ez du inoiz entzuten.'],
+['La mirra no afina. Tampoc ho intenta.','Mirrak ez du afinatzen. Ez du saiatzen ere.'],
+['Mirra en semicorxeres: el mateix, més ràpid.','Mirra kortxeaerdietan: gauza bera, azkarrago.'],
+['No és mandra. És mirra.','Ez da nagikeria. Mirra da.'],
+['La mirra no té wifi, però té pau.','Mirrak ez du wifirik, baina bakea du.'],
+['La mirra no et jutja. Ella tampoc fa res.','Mirrak ez zaitu epaitzen. Berak ere ez du ezer egiten.'],
+['La mirra no té GPS. Sempre és on la deixes.','Mirrak ez du GPSrik. Uzten duzun lekuan dago beti.'],
+['Els Reis van arribar guiats per una estrella. Tu, per un botó.','Erregeak izar batek gidatuta iritsi ziren. Zu, botoi batek.'],
+['El botó “+” agraeix la teva confiança.','“+” botoiak zure konfiantza eskertzen du.'],
+['El botó “−” se sent ignorat.','“−” botoiak baztertuta sentitzen da.'],
+['La mirra no es pot imprimir. Tranquil·litat.','Mirra ezin da inprimatu. Lasai.'],
+['Ningú no ha llegit fins aquí. Excepte tu.','Inork ez du honaino irakurri. Zuk izan ezik.'],
+['La mirra té més història que tu i menys que el teu avi.','Mirrak zuk baino historia gehiago du eta zure aitonak baino gutxiago.'],
+['Això podria ser un pòdcast. Per sort, no ho és.','Hau podcast bat izan liteke. Zorionez, ez da.'],
+['La mirra no té caps de setmana. No treballa.','Mirrak ez du asteburuko atsedenik. Ez du lanik egiten.'],
+['La mirra no sap que avui és {dia}.','Mirrak ez daki gaur {dia} dela.'],
+['Aquesta mirra l’ha recollit ningú, enlloc.','Mirra hau inork ez du bildu, inon ez.'],
+['La mirra no té gust de res. Mentida: és amarguíssima.','Mirrak ez du ezeren zaporerik. Gezurra: oso mingotsa da.'],
+['Mirra en grec es diu “smyrna”. Això tampoc serveix.','Mirra grezieraz “smyrna” da. Horrek ere ez du balio.'],
+['Mirra ve de l’àrab “murr”: amarg. Com el cafè sense sucre.','Mirra arabierazko “murr” hitzetik dator: mingotsa. Azukrerik gabeko kafea bezala.'],
+['Amb prou mirra… no passa res. O sí?','Mirra nahikoarekin… ez da ezer gertatzen. Ala bai?'],
+['Diuen que si acumules molta mirra passa alguna cosa. Diuen.','Mirra asko pilatzen baduzu zerbait gertatzen dela diote. Diote.'],
+['Hi ha qui assegura que la mirra té un final. Està boig.','Batzuek diote mirrak amaiera bat duela. Zoratuta daude.'],
+['Continua. O no. A la mirra tant li fa.','Jarraitu. Edo ez. Mirrari berdin zaio.'],
+['La mirra no sap comptar. Per això ho faig jo.','Mirrak ez daki zenbatzen. Horregatik egiten dut nik.'],
+['Aquesta és la frase número… tampoc importa.','Hau da esaldi zenbakia… ez du axola.'],
+['La mirra no es pot compartir per WhatsApp. Bé, l’enllaç sí.','Mirra ezin da WhatsAppez partekatu. Beno, esteka bai.'],
+['Quan siguis vell, recordaràs això. Esperem que no.','Zahartzen zarenean, hau gogoratuko duzu. Espero dezagun ezetz.'],
+['L’encenser crema. No el toquis.','Intsentsuontziak erretzen du. Ez ukitu.'],
+['La brasa és encesa des de l’any 0. Ningú no l’ha apagada.','Txingarra 0 urtetik dago piztuta. Inork ez du itzali.'],
+['La mirra és una afició barata. No costa res i no dona res.','Mirra zaletasun merkea da. Ez du ezer kostatzen eta ez du ezer ematen.'],
+['La mirra no en sap de política, de futbol ni de tu.','Mirrak ez daki politikaz, futbolaz ezta zutaz ere.'],
+['La mirra no té LinkedIn.','Mirrak ez du LinkedInik.'],
+['Afegeix “acumular mirra” al teu currículum. Ja veuràs.','Gehitu “mirra pilatzea” zure curriculumari. Ikusiko duzu.'],
+['La mirra no té contrasenya. Té resina.','Mirrak ez du pasahitzik. Erretxina du.'],
+['Aquesta app es va fer amb molt d’afecte i cap raó.','Aplikazio hau maitasun handiz eta arrazoirik gabe egin zen.'],
+['La mirra és sostenible: no serveix, per tant no es gasta.','Mirra jasangarria da: ez du balio, beraz ez da gastatzen.'],
+['Mirra en quantitats industrials: el somni de ningú.','Mirra kantitate industrialetan: inoren ametsa.'],
+['Si tens pressa, la mirra no.','Presaka bazaude, mirra ez.'],
+['La paciència és una virtut. La mirra, una resina.','Pazientzia bertute bat da. Mirra, erretxina bat.'],
+['Podries estar dormint.','Lotan egon zintezke.'],
+['Podries estar llegint un llibre. Però mirra.','Liburu bat irakurtzen egon zintezke. Baina mirra.'],
+['La mirra no fa soroll. Bé, una mica en caure.','Mirrak ez du zaratarik egiten. Beno, pixka bat erortzean.'],
+['Ho sents? És la mirra no servint per a res.','Entzuten duzu? Mirra da, ezertarako balio ez duela.'],
+['La mirra sempre està disponible. Com el teu temps lliure, pel que sembla.','Mirra beti dago eskuragarri. Zure denbora librea bezala, antza.'],
+['Felicitats: acabes de fer exactament res.','Zorionak: ezer ez egin duzu, zehazki.'],
+['Assoliment desbloquejat: cap.','Lorpena desblokeatuta: bat ere ez.'],
+['Nivell actual: mirra.','Uneko maila: mirra.'],
+['Nivell següent: més mirra.','Hurrengo maila: mirra gehiago.'],
+['Això és el metavers, però de resina.','Hau metabertsoa da, baina erretxinazkoa.'],
+['La mirra no té criptomoneda. Encara.','Mirrak ez du kriptomonetarik. Oraindik.'],
+['MirraCoin: inverteix en res.','MirraCoin: inbertitu ezerezean.'],
+['La mirra no té palanca de canvis. Sempre va en punt mort.','Mirrak ez du abiadura-palankarik. Beti punto hilean doa.'],
+['La mirra no arriba tard. No va enlloc.','Mirra ez da berandu iristen. Ez doa inora.'],
+['Una mirra al dia no sé de què et lliura.','Egunean mirra bat, ez dakit zertatik libratzen zaituen.'],
+['La mirra a Galícia seria “resina de no sé què”.','Mirra Galizian “ez dakit zeren erretxina” izango litzateke.'],
+['Mai no ha plogut tant com per mullar aquesta mirra.','Inoiz ez du hainbeste euri egin mirra hau bustitzeko.'],
+['La mirra no té enyorança. No té terra.','Mirrak ez du herriminik. Ez du lurrik.'],
+['La mirra i tu: una història d’amor sense sentit.','Mirra eta zu: zentzurik gabeko maitasun istorio bat.'],
+['Sabies que la mirra… no. No hi ha res més.','Ba al zenekien mirrak… ez. Ez dago besterik.'],
+['El teu rècord personal de mirra no li importa a ningú. Però hi ha taula.','Zure mirra errekorra ez zaio inori axola. Baina taula dago.'],
+['Si tens molta mirra, el món ho hauria de saber. O no.','Mirra asko baduzu, munduak jakin beharko luke. Edo ez.'],
+['Apunta el teu nom. La mirra el recorda. Mentida, és la base de dades.','Idatzi zure izena. Mirrak gogoratzen du. Gezurra, datu-basea da.'],
+['La mirra està a noranta graus. No preguntis.','Mirra laurogeita hamar gradutan dago. Ez galdetu.'],
+['El fum de la mirra puja al cel. Les teves notes, no.','Mirraren kea zerura igotzen da. Zure notak, ez.'],
+['La mirra no té deures.','Mirrak ez du etxeko lanik.'],
+['Mirra: producte de temporada des de fa dos mil anys.','Mirra: duela bi mila urtetik sasoiko produktua.'],
+['Aquesta app consumeix menys bateria que un Rei Mag.','Aplikazio honek Errege Mago batek baino bateria gutxiago kontsumitzen du.'],
+['Per cada gram, un camell badalla.','Gramo bakoitzeko, gamelu batek aho-zabal egiten du.'],
+['La mirra és el soroll blanc dels regals.','Mirra oparien zarata zuria da.'],
+['Els pastors van portar llet. Almenys alimentava.','Artzainek esnea ekarri zuten. Gutxienez elikatzen zuen.'],
+['Si Herodes ho sabés, tampoc faria res.','Herodesek hau jakingo balu, ez luke ezer egingo ere.'],
+['L’estel de Betlem no assenyalava això.','Belengo izarrak ez zuen hau seinalatzen.'],
+['La mirra no entra a l’amic invisible. És massa invisible.','Mirra ez da lagun ikusezinean sartzen. Ikusezinegia da.'],
+['Què li regalaràs a qui té {g} g de mirra? Més mirra.','Zer oparituko diozu {g} g mirra dituenari? Mirra gehiago.'],
+['La mirra no sap què és el Nadal. Sap estar.','Mirrak ez daki zer diren Gabonak. Egoten badaki.'],
+['El torró almenys és bo. La mirra, no.','Turroia gutxienez ona da. Mirra, ez.'],
+['La mirra combina fatal amb el raïm.','Mirra oso gaizki konbinatzen da mahatsarekin.'],
+['Brindem amb mirra. Millor no.','Topa egin dezagun mirrarekin. Hobe ez.'],
+['Any nou, mirra nova. La mateixa mirra.','Urte berri, mirra berri. Mirra bera.'],
+['Propòsit d’any nou: menys mirra. Ja veiem que no.','Urte berriko asmoa: mirra gutxiago. Ikusten dugu ezetz.']
+];
+
 const OBX = {
  gl:['bocadillos','entradas de cine','pisos en Vigo','paraugas','bicicletas','barcos','cafés','libros','abrigos','guitarras','pianos de cola','gatos','plantas','zapatillas','cadeiras','furgonetas','billetes de tren','vacacións','mesas','mantas','tarteiras','cascos','reloxos','sofás','frigoríficos','pizzas','empanadas','polbos á feira','orellas de Entroido','roscóns','lambóns','chupachups','calcetíns','castañas','percebes','licores café','queixos de tetilla','pans de Cea','cuncas','gaitas','pandeiretas','trompetas','violíns','camisetas','agasallos útiles','coches','casas','vacas','ovellas','galiñas'],
  es:['bocadillos','entradas de cine','pisos en Madrid','paraguas','bicicletas','barcos','cafés','libros','abrigos','guitarras','pianos de cola','gatos','plantas','zapatillas','sillas','furgonetas','billetes de tren','vacaciones','mesas','mantas','táperes','cascos','relojes','sofás','frigoríficos','pizzas','empanadas','raciones de pulpo','churros','roscones','gominolas','chupachups','calcetines','castañas','percebes','cafés con leche','quesos','barras de pan','tazas','gaitas','panderetas','trompetas','violines','camisetas','regalos útiles','coches','casas','vacas','ovejas','gallinas'],
- ca:['entrepans','entrades de cinema','pisos a Barcelona','paraigües','bicicletes','vaixells','cafès','llibres','abrics','guitarres','pianos de cua','gats','plantes','sabatilles','cadires','furgonetes','bitllets de tren','vacances','taules','mantes','carmanyoles','cascos','rellotges','sofàs','neveres','pizzes','coques','calçots','croissants','tortells','llaminadures','xupa-xups','mitjons','castanyes','panellets','tasses','gralles','panderetes','trompetes','violins','samarretes','regals útils','cotxes','cases','vaques','ovelles','gallines'],
- eu:['ogitarteko','zinema sarrera','etxebizitza','aterki','bizikleta','itsasontzi','kafe','liburu','beroki','gitarra','piano','katu','landare','zapatila','aulki','furgoneta','tren txartel','opor','mahai','manta','erloju','sofa','hozkailu','pizza','pintxo','txurro','gozoki','galtzerdi','gaztaina','kikara','txistu','pandero','tronpeta','biolin','kamiseta','opari erabilgarri','auto','etxe','behi','ardi','oilo']
+ ca:['entrepans','entrades de cinema','pisos a Barcelona','paraigües','bicicletes','vaixells','cafès','llibres','abrics','guitarres','pianos de cua','gats','plantes','sabatilles','cadires','furgonetes','bitllets de tren','vacances','taules','mantes','carmanyoles','cascos','rellotges','sofàs','neveres','pizzes','coques','calçots','croissants','tortells','llaminadures','xupa-xups','mitjons','castanyes','panellets','tasses','gralles','panderetes','trompetes','violins','samarretes','regals útils','cotxes','cases','vaques','ovelles','gallines','gaites','pianos de paret','orxates'],
+ eu:['ogitarteko','zinema sarrera','etxebizitza','aterki','bizikleta','itsasontzi','kafe','liburu','beroki','gitarra','piano','katu','landare','zapatila','aulki','furgoneta','tren txartel','opor','mahai','manta','erloju','sofa','hozkailu','pizza','pintxo','txurro','gozoki','galtzerdi','gaztaina','kikara','txistu','pandero','tronpeta','biolin','kamiseta','opari erabilgarri','auto','etxe','behi','ardi','oilo','gazta','ogi','txapel','alkandora','kafesne','pastel','bota','eskularru','kandela']
 };
 const ACC = {
  gl:['aprobar','aparcar','durmir','ligar','cociñar','pagar a hipoteca','chegar a fin de mes','afinar a guitarra','acabar o TFG','madrugar','ser feliz','facer amigos','gañar ao mus','atopar as chaves','arranxar a lavadora','aprender alemán','correr unha maratón','tocar o piano','cantar en afinación','facer a declaración da renda','montar un moble','atopar aparcamento','perder peso','gañar cartos','saír de casa','votar ben','entender o reguetón','comprender a vida','pasar o ITV','superar a ex','que che conteste o WhatsApp','chegar puntual','escribir unha novela','ser influencer','sacar o carné','ordenar o armario','facer a cama','pór a lavadora','regar as plantas','pasear o can'],
  es:['aprobar','aparcar','dormir','ligar','cocinar','pagar la hipoteca','llegar a fin de mes','afinar la guitarra','acabar el TFG','madrugar','ser feliz','hacer amigos','ganar al mus','encontrar las llaves','arreglar la lavadora','aprender alemán','correr una maratón','tocar el piano','cantar afinado','hacer la declaración de la renta','montar un mueble','encontrar aparcamiento','perder peso','ganar dinero','salir de casa','votar bien','entender el reguetón','comprender la vida','pasar la ITV','superar a tu ex','que te contesten el WhatsApp','llegar puntual','escribir una novela','ser influencer','sacarte el carné','ordenar el armario','hacer la cama','poner la lavadora','regar las plantas','pasear al perro'],
- ca:['aprovar','aparcar','dormir','lligar','cuinar','pagar la hipoteca','arribar a final de mes','afinar la guitarra','acabar el TFG','matinar','ser feliç','fer amics','trobar les claus','arreglar la rentadora','aprendre alemany','córrer una marató','tocar el piano','cantar afinat','fer la declaració de la renda','muntar un moble','trobar aparcament','guanyar diners','sortir de casa','entendre el reggaeton','entendre la vida','passar la ITV','superar l’ex','arribar puntual','escriure una novel·la','treure’t el carnet','endreçar l’armari','fer el llit','regar les plantes','passejar el gos'],
- eu:['azterketa gainditzen','aparkatzen','lo egiten','sukaldatzen','hipoteka ordaintzen','hilabete amaierara iristen','gitarra afinatzen','goiz jaikitzen','zoriontsu izaten','lagunak egiten','giltzak aurkitzen','alemana ikasten','maratoi bat egiten','pianoa jotzen','afinatuta abesten','altzari bat muntatzen','dirua irabazten','etxetik ateratzen','bizitza ulertzen','garaiz iristen','eleberri bat idazten','gidabaimena ateratzen','armairua txukuntzen','ohea egiten','landareak ureztatzen','txakurra paseatzen']
+ ca:['aprovar','aparcar','dormir','lligar','cuinar','pagar la hipoteca','arribar a final de mes','afinar la guitarra','acabar el TFG','matinar','ser feliç','fer amics','trobar les claus','arreglar la rentadora','aprendre alemany','córrer una marató','tocar el piano','cantar afinat','fer la declaració de la renda','muntar un moble','trobar aparcament','guanyar diners','sortir de casa','entendre el reggaeton','entendre la vida','passar la ITV','superar l’ex','arribar puntual','escriure una novel·la','treure’t el carnet','endreçar l’armari','fer el llit','regar les plantes','passejar el gos','guanyar al mus','perdre pes','votar bé','ser influencer','fer amics nous','llevar-te d’hora'],
+ eu:['azterketa gainditzen','aparkatzen','lo egiten','sukaldatzen','hipoteka ordaintzen','hilabete amaierara iristen','gitarra afinatzen','goiz jaikitzen','zoriontsu izaten','lagunak egiten','giltzak aurkitzen','alemana ikasten','maratoi bat egiten','pianoa jotzen','afinatuta abesten','altzari bat muntatzen','dirua irabazten','etxetik ateratzen','bizitza ulertzen','garaiz iristen','eleberri bat idazten','gidabaimena ateratzen','armairua txukuntzen','ohea egiten','landareak ureztatzen','txakurra paseatzen','musean irabazten','pisua galtzen','lagunak aurkitzen','erosketak egiten','kotxea konpontzen','sukaldea garbitzen','gitarra jotzen','kontzertu bat ematen','autobusa hartzen','oporrak antolatzen','etxea margotzen','Netflix ikusten','ingelesa ikasten','abesbatzan abesten']
 };
 const INST = {
  gl:['Harvard','a USC','a NASA','o CSIC','a Real Academia Galega','o Instituto da Mirra','un señor de Lugo','a túa avoa','a OMS','o Barça','unha enquisa de Instagram','o CIS','tres cabras','a Universidade de Oxford','un tertuliano','o teu cuñado','o Vaticano','o Conservatorio','unha meiga','o CERN','os Reis Magos','Netflix','a Xunta','un pulpeiro de Melide','o horóscopo'],
  es:['Harvard','la Complutense','la NASA','el CSIC','la RAE','el Instituto de la Mirra','un señor de Cuenca','tu abuela','la OMS','el Real Madrid','una encuesta de Instagram','el CIS','tres cabras','la Universidad de Oxford','un tertuliano','tu cuñado','el Vaticano','el Conservatorio','una bruja','el CERN','los Reyes Magos','Netflix','el BOE','un pulpero de Melide','el horóscopo'],
- ca:['Harvard','la UB','la NASA','el CSIC','l’IEC','l’Institut de la Mirra','un senyor de Reus','la teva àvia','l’OMS','el Barça','una enquesta d’Instagram','tres cabres','la Universitat d’Oxford','un tertulià','el teu cunyat','el Vaticà','el Conservatori','una bruixa','el CERN','els Reis d’Orient','Netflix','l’horòscop'],
- eu:['Harvard','EHU','NASA','CSIC','Euskaltzaindia','Mirraren Institutua','Tolosako gizon bat','zure amona','OME','Athletic','Instagrameko inkesta bat','hiru ahuntz','Oxfordeko Unibertsitatea','tertuliano bat','zure koinatua','Vatikanoa','Kontserbatorioa','sorgin bat','CERN','Errege Magoak','Netflix','horoskopoa']
+ ca:['Harvard','la UB','la NASA','el CSIC','l’IEC','l’Institut de la Mirra','un senyor de Reus','la teva àvia','l’OMS','el Barça','una enquesta d’Instagram','tres cabres','la Universitat d’Oxford','un tertulià','el teu cunyat','el Vaticà','el Conservatori','una bruixa','el CERN','els Reis d’Orient','Netflix','l’horòscop','el BOE','un pagès de Vic','la Generalitat'],
+ eu:['Harvard','EHU','NASA','CSIC','Euskaltzaindia','Mirraren Institutua','Tolosako gizon bat','zure amona','OME','Athletic','Instagrameko inkesta bat','hiru ahuntz','Oxfordeko Unibertsitatea','tertuliano bat','zure koinatua','Vatikanoa','Kontserbatorioa','sorgin bat','CERN','Errege Magoak','Netflix','horoskopoa','BOE','Lekeitioko arrantzale bat','Eusko Jaurlaritza']
 };
 const MOD = {
  gl:['Con {g} g de mirra podes mercar exactamente cero {o}.','Se tiveses {o} en vez de mirra, polo menos terías {o}.','A mirra non che vai axudar a {a}.','Segundo {i}, a mirra non serve para nada.','{i} confirma: a mirra tampouco serve para {a}.','Cambiaría toda esta mirra por uns {o}. Ninguén aceptou.','Ninguén acepta mirra a cambio de {o}. Probado.','Un estudo de {i} di que a mirra e {o} non teñen nada en común.'],
  es:['Con {g} g de mirra puedes comprar exactamente cero {o}.','Si tuvieras {o} en vez de mirra, al menos tendrías {o}.','La mirra no te va a ayudar a {a}.','Según {i}, la mirra no sirve para nada.','{i} lo confirma: la mirra tampoco sirve para {a}.','Cambiaría toda esta mirra por unos {o}. Nadie ha aceptado.','Nadie acepta mirra a cambio de {o}. Probado.','Un estudio de {i} dice que la mirra y {o} no tienen nada en común.'],
- ca:['Amb {g} g de mirra pots comprar exactament zero {o}.','Si tinguessis {o} en lloc de mirra, almenys tindries {o}.','La mirra no t’ajudarà a {a}.','Segons {i}, la mirra no serveix per a res.','{i} ho confirma: la mirra tampoc serveix per {a}.','Ningú accepta mirra a canvi de {o}. Comprovat.'],
- eu:['{g} g mirrarekin zero {o} eros ditzakezu.','Mirrak ez dizu {a} lagunduko.','{i}(e)k dio mirrak ez duela ezertarako balio.','Inork ez du mirra onartzen {o} baten truke.','{i}: mirra eta {o} ez dute ezer komunean.']
+ ca:['Amb {g} g de mirra pots comprar exactament zero {o}.','Si tinguessis {o} en lloc de mirra, almenys tindries {o}.','La mirra no t’ajudarà a {a}.','Segons {i}, la mirra no serveix per a res.','{i} ho confirma: la mirra tampoc serveix per {a}.','Canviaria tota aquesta mirra per uns {o}. Ningú no ha acceptat.','Ningú accepta mirra a canvi de {o}. Comprovat.','Un estudi de {i} diu que la mirra i {o} no tenen res en comú.'],
+ eu:['{g} g mirrarekin zehazki zero {o} eros ditzakezu.','Mirraren ordez {o} bazenitu, gutxienez {o} izango zenituzke.','Mirrak ez dizu {a} lagunduko.','{i} jakinaren gainean dago: mirrak ez du ezertarako balio.','{i} ados dago: mirrak ez dizu {a} ere lagunduko.','Mirra hau guztia {o} batzuen truke aldatuko nuke. Inork ez du onartu.','Inork ez du mirra onartzen {o} baten truke. Frogatuta.','Ikerketa baten arabera ({i}), mirrak eta {o} ez dute zerikusirik.']
 };
 const SOLTAS = {
  ca:['La mirra és la resina de l’arbust Commiphora myrrha. Tu tens un mòbil.','Un Rei Mag va portar mirra. Els altres van portar coses útils.','La mirra fa olor de… mirra.','La mirra no té wifi.','Ningú a la història ha demanat més mirra. Excepte tu, ara mateix.','Aquesta mirra és digital: encara serveix menys.','Això que fas tampoc serveix per a res.','Portes {g} g de mirra. Ningú t’ho preguntarà mai.','La mirra no cotitza en borsa.','El fum puja. La utilitat, no.','Assoliment desbloquejat: cap.','Nivell actual: mirra.','La mirra no et jutja. Ella tampoc fa res.','Podries estar dormint.','Felicitats: acabes de fer exactament res.','La mirra no té versió prèmium.','Baltasar encara no ha respost les reclamacions.','El tercer Rei va arribar tard i només quedava mirra al súper.','Diuen que si acumules molta mirra passa alguna cosa. Diuen.','Any nou, mirra nova. La mateixa mirra.'],
  eu:['Mirra Commiphora myrrha zuhaixkaren erretxina da. Zuk mugikorra duzu.','Errege Mago batek mirra ekarri zuen. Besteek gauza erabilgarriak.','Mirrak… mirra usaina du.','Mirrak ez du wifirik.','Mirra hau digitala da: are gutxiagorako balio du.','Egiten ari zarena ere ez du ezertarako balio.','{g} g mirra dituzu. Inork ez dizu inoiz galdetuko.','Kea igotzen da. Erabilgarritasuna, ez.','Lorpena desblokeatuta: bat ere ez.','Uneko maila: mirra.','Lotan egon zintezke.','Zorionak: ezer ez egin duzu.','Baltasarrek oraindik ez die erreklamazioei erantzun.','Mirra asko pilatzen baduzu zerbait gertatzen dela diote. Diote.','Urte berri, mirra berri. Mirra bera.']
 };
-const DIAS = {gl:['domingo','luns','martes','mércores','xoves','venres','sábado'], es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado']};
+const DIAS = {gl:['domingo','luns','martes','mércores','xoves','venres','sábado'], es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], ca:['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'], eu:['igandea','astelehena','asteartea','asteazkena','osteguna','ostirala','larunbata']};
 const out = {};
 for (const L of ['gl','es','ca','eu']){
-  const a = [];
-  if (L==='gl'||L==='es') PARES.forEach(p => a.push(p[L==='gl'?0:1])); else a.push(...SOLTAS[L]);
-  for (const m of MOD[L]){
-    if (m.includes('{o}')) OBX[L].forEach(o => a.push(m.split('{o}').join(o).replace('{i}', INST[L][(o.length*7)%INST[L].length])));
-    else if (m.includes('{a}')) ACC[L].forEach(x => a.push(m.replace('{a}', x).replace('{i}', INST[L][(x.length*5)%INST[L].length])));
-    else INST[L].forEach(i => a.push(m.replace('{i}', i)));
-  }
-  out[L] = [...new Set(a)];
+  const h = L==='gl' ? PARES.map(p=>p[0]) : L==='es' ? PARES.map(p=>p[1]) : CAEU.map(p=>p[L==='ca'?0:1]);
+  const t = [];   // [modelo, frase]
+  MOD[L].forEach((m, k) => {
+    if (m.includes('{o}')) OBX[L].forEach(o => t.push([k, m.split('{o}').join(o).replace('{i}', INST[L][(o.length*7)%INST[L].length])]));
+    else if (m.includes('{a}')) ACC[L].forEach(x => t.push([k, m.replace('{a}', x).replace('{i}', INST[L][(x.length*5)%INST[L].length])]));
+    else INST[L].forEach(i => t.push([k, m.replace('{i}', i)]));
+  });
+  const contr = {gl:[[/\bde o /g,'do '],[/\bde a /g,'da '],[/\bde os /g,'dos '],[/\bde as /g,'das '],[/\bde un /g,'dun '],[/\bde unha /g,'dunha '],[/\bDe o /g,'Do ']],
+    es:[[/\bde el /g,'del '],[/\ba el /g,'al ']], ca:[[/\bde el /g,'del '],[/\bde els /g,'dels '],[/\bper el /g,'pel ']], eu:[]}[L];
+  t.forEach(x => contr.forEach(([re, r]) => x[1] = x[1].replace(re, r)));
+  out[L] = {h, t};
 }
+/* Orde das frases: baralla barallada cunha semente (para que non se repitan ata esgotalas).
+   Ao principio van máis frases escritas a man, e nunca dúas seguidas do mesmo modelo. */
+function rng(sem){ let a = sem >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function baralla(L, sem){
+  const r = rng(sem), mestura = a => { for (let i=a.length-1;i>0;i--){ const j = r()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const H = mestura(out[L].h.slice()), T = mestura(out[L].t.slice()), res = [];
+  let ultimoModelo = -1;
+  while (H.length || T.length){
+    const quedan = H.length + T.length, inicio = res.length < 40;
+    const pH = H.length ? (inicio ? 0.75 : H.length / quedan) : 0;
+    if (H.length && (r() < pH || !T.length)) { res.push(H.pop()); continue; }
+    let k = T.findIndex(x => x[0] !== ultimoModelo); if (k < 0) k = 0;
+    const [m, f] = T.splice(k, 1)[0]; ultimoModelo = m; res.push(f);
+  }
+  return res;
+}
+window.mirraBaralla = baralla;
 window.MIRRA_FRASES = out;
 window.MIRRA_DIAS = DIAS;
 })();
