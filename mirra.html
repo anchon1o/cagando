@@ -61,6 +61,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .util .lbl{margin:0 0 7px}
 .barra{height:3px;background:#3A2717;border-radius:3px;position:relative}
 .barra::after{content:"0 %";position:absolute;right:0;top:8px;font-size:11px;color:#7F684D;letter-spacing:.1em}
+header .dereita{display:flex;align-items:center;gap:10px}
+.trofeo{background:none;border:1px solid #5A4128;border-radius:99px;color:#D9B878;font:inherit;font-size:13px;padding:4px 11px;cursor:pointer;letter-spacing:.04em}
+.capa{position:fixed;inset:0;z-index:20;background:rgba(8,4,2,.72);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center}
+.capa.on{display:flex}
+.folla{width:100%;max-width:480px;background:linear-gradient(#24170E,#170E08);border:1px solid #5A4128;border-bottom:0;border-radius:18px 18px 0 0;
+  padding:16px 18px max(16px,env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.folla h2{font-weight:400;font-style:italic;font-size:28px;color:#E9C987;text-align:center}
+.folla .lbl{text-align:center;margin:2px 0 12px}
+.folla ol{list-style:none;counter-reset:n}
+.folla li{counter-increment:n;display:flex;align-items:baseline;gap:10px;padding:7px 2px;border-bottom:1px solid #3A2717;font-size:16px}
+.folla li::before{content:counter(n);width:22px;color:#9C8364;font-size:13px;text-align:right}
+.folla li:nth-child(1)::before{content:"🥇"} .folla li:nth-child(2)::before{content:"🥈"} .folla li:nth-child(3)::before{content:"🥉"}
+.folla li b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folla li span{font-variant-numeric:tabular-nums;color:#E9C987}
+.folla li.eu{color:#FFE3A6} .folla li.eu b{font-style:italic}
+.folla .baleiro{text-align:center;color:#9C8364;font-style:italic;padding:12px}
+.folla .ti{text-align:center;color:#B79C78;font-size:14px;margin:12px 0 8px}
+.folla form{display:flex;gap:8px}
+.folla input{flex:1;min-width:0;background:#120B07;border:1px solid #5A4128;border-radius:10px;color:#F1DDB4;font:inherit;font-size:16px;padding:10px 12px}
+.folla .ok{background:linear-gradient(#E2B36A,#9A6427);border:1px solid #F0C982;border-radius:10px;color:#2A170A;font:inherit;font-size:15px;padding:0 16px;cursor:pointer}
+.folla .pechar{display:block;margin:14px auto 0;background:none;border:0;color:#9C8364;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+.folla .total{text-align:center;font-size:12.5px;color:#7F684D;margin-top:10px;font-style:italic}
+.premio{text-align:center}
+.premio .cafe{font-size:76px;line-height:1;margin:6px 0 4px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.premio p{color:#D9C6A6;font-size:16px;line-height:1.4;margin-top:8px}
+.premio .codigo{display:inline-block;margin:12px 0 4px;font:600 26px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#1E1008;background:#F1DDB4;border-radius:8px;padding:10px 14px}
+.cafeiño{cursor:pointer;font-size:18px;margin-left:6px;vertical-align:middle}
 @media (max-height:640px){ .gramos{font-size:32px} .dato{font-size:14px;margin-top:8px} .boton{width:58px;height:58px} h1{font-size:44px} }
 </style>
 </head>
@@ -68,11 +95,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div class="app">
   <header>
     <a href="/" id="volver">← cagando</a>
-    <div class="ban" id="ban"><button type="button" id="banActual" aria-label="Idioma"></button><ul id="banLista"></ul></div>
+    <div class="dereita"><button class="trofeo" id="trofeo" type="button">🏆 <span id="lblRec"></span></button>
+    <div class="ban" id="ban"><button type="button" id="banActual" aria-label="Idioma"></button><ul id="banLista"></ul></div></div>
   </header>
   <div class="cab"><h1>Mirra</h1><p class="sub" id="sub"></p></div>
   <div class="escena" id="escena"><canvas id="cv"></canvas></div>
-  <div class="lectura"><div class="gramos"><span id="cant">0</span><small>g</small></div><div class="lbl" id="lblMirra"></div></div>
+  <div class="lectura"><div class="gramos"><span id="cant">0</span><small>g</small><span class="cafeiño" id="cafeiño" hidden>☕</span></div><div class="lbl" id="lblMirra"></div></div>
   <p class="dato" id="dato"></p>
   <div class="mandos">
     <button class="boton" id="menos" type="button" aria-label="Menos">−</button>
@@ -80,6 +108,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <button class="boton mais" id="mais" type="button" aria-label="Máis">+</button>
   </div>
 </div>
+<div class="capa" id="capaRec"><div class="folla">
+  <h2 id="recTit"></h2><div class="lbl" id="recSub"></div>
+  <ol id="recLista"></ol>
+  <p class="ti" id="recTi"></p>
+  <form id="recForm"><input id="recNome" maxlength="18" autocomplete="nickname" enterkeyhint="done"><button class="ok" id="recOk" type="submit"></button></form>
+  <p class="total" id="recTotal"></p>
+  <button class="pechar" type="button" data-pechar></button>
+</div></div>
+<div class="capa" id="capaPremio"><div class="folla premio">
+  <div class="cafe">☕</div><h2 id="prTit"></h2>
+  <p id="prTxt"></p><div class="codigo" id="prCod"></div><p id="prPe" style="font-size:13px;color:#9C8364"></p>
+  <button class="pechar" type="button" data-pechar></button>
+</div></div>
+<script src="/mirra-frases.js"></script>
 <script>
 /* ---------- textos ---------- */
 const BAND = {
@@ -89,13 +131,13 @@ const BAND = {
   eu:'<svg viewBox="0 0 50 28"><rect width="50" height="28" fill="#D52B1E"/><path d="M0 0L50 28M50 0L0 28" stroke="#009B48" stroke-width="4.3"/><path d="M25 0V28M0 14H50" stroke="#fff" stroke-width="3.1"/></svg>'
 };
 const T = {
-  gl:{sub:'Non serve para nada',mirra:'de mirra',util:'Utilidade',volver:'← cagando',vacio:'Sen mirra. Tampouco cambia nada.',
+  gl:{rec:'Récord',recTit:'Quen ten máis mirra',recSub:'Clasificación mundial',recTi:'Pon o teu nome para saír na táboa:',recOk:'Gardar',recPh:'O teu nome',pechar:'Pechar',recBal:'Aínda ninguén. Podes ser ti.',posto:'Estás no posto',total:'Entre todos levamos {t} de mirra. Para nada.',sinRede:'Sen conexión: a táboa volverá cando haxa rede.',prTit:'Unha tonelada de mirra',prTxt:'Mil quilos de algo que non serve para nada. Isto merece un café. De verdade.',prPe:'Fai unha captura desta pantalla e mándalla a ancho. O café paga el.',sub:'Non serve para nada',mirra:'de mirra',util:'Utilidade',volver:'← cagando',vacio:'Sen mirra. Tampouco cambia nada.',
       datos:['A mirra é a resina do arbusto Commiphora myrrha. Ti tes un móbil.','Un Rei Mago trouxo mirra. Os outros trouxeron cousas útiles.','A mirra cheira a… mirra.','Con esta cantidade de mirra podes non facer nada.','A mirra non ten wifi.','Ninguén na historia pediu máis mirra. Agás ti, agora mesmo.','A mirra valía tanto coma o ouro. Hoxe non.','Esta mirra é dixital: aínda serve menos.','A mirra ten moitas propiedades. Ningunha é esta app.','Baltasar aínda non respondeu ás reclamacións.','Isto que estás a facer tampouco serve para nada.','Se a queimas, fai fume. Se non, tamén é mirra.']},
-  es:{sub:'No sirve para nada',mirra:'de mirra',util:'Utilidad',volver:'← cagando',vacio:'Sin mirra. Tampoco cambia nada.',
+  es:{rec:'Récord',recTit:'Quién tiene más mirra',recSub:'Clasificación mundial',recTi:'Pon tu nombre para salir en la tabla:',recOk:'Guardar',recPh:'Tu nombre',pechar:'Cerrar',recBal:'Aún nadie. Puedes ser tú.',posto:'Estás en el puesto',total:'Entre todos llevamos {t} de mirra. Para nada.',sinRede:'Sin conexión: la tabla volverá cuando haya red.',prTit:'Una tonelada de mirra',prTxt:'Mil kilos de algo que no sirve para nada. Esto merece un café. De verdad.',prPe:'Haz una captura de esta pantalla y mándasela a ancho. El café lo paga él.',sub:'No sirve para nada',mirra:'de mirra',util:'Utilidad',volver:'← cagando',vacio:'Sin mirra. Tampoco cambia nada.',
       datos:['La mirra es la resina del arbusto Commiphora myrrha. Tú tienes un móvil.','Un Rey Mago trajo mirra. Los otros trajeron cosas útiles.','La mirra huele a… mirra.','Con esta cantidad de mirra puedes no hacer nada.','La mirra no tiene wifi.','Nadie en la historia pidió más mirra. Salvo tú, ahora mismo.','La mirra valía tanto como el oro. Hoy no.','Esta mirra es digital: sirve todavía menos.','La mirra tiene muchas propiedades. Ninguna es esta app.','Baltasar aún no ha respondido a las reclamaciones.','Esto que estás haciendo tampoco sirve para nada.']},
-  ca:{sub:'No serveix per a res',mirra:'de mirra',util:'Utilitat',volver:'← cagando',vacio:'Sense mirra. Tampoc canvia res.',
+  ca:{rec:'Rècord',recTit:'Qui té més mirra',recSub:'Classificació mundial',recTi:'Posa el teu nom per sortir a la taula:',recOk:'Desar',recPh:'El teu nom',pechar:'Tancar',recBal:'Encara ningú. Pots ser tu.',posto:'Ets a la posició',total:'Entre tots portem {t} de mirra. Per a res.',sinRede:'Sense connexió: la taula tornarà quan hi hagi xarxa.',prTit:'Una tona de mirra',prTxt:'Mil quilos d’una cosa que no serveix per a res. Això es mereix un cafè. De veritat.',prPe:'Fes una captura d’aquesta pantalla i envia-la a ancho. El cafè el paga ell.',sub:'No serveix per a res',mirra:'de mirra',util:'Utilitat',volver:'← cagando',vacio:'Sense mirra. Tampoc canvia res.',
       datos:['La mirra és la resina de l’arbust Commiphora myrrha. Tu tens un mòbil.','Un Rei Mag va portar mirra. Els altres van portar coses útils.','La mirra fa olor de… mirra.','Amb aquesta quantitat de mirra pots no fer res.','La mirra no té wifi.','Ningú a la història ha demanat més mirra. Excepte tu, ara mateix.','Aquesta mirra és digital: encara serveix menys.','Això que fas tampoc serveix per a res.']},
-  eu:{sub:'Ez du ezertarako balio',mirra:'mirra',util:'Erabilgarritasuna',volver:'← cagando',vacio:'Mirrarik ez. Ez da ezer aldatzen.',
+  eu:{rec:'Errekorra',recTit:'Nork du mirra gehien',recSub:'Munduko sailkapena',recTi:'Jarri zure izena taulan agertzeko:',recOk:'Gorde',recPh:'Zure izena',pechar:'Itxi',recBal:'Oraindik inor ez. Zu izan zaitezke.',posto:'Postu honetan zaude:',total:'Denon artean {t} mirra ditugu. Ezertarako ez.',sinRede:'Konexiorik ez: taula sarea dagoenean itzuliko da.',prTit:'Tona bat mirra',prTxt:'Ezertarako balio ez duen mila kilo. Honek kafe bat merezi du. Benetan.',prPe:'Atera pantaila honen argazkia eta bidali ancho-ri. Kafea berak ordaintzen du.',sub:'Ez du ezertarako balio',mirra:'mirra',util:'Erabilgarritasuna',volver:'← cagando',vacio:'Mirrarik ez. Ez da ezer aldatzen.',
       datos:['Mirra Commiphora myrrha zuhaixkaren erretxina da. Zuk mugikorra duzu.','Errege Mago batek mirra ekarri zuen. Besteek gauza erabilgarriak.','Mirrak… mirra usaina du.','Mirrak ez du wifirik.','Mirra hau digitala da: are gutxiagorako balio du.','Egiten ari zarena ere ez du ezertarako balio.']}
 };
 const $ = id => document.getElementById(id);
@@ -108,15 +150,18 @@ function textos(){
   const t = T[lang]; document.documentElement.lang = lang;
   $('banActual').innerHTML = BAND[lang];
   $('banLista').innerHTML = Object.keys(T).filter(k=>k!==lang).map(k=>`<li><button type="button" data-l="${k}">${BAND[k]}</button></li>`).join('');
-  $('sub').textContent = t.sub; $('lblMirra').textContent = t.mirra; $('lblUtil').textContent = t.util; $('volver').textContent = t.volver;
+  $('sub').textContent = t.sub; $('lblRec').textContent = t.rec; $('recTit').textContent = t.recTit; $('recSub').textContent = t.recSub; $('recTi').textContent = t.recTi; $('recOk').textContent = t.recOk; $('recNome').placeholder = t.recPh; document.querySelectorAll('[data-pechar]').forEach(b => b.textContent = t.pechar); $('prTit').textContent = t.prTit; $('prTxt').textContent = t.prTxt; $('prPe').textContent = t.prPe; $('lblMirra').textContent = t.mirra; $('lblUtil').textContent = t.util; $('volver').textContent = t.volver;
 }
 function dato(){
-  const el = $('dato'), d = T[lang].datos; let txt;
-  if (!g) txt = T[lang].vacio; else { let i; do { i = Math.random()*d.length|0 } while (i===ultimo && d.length>1); ultimo = i; txt = d[i]; }
+  const el = $('dato'), d = (window.MIRRA_FRASES && MIRRA_FRASES[lang]) || T[lang].datos; let txt;
+  if (!g) txt = T[lang].vacio; else { let i; do { i = Math.random()*d.length|0 } while (i===ultimo && d.length>1); ultimo = i; txt = enche(d[i]); }
   el.classList.add('fora'); clearTimeout(dato.t);
   dato.t = setTimeout(()=>{ el.textContent = txt; el.classList.remove('fora'); }, 180);
 }
-const pintaCant = () => { $('cant').textContent = g; };
+const enche = f => (x => x.charAt(0).toUpperCase()+x.slice(1))(f.split('{g}').join(fmt(g)).split('{dia}').join(((window.MIRRA_DIAS||{})[lang]||(window.MIRRA_DIAS||{}).gl||[''])[new Date().getDay()]));
+const fmt = n => n.toLocaleString('es-ES');
+const peso = n => n >= 1e6 ? (n/1e6).toLocaleString('es-ES',{maximumFractionDigits:2})+' t' : n >= 1000 ? (n/1000).toLocaleString('es-ES',{maximumFractionDigits:1})+' kg' : n+' g';
+const pintaCant = () => { $('cant').textContent = fmt(g); };
 
 /* ---------- escena: incensario de bronce, brasas, bágoas de mirra con física, fume ---------- */
 const cv = $('cv'), cx = cv.getContext('2d');
@@ -278,8 +323,8 @@ function sincronizar(){
   while (visibles() > alvo()){ const L = [...lagrimas].reverse().find(l=>!l.saindo); if (!L) break; L.saindo = true; }
 }
 function premer(el, fn){ el.addEventListener('pointerdown', e => { e.preventDefault(); fn(); }); }
-premer($('mais'), () => { g += 1 + (Math.random()*3|0); ls.set('mirra-g', g); pintaCant(); sincronizar(); dato(); navigator.vibrate && navigator.vibrate(6); });
-premer($('menos'), () => { if (!g) return; g = Math.max(0, g - 1 - (Math.random()*3|0)); ls.set('mirra-g', g); pintaCant(); sincronizar(); sopro(); dato(); });
+premer($('mais'), () => { const d = 1 + (Math.random()*3|0); g += d; pendente += d; ls.set('mirra-g', g); pintaCant(); sincronizar(); dato(); navigator.vibrate && navigator.vibrate(6); });
+premer($('menos'), () => { if (!g) return; const d = Math.min(g, 1 + (Math.random()*3|0)); g -= d; pendente -= d; ls.set('mirra-g', g); pintaCant(); sincronizar(); sopro(); dato(); });
 document.addEventListener('dblclick', e => e.preventDefault(), {passive:false});
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('touchend', (() => { let u = 0; return e => { const n = Date.now(); if (n - u < 350) e.preventDefault(); u = n; }; })(), {passive:false});
@@ -288,9 +333,52 @@ $('banActual').onclick = e => { e.stopPropagation(); $('ban').classList.toggle('
 $('banLista').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; ls.set('mirra-lang', lang); $('ban').classList.remove('on'); textos(); dato(); };
 document.addEventListener('click', () => $('ban').classList.remove('on'));
 
+/* ---------- servidor: récord e premio ---------- */
+const SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/';
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+const rpc = (f, b) => fetch(SB+f, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer '+KEY, 'Content-Type':'application/json'}, body:JSON.stringify(b||{})}).then(r => r.ok ? r.json() : Promise.reject(r.status));
+let meuId = ls.get('mirra-id', ''), pendente = 0, enviando = false;
+async function asegurarId(){
+  if (meuId) return meuId;
+  const r = await rpc('cag_mirra_alta', {p_g: g}); meuId = r.id; ls.set('mirra-id', meuId);
+  g = r.g + pendente; pendente = 0; ls.set('mirra-g', g); pintaCant(); return meuId;
+}
+async function enviar(){
+  if (enviando || !pendente) return; enviando = true;
+  const d = pendente; pendente = 0;
+  try {
+    await asegurarId();
+    const r = await rpc('cag_mirra_sumar', {p_id: meuId, p_delta: d});
+    if (r){ g = Math.max(0, r.g + pendente); ls.set('mirra-g', g); pintaCant(); sincronizar();
+      if (r.premio){ ls.set('mirra-premio', r.premio); amosarPremio(); } }
+    else { meuId = ''; ls.set('mirra-id', ''); pendente += d; }
+  } catch(e){ pendente += d; }
+  enviando = false;
+}
+setInterval(enviar, 1500);
+addEventListener('pagehide', enviar);
+function amosarPremio(){ const c = ls.get('mirra-premio',''); if (!c) return; $('prCod').textContent = c; $('cafeiño').hidden = false; $('capaPremio').classList.add('on'); }
+if (ls.get('mirra-premio','')) $('cafeiño').hidden = false;
+$('cafeiño').onclick = amosarPremio;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function abrirRecord(){
+  const t = T[lang]; $('capaRec').classList.add('on'); $('recNome').value = ls.get('mirra-nome','');
+  try {
+    await enviar(); await asegurarId();
+    const r = await rpc('cag_mirra_ranking', {p_id: meuId});
+    $('recLista').innerHTML = r.top.length ? r.top.map(x => `<li class="${x.eu?'eu':''}"><b>${esc(x.nome)}</b><span>${peso(x.g)}</span></li>`).join('') : `<li class="baleiro" style="display:block">${t.recBal}</li>`;
+    $('recTotal').textContent = t.total.replace('{t}', peso(r.total)) + (ls.get('mirra-nome','') && r.posto ? ` · ${t.posto} ${r.posto}` : '');
+  } catch(e){ $('recLista').innerHTML = `<li class="baleiro" style="display:block">${t.sinRede}</li>`; $('recTotal').textContent = ''; }
+}
+$('trofeo').onclick = e => { e.stopPropagation(); abrirRecord(); };
+$('recForm').onsubmit = async e => { e.preventDefault(); const n = $('recNome').value.trim().slice(0,18); ls.set('mirra-nome', n); $('recNome').blur();
+  try { await asegurarId(); await rpc('cag_mirra_nome', {p_id: meuId, p_nome: n}); } catch(_){} abrirRecord(); };
+document.querySelectorAll('.capa').forEach(c => c.addEventListener('click', e => { if (e.target === c || e.target.hasAttribute('data-pechar')) c.classList.remove('on'); }));
+
 textos(); pintaCant();
 for (let i=0;i<alvo();i++) novaLagrima(false);
-$('dato').textContent = g ? T[lang].datos[0] : T[lang].vacio;
+$('dato').textContent = g ? enche(((window.MIRRA_FRASES||{})[lang]||T[lang].datos)[0]) : T[lang].vacio;
+asegurarId().catch(()=>{});
 requestAnimationFrame(bucle);
 </script>
 </body>
