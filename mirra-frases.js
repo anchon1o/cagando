@@ -380,7 +380,7 @@ for (const L of ['gl','es','ca','eu']){
     else INST[L].forEach(i => t.push([k, m.replace('{i}', i)]));
   });
   const contr = {gl:[[/\bde o /g,'do '],[/\bde a /g,'da '],[/\bde os /g,'dos '],[/\bde as /g,'das '],[/\bde un /g,'dun '],[/\bde unha /g,'dunha '],[/\bDe o /g,'Do ']],
-    es:[[/\bde el /g,'del '],[/\ba el /g,'al ']], ca:[[/\bde el /g,'del '],[/\bde els /g,'dels '],[/\bper el /g,'pel ']], eu:[]}[L];
+    es:[[/\bde el /g,'del '],[/\ba el /g,'al ']], ca:[[/\bde el /g,'del '],[/\bde els /g,'dels '],[/\bper el /g,'pel '],[/\bde ([aeiouhàèéíòóúAEIOU])/g,'d’$1']], eu:[]}[L];
   t.forEach(x => contr.forEach(([re, r]) => x[1] = x[1].replace(re, r)));
   out[L] = {h, t};
 }
