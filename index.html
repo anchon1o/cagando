@@ -559,9 +559,9 @@ const APPS = [
   { nome:"Barullo", desc:"Festa con todos os móbiles na mesa", url:"https://barullo.vercel.app", cor:"#E0312B", icona:"meeple", novo:"2026-12-25" },
   { nome:"Oído Fino", desc:"Ditados e adestramento auditivo", url:"https://oidofino.vercel.app", cor:"#2F6FE0", icona:"nota", novo:"2027-01-06" },
   { nome:"Son do show", desc:"Botoneira de música e sons para os shows", url:"https://sondoxou.vercel.app", cor:"#3358FF", icona:"nota" },
-  { nome:"Axente KK", desc:"Multa a quen non recolle as cacas", url:"https://axentekk.vercel.app", cor:"#2F6FE0", icona:"meeple" },
-  { nome:"Mito Mito Gorgorito", desc:"Mitoloxía en píxeles: desbloquea heroes", url:"https://mitomito.vercel.app", cor:"#F5D23A", icona:"meeple" },
-  { nome:"Sinapse", desc:"O impulso nervioso, do estímulo ao músculo", url:"https://sinapserun.vercel.app", cor:"#1A1033", icona:"meeple" },
+  { nome:"Axente KK", desc:"Multa a quen non recolle as cacas", url:"https://axentekk.vercel.app", cor:"#2F6FE0", icona:"meeple", novo:"2027-01-05" },
+  { nome:"Mito Mito Gorgorito", desc:"Mitoloxía en píxeles: desbloquea heroes", url:"https://mitomito.vercel.app", cor:"#F5D23A", icona:"meeple", novo:"2026-12-31" },
+  { nome:"Sinapse", desc:"O impulso nervioso, do estímulo ao músculo", url:"https://sinapserun.vercel.app", cor:"#1A1033", icona:"meeple", novo:"2027-01-05" },
   { nome:"Harmonicreques", desc:"Minixogos de harmonía", url:"https://harmonicreques.vercel.app", cor:"#F5D23A", icona:"nota", novo:"2027-01-06" },
   { nome:"Red Flags", desc:"Buscaminas de trampas", url:"https://redflagsblackbombs.vercel.app", cor:"#6BBF3A", icona:"meeple", novo:"2026-12-26" },
   { nome:"Epostracismo", desc:"Fai botar pedras na auga", url:"https://epostracismo.vercel.app", cor:"#1D6B66", icona:"canica", diario:true, novo:"2026-12-08", ranking:"https://epostracismo.vercel.app/ranking.html?n=10&p=hoxe" },
@@ -1524,8 +1524,8 @@ document.addEventListener('click', e => {
 const NADAL = {
   arbore: [['Chamuscón',5],['Mandato',5],['Roles Ocultos',10],['Laberintoff',10],['Barullo',15]],
   dias: { '12-26':['Ese bicho son eu','Red Flags'], '12-27':['Epostracismo','Tazos'], '12-28':['Turbozorra'], '12-29':['Queixo Rodante','Caldeiro'],
-          '12-30':['Invasons','Futbolas'], '12-31':['Badaladas'], '01-01':['Chis!','In bocca al lupo'], '01-02':['ImproApp','Escaleta'],
-          '01-03':['Matamiolos','Xadrez'], '01-04':['Particol','Rastral'], '01-05':[] },
+          '12-30':['Invasons','Futbolas'], '12-31':['Badaladas','Mito Mito Gorgorito'], '01-01':['Chis!','In bocca al lupo'], '01-02':['ImproApp','Escaleta'],
+          '01-03':['Matamiolos','Xadrez'], '01-04':['Particol','Rastral'], '01-05':['Axente KK','Sinapse'] },
   reis: [['ouro','🪙','Ouro','#F5D23A',['Xogun','Forxa','Libro de heroes','SATB','Opera Time']],
          ['incenso','💨','Incenso','#B9A6E0',['Acordarche','Oído Fino','Gymstrument','¡Prevenidas!','Harmonicreques']],
          ['mirra','🏺','Mirra','#8A5A3A',['Mirra']]],
@@ -1614,8 +1614,8 @@ const NADAL = {
     if (clave === '12-31') cab = ligazon('Badaladas', `<div class="tarx" style="background:#2E1546;color:#fff;text-align:center">
         <svg width="110" height="110" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FFF8E6" stroke="#000" stroke-width="5"/>${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<circle cx="${60+44*Math.sin(a)}" cy="${60-44*Math.cos(a)}" r="6" fill="#6BBF3A" stroke="#000" stroke-width="2"/>`}).join('')}<line x1="60" y1="60" x2="60" y2="18" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="57" y2="30" stroke="#E0312B" stroke-width="3" stroke-linecap="round"/></svg>
         <div style="font-size:32px;font-weight:900;color:#F5D23A;text-shadow:3px 3px 0 #000">BADALADAS</div>
-        <div style="font-weight:700;margin:4px 0 10px">📝 Propósitos · 🍇 Uvas · 🥂 Brinde ás 00:00</div><span class="btn">ENTRAR</span></div>`);
-    else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>`;
+        <div style="font-weight:700;margin:4px 0 10px">📝 Propósitos · 🍇 Uvas · 🥂 Brinde ás 00:00</div><span class="btn">ENTRAR</span></div>`) + (apps.length>1 ? `<div class="tarx" style="margin-top:12px">${apps.slice(1).map(n => tarxeta(n,'E TAMÉN HOXE')).join('')}</div>` : '');
+    else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
     sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5') + filaMini('🚪 Os 24 do Advento', advento, 'todos abertos');
   }

@@ -1,11 +1,91 @@
 {
-  "12-25": {"arbore": [["Chamuscón",5],["Mandato",5],["Roles Ocultos",10],["Laberintoff",10],["Barullo",15]]},
-  "12-26": ["Ese bicho son eu","Red Flags"], "12-27": ["Epostracismo","Tazos"], "12-28": ["Turbozorra"],
-  "12-29": ["Queixo Rodante","Caldeiro"], "12-30": ["Invasons","Futbolas"], "12-31": ["Badaladas"],
-  "01-01": ["Chis!","In bocca al lupo"], "01-02": ["ImproApp","Escaleta"], "01-03": ["Matamiolos","Xadrez"],
-  "01-04": ["Particol","Rastral"], "01-05": [],
-  "01-06": {"ouro": ["Xogun","Forxa","Libro de heroes","SATB","Opera Time"],
-            "incenso": ["Acordarche","Oído Fino","Gymstrument","¡Prevenidas!","Harmonicreques"],
-            "mirra": ["Mirra"]},
-  "sen_dia": ["O meu caos"]
+ "12-25": {
+  "arbore": [
+   [
+    "Chamuscón",
+    5
+   ],
+   [
+    "Mandato",
+    5
+   ],
+   [
+    "Roles Ocultos",
+    10
+   ],
+   [
+    "Laberintoff",
+    10
+   ],
+   [
+    "Barullo",
+    15
+   ]
+  ]
+ },
+ "12-26": [
+  "Ese bicho son eu",
+  "Red Flags"
+ ],
+ "12-27": [
+  "Epostracismo",
+  "Tazos"
+ ],
+ "12-28": [
+  "Turbozorra"
+ ],
+ "12-29": [
+  "Queixo Rodante",
+  "Caldeiro"
+ ],
+ "12-30": [
+  "Invasons",
+  "Futbolas"
+ ],
+ "12-31": [
+  "Badaladas",
+  "Mito Mito Gorgorito"
+ ],
+ "01-01": [
+  "Chis!",
+  "In bocca al lupo"
+ ],
+ "01-02": [
+  "ImproApp",
+  "Escaleta"
+ ],
+ "01-03": [
+  "Matamiolos",
+  "Xadrez"
+ ],
+ "01-04": [
+  "Particol",
+  "Rastral"
+ ],
+ "01-05": [
+  "Axente KK",
+  "Sinapse"
+ ],
+ "01-06": {
+  "ouro": [
+   "Xogun",
+   "Forxa",
+   "Libro de heroes",
+   "SATB",
+   "Opera Time"
+  ],
+  "incenso": [
+   "Acordarche",
+   "Oído Fino",
+   "Gymstrument",
+   "¡Prevenidas!",
+   "Harmonicreques"
+  ],
+  "mirra": [
+   "Mirra"
+  ]
+ },
+ "sen_dia": [
+  "O meu caos"
+ ]
 }
