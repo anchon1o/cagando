@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirra · non serve para nada</title>
+<meta name="theme-color" content="#5A3420">
+<style>
+@font-face{font-family:XS;src:local("Xunta Sans"),local("Arial Rounded MT Bold")}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,#8A5A3A,#3E2414 75%);color:#FFF1DC;font-family:XS,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+header a{color:#FFF1DC;font-weight:800;text-decoration:none;font-size:14px;opacity:.75}
+.ban{position:relative}
+.ban>button{font-size:26px;background:none;border:0;cursor:pointer;line-height:1}
+.ban ul{position:absolute;right:0;top:34px;list-style:none;padding:4px;background:#FFF1DC;border:3px solid #000;border-radius:12px;display:none;z-index:5}
+.ban.on ul{display:block}
+.ban li button{font-size:24px;background:none;border:0;padding:3px 6px;cursor:pointer}
+h1{font-size:44px;font-weight:900;letter-spacing:1px;color:#F5D23A;text-shadow:3px 3px 0 #000;margin-top:2px}
+.sub{font-weight:700;opacity:.8;font-size:14px;margin-top:-2px}
+.vaso{position:relative;width:170px;height:190px;margin:16px 0 6px}
+.vaso svg{width:100%;height:100%;overflow:visible}
+.fume{position:absolute;left:50%;top:-10px;width:0;height:0}
+.fume i{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff6;filter:blur(3px);animation:sobe 2.6s linear forwards}
+@keyframes sobe{from{transform:translate(-50%,0) scale(.5);opacity:.9}to{transform:translate(calc(-50% + var(--x)),-160px) scale(2.4);opacity:0}}
+.medidor{font-size:15px;font-weight:900;text-align:center}
+.medidor b{font-size:38px;display:block;color:#F5D23A;text-shadow:2px 2px 0 #000;line-height:1.1}
+.botons{display:flex;gap:12px;margin:12px 0}
+.botons button{font:inherit;font-size:18px;font-weight:900;border:3px solid #000;border-radius:99px;padding:10px 18px;box-shadow:4px 4px 0 #000;cursor:pointer}
+.botons button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+#mais{background:#F5D23A;color:#111}#menos{background:#FFF1DC;color:#111}
+.dato{max-width:340px;min-height:84px;margin:4px 16px;background:#FFF1DC;color:#2A170C;border:3px solid #000;border-radius:16px;box-shadow:4px 4px 0 #000;padding:10px 14px;font-weight:700;font-size:15px;text-align:center;display:flex;align-items:center;justify-content:center}
+.utilidade{margin-top:10px;font-size:13px;font-weight:800;opacity:.85}
+.utilidade span{display:inline-block;width:120px;height:10px;border:2px solid #000;border-radius:9px;background:#0004;vertical-align:middle;margin-left:6px}
+footer{margin-top:auto;padding:10px;font-size:12px;opacity:.6}
+</style>
+</head>
+<body>
+<header><a href="/" id="volver">← cagando</a>
+  <div class="ban" id="ban"><button type="button" id="banActual" aria-label="Idioma"></button><ul id="banLista"></ul></div></header>
+<h1>MIRRA</h1>
+<p class="sub" id="sub"></p>
+<div class="vaso" id="vaso">
+  <div class="fume" id="fume"></div>
+  <svg viewBox="0 0 170 190"><ellipse cx="85" cy="40" rx="58" ry="12" fill="#2A170C" stroke="#000" stroke-width="4"/>
+  <path d="M27 40 Q20 120 55 170 L115 170 Q150 120 143 40" fill="#C27A3E" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M40 80 Q85 95 130 80 M38 120 Q85 135 132 120" stroke="#7A4420" stroke-width="5" fill="none"/>
+  <path d="M55 170 L50 182 L120 182 L115 170" fill="#7A4420" stroke="#000" stroke-width="4"/>
+  <g id="pedras"></g></svg>
+</div>
+<div class="medidor"><span id="lblMirra"></span><b id="cant">0 g</b></div>
+<div class="botons"><button id="menos" type="button"></button><button id="mais" type="button"></button></div>
+<div class="dato" id="dato"></div>
+<p class="utilidade"><span id="lblUtil"></span><span></span> 0%</p>
+<footer>cagando · by ancho</footer>
+<script>
+const T = {
+  gl:{f:'🇬🇱',sub:'Non serve para nada',mirra:'Mirra acumulada',mais:'+ Máis mirra',menos:'− Menos mirra',util:'Utilidade:',volver:'← cagando',
+      datos:['A mirra é unha resina do arbusto Commiphora myrrha. Ti tes un móbil.','Un Rei Mago trouxo mirra. Os outros trouxeron cousas útiles.','A mirra cheira a… mirra.','Con esta cantidade de mirra podes non facer nada.','A mirra non ten wifi.','A mirra non se pode cambiar no Corte Inglés sen tícket.','Ninguén na historia pediu máis mirra. Agás ti, agora mesmo.','A mirra era tan valiosa coma o ouro. Hoxe non.','Se tes mirra e non sabes que facer con ela, benvida ao club.','Esta mirra é dixital: aínda serve menos.','A mirra ten propiedades. Ningunha é esta app.','Baltasar (ou quen fose) aínda non respondeu ás reclamacións.'],
+      vacio:'Sen mirra. Tampouco cambia nada.'},
+  es:{f:'🇪🇸',sub:'No sirve para nada',mirra:'Mirra acumulada',mais:'+ Más mirra',menos:'− Menos mirra',util:'Utilidad:',volver:'← cagando',
+      datos:['La mirra es una resina del arbusto Commiphora myrrha. Tú tienes un móvil.','Un Rey Mago trajo mirra. Los otros trajeron cosas útiles.','La mirra huele a… mirra.','Con esta cantidad de mirra puedes no hacer nada.','La mirra no tiene wifi.','La mirra no se puede cambiar en El Corte Inglés sin tique.','Nadie en la historia pidió más mirra. Salvo tú, ahora mismo.','La mirra valía tanto como el oro. Hoy no.','Si tienes mirra y no sabes qué hacer con ella, bienvenida al club.','Esta mirra es digital: sirve todavía menos.','La mirra tiene propiedades. Ninguna es esta app.','Baltasar (o quien fuera) aún no ha respondido a las reclamaciones.'],
+      vacio:'Sin mirra. Tampoco cambia nada.'},
+  ca:{f:'<img alt="CA" style="width:28px;height:20px;border-radius:3px;vertical-align:middle" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 9 6%22%3E%3Crect width=%229%22 height=%226%22 fill=%22%23FCDD09%22/%3E%3Cpath d=%22M0 1.17h9M0 2.5h9M0 3.83h9M0 5.17h9%22 stroke=%22%23DA121A%22 stroke-width=%22.67%22/%3E%3C/svg%3E">',sub:'No serveix per a res',mirra:'Mirra acumulada',mais:'+ Més mirra',menos:'− Menys mirra',util:'Utilitat:',volver:'← cagando',
+      datos:['La mirra és una resina de l’arbust Commiphora myrrha. Tu tens un mòbil.','Un Rei Mag va portar mirra. Els altres van portar coses útils.','La mirra fa olor de… mirra.','Amb aquesta quantitat de mirra pots no fer res.','La mirra no té wifi.','Ningú a la història ha demanat més mirra. Excepte tu, ara mateix.','Aquesta mirra és digital: encara serveix menys.','La mirra té propietats. Cap d’elles és aquesta app.'],
+      vacio:'Sense mirra. Tampoc canvia res.'},
+  eu:{f:'<img alt="EU" style="width:28px;height:20px;border-radius:3px;vertical-align:middle" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 50 28%22%3E%3Crect width=%2250%22 height=%2228%22 fill=%22%23D52B1E%22/%3E%3Cpath d=%22M0 0L50 28M50 0L0 28%22 stroke=%22%23009B48%22 stroke-width=%224.3%22/%3E%3Cpath d=%22M25 0V28M0 14H50%22 stroke=%22%23fff%22 stroke-width=%223.1%22/%3E%3C/svg%3E">',sub:'Ez du ezertarako balio',mirra:'Mirra metatua',mais:'+ Mirra gehiago',menos:'− Mirra gutxiago',util:'Erabilgarritasuna:',volver:'← cagando',
+      datos:['Mirra Commiphora myrrha zuhaixkaren erretxina da. Zuk mugikorra duzu.','Errege Mago batek mirra ekarri zuen. Besteek gauza erabilgarriak.','Mirrak… mirra usaina du.','Mirra kopuru honekin ezer ez egin dezakezu.','Mirrak ez du wifirik.','Mirra hau digitala da: are gutxiagorako balio du.'],
+      vacio:'Mirrarik ez. Ez da ezer aldatzen.'}
+};
+const $ = id => document.getElementById(id);
+let lang = (()=>{try{return localStorage.getItem('mirra-lang')}catch(_){}})() || 'gl';
+let g = +((()=>{try{return localStorage.getItem('mirra-g')}catch(_){}})() || 0);
+let ultimo = -1;
+function pinta(){
+  const t = T[lang]; document.documentElement.lang = lang;
+  $('banActual').innerHTML = t.f;
+  $('banLista').innerHTML = Object.keys(T).filter(k => k !== lang).map(k => `<li><button type="button" data-l="${k}">${T[k].f}</button></li>`).join('');
+  $('sub').textContent = t.sub; $('lblMirra').textContent = t.mirra; $('mais').textContent = t.mais; $('menos').textContent = t.menos;
+  $('lblUtil').textContent = t.util; $('volver').textContent = t.volver;
+  $('cant').textContent = g + ' g';
+  if (!$('dato').textContent) dato();
+  // pedriñas de mirra no vaso (como moito 30)
+  const n = Math.min(30, Math.ceil(g/3)); let h = '';
+  for (let i = 0; i < n; i++){ const x = 40 + (i*37 % 90), y = 160 - Math.floor(i/6)*20 - (i%2)*4; h += `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="#B5652A" stroke="#000" stroke-width="2"/>`; }
+  $('pedras').innerHTML = h;
+}
+function dato(){ const d = T[lang].datos; let i; do { i = Math.random()*d.length|0 } while (i === ultimo && d.length > 1); ultimo = i; $('dato').textContent = g ? d[i] : T[lang].vacio; }
+function fume(){ const f = document.createElement('i'); f.style.setProperty('--x', (Math.random()*60-30)+'px'); $('fume').appendChild(f); setTimeout(() => f.remove(), 2700); }
+function son(sube){ try{ const c = window._ac || (window._ac = new (window.AudioContext||window.webkitAudioContext)()); const o = c.createOscillator(), v = c.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(sube?440:330, c.currentTime); o.frequency.exponentialRampToValueAtTime(sube?660:220, c.currentTime+.15);
+  v.gain.setValueAtTime(.15, c.currentTime); v.gain.exponentialRampToValueAtTime(.001, c.currentTime+.2); o.connect(v).connect(c.destination); o.start(); o.stop(c.currentTime+.22);}catch(_){} }
+const garda = () => { try{localStorage.setItem('mirra-g', g)}catch(_){} };
+$('mais').onclick = () => { g += 1 + (Math.random()*3|0); garda(); fume(); son(true); dato(); pinta(); };
+$('menos').onclick = () => { g = Math.max(0, g - 1 - (Math.random()*3|0)); garda(); son(false); dato(); pinta(); };
+$('banActual').onclick = e => { e.stopPropagation(); $('ban').classList.toggle('on'); };
+$('banLista').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; try{localStorage.setItem('mirra-lang', lang)}catch(_){} $('ban').classList.remove('on'); $('dato').textContent=''; pinta(); };
+document.addEventListener('click', () => $('ban').classList.remove('on'));
+setInterval(() => { if (g) fume(); }, 900);
+pinta();
+</script>
+</body>
+</html>
