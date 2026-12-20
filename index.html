@@ -395,6 +395,15 @@ html.nad .nadal{display:block}
 .nadal .cofre{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;font:inherit;color:#fff;cursor:pointer}
 .nadal .cofre b{font-size:16px;text-shadow:1.5px 1.5px 0 #000}
 .nadal .cofre.ab svg{animation:none} .nadal .cofre:not(.ab) svg{animation:nadBrilla 1.4s ease-in-out infinite alternate}
+.nadal .pers{display:block}
+.nadal .noel{position:absolute;left:4px;top:120px;width:78px;text-align:center;font-weight:900;font-size:12px;text-shadow:1px 1px 0 #000}
+.nadal .cofre .pers{width:74px;margin-bottom:-14px;position:relative;z-index:1}
+.nadal .cofre svg:not(.pers){width:86px;height:76px}
+.nadal .cofre i{font-style:normal;font-size:12px;font-weight:800;opacity:.9;margin-top:-4px}
+.nadal .cofre .pers{animation:none!important}
+.nadal .noxo{display:flex;align-items:center;gap:10px;background:#2B2B2B;color:#fff}
+.nadal .noxo .pers{width:84px;flex:none}
+.nadal .noxo .nm{color:#B9D36A}
 .nadal .fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .nadal .fila a img{width:56px;height:56px}
 .nadal .btn{display:inline-block;background:#E0312B;color:#fff;border:3px solid #000;border-radius:99px;font-weight:900;font-size:17px;padding:8px 18px;box-shadow:4px 4px 0 #000;text-decoration:none;cursor:pointer;font-family:inherit}
@@ -1534,11 +1543,11 @@ document.addEventListener('click', e => {
 const NADAL = {
   arbore: [['Chamuscón',5],['Mandato',5],['Roles Ocultos',10],['Laberintoff',10],['Barullo',15]],
   dias: { '12-26':['Ese bicho son eu','Red Flags'], '12-27':['Epostracismo','Tazos'], '12-28':['Turbozorra'], '12-29':['Queixo Rodante','Caldeiro'],
-          '12-30':['Invasons','Futbolas'], '12-31':['Badaladas','Mito Mito Gorgorito'], '01-01':['Chis!','In bocca al lupo'], '01-02':['ImproApp','Escaleta'],
-          '01-03':['Matamiolos','Xadrez'], '01-04':['Particol','Rastral'], '01-05':['Axente KK','Sinapse'] },
-  reis: [['ouro','🪙','Ouro','#F5D23A',['Xogun','Forxa','Libro de heroes','SATB','Opera Time']],
-         ['incenso','💨','Incenso','#B9A6E0',['Acordarche','Oído Fino','Gymstrument','¡Prevenidas!','Harmonicreques']],
-         ['mirra','🏺','Mirra','#8A5A3A',['Mirra']]],
+          '12-30':['Invasons','Futbolas'], '12-31':['Badaladas'], '01-01':['In bocca al lupo','Chuletaria','Chis!'], '01-02':['ImproApp','Escaleta','Son do show'],
+          '01-03':['Matamiolos','Xadrez','Terna'], '01-04':['Particol','Rastral','Pedeefe'], '01-05':['Axente KK','Sinapse','Mito Mito Gorgorito'] },
+  reis: [['ouro','Melchor','Ouro','#F5D23A',['Xogun','Forxa','Libro de heroes','SATB','Opera Time','Que tipo!']],
+         ['incenso','Gaspar','Incenso','#B9A6E0',['Acordarche','Oído Fino','Gymstrument','¡Prevenidas!','Harmonicreques','Toxo']],
+         ['mirra','Baltasar','Mirra','#8A5A3A',['Mirra']]],
   // seguro: se non hai xente abondo, cada agasallo ábrese só a esta hora do 25 (Madrid)
   horas: [11, 13.5, 16, 18.5, 21]
 };
@@ -1574,6 +1583,38 @@ const NADAL = {
   let estado = null, tickArb = 0;
   const abertoPorHora = k => { const ag = new Date(); const h = +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'numeric',hour12:false}).format(ag) + ag.getMinutes()/60;
     return new URLSearchParams(location.search).get('nadal') ? false : h >= NADAL.horas[k]; };
+
+  // ----- personaxes (Papá Noel, Papá Noxo, Reis) -----
+  const L = 'stroke="#000" stroke-width="3" stroke-linejoin="round"';
+  function noel(malo){
+    const gorro = malo ? '#2B2B2B' : '#E0312B', pel = '#F6C9A0';
+    const ollos = malo ? `<path d="M36 46 L46 50 M64 46 L54 50" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="54" r="3"/><circle cx="58" cy="54" r="3"/>`
+                       : `<circle cx="42" cy="52" r="3.5"/><circle cx="58" cy="52" r="3.5"/><path d="M36 45 Q42 41 47 45 M53 45 Q58 41 64 45" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const boca = malo ? `<path d="M40 70 L45 66 L50 70 L55 66 L60 70" stroke="#000" stroke-width="3" fill="#fff"/>` : `<path d="M42 68 Q50 75 58 68" stroke="#000" stroke-width="3" fill="#C2301F"/>`;
+    return `<svg viewBox="0 0 100 110" class="pers">
+      <path d="M16 106 Q18 82 50 80 Q82 82 84 106 Z" fill="${gorro}" ${L}/>
+      <path d="M22 58 Q20 96 50 100 Q80 96 78 58 Z" fill="#fff" ${L}/>
+      <circle cx="50" cy="54" r="22" fill="${pel}" ${L}/>
+      ${ollos}<circle cx="50" cy="60" r="5" fill="${malo?'#B9D36A':'#F08A80'}" ${L}/>
+      <path d="M30 62 Q40 72 50 64 Q60 72 70 62" fill="#fff" ${L}/>${boca}
+      <path d="M24 40 Q30 6 70 14 Q88 24 86 44 Z" fill="${gorro}" ${L}/>
+      <rect x="22" y="34" width="56" height="12" rx="6" fill="#fff" ${L}/><circle cx="86" cy="46" r="7" fill="#fff" ${L}/>
+      ${malo?'<path d="M30 20 L26 6 L36 16 M66 13 L72 0 L74 16" fill="#2B2B2B" '+L+'/>':''}</svg>`;
+  }
+  function rei(id){
+    const d = { ouro:{pel:'#F6C9A0', barba:'#F4F4F4', capa:'#C2301F', coroa:'#F5D23A'},
+                incenso:{pel:'#F1C08E', barba:'#B5652B', capa:'#1F8A4C', coroa:'#F5D23A'},
+                mirra:{pel:'#8A5530', barba:'#1E1A18', capa:'#6E3A9A', coroa:'#F5D23A'} }[id];
+    const coroa = id==='mirra'
+      ? `<path d="M26 40 Q28 14 50 14 Q72 14 74 40 Z" fill="#fff" ${L}/><path d="M28 34 Q50 26 72 34" stroke="${d.capa}" stroke-width="5" fill="none"/><circle cx="50" cy="24" r="5" fill="#E0312B" ${L}/>`
+      : `<path d="M28 40 L26 14 L38 26 L50 8 L62 26 L74 14 L72 40 Z" fill="${d.coroa}" ${L}/><circle cx="50" cy="30" r="4" fill="#E0312B" ${L}/>`;
+    return `<svg viewBox="0 0 100 110" class="pers">
+      <path d="M14 106 Q16 80 50 78 Q84 80 86 106 Z" fill="${d.capa}" ${L}/>
+      <circle cx="50" cy="52" r="21" fill="${d.pel}" ${L}/>
+      <path d="M30 56 Q30 ${id==='ouro'?96:84} 50 ${id==='ouro'?100:88} Q70 ${id==='ouro'?96:84} 70 56 Q60 64 50 62 Q40 64 30 56 Z" fill="${d.barba}" ${L}/>
+      <circle cx="42" cy="50" r="3"/><circle cx="58" cy="50" r="3"/><path d="M44 68 Q50 72 56 68" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      ${coroa}</svg>`;
+  }
   function pintaArbore(){
     const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
     const ab = est.map((e,k) => e.aberto || abertoPorHora(k));
@@ -1584,6 +1625,7 @@ const NADAL = {
       <text x="125" y="34" font-size="44" text-anchor="middle">⭐</text>
       ${[[95,110,'#E0312B'],[150,128,'#F5D23A'],[80,190,'#2F6FE0'],[165,205,'#fff'],[120,175,'#E0312B'],[60,280,'#F5D23A'],[130,265,'#2F6FE0'],[190,290,'#E0312B']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#000" stroke-width="2.5"/>`).join('')}
       <path d="M60 150 Q125 175 190 150 M45 250 Q125 280 205 250" stroke="#F5D23A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
+      <div class="noel">${noel(false)}<span>Papá Noel</span></div>
       <div class="regs">${est.map((e,k) => { const n = NADAL.arbore[k][0];
         if (ab[k]) return `<div class="reg">${ligazon(n, img(n))}<div class="cont">✓ ${esc(n)}</div></div>`;
         const xa = (()=>{try{return localStorage.getItem('cag-arb-'+(k+1))}catch(_){return null}})();
@@ -1604,10 +1646,10 @@ const NADAL = {
     const K = 'cag-reis-'+(M===1?new Date().getFullYear():new Date().getFullYear()+1);
     const ab = (()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(_){return {}}})();
     const ultimo = NADAL.reis.filter(c => ab[c[0]]).pop();
-    sec.innerHTML = `<div class="cofres">${NADAL.reis.map(([id,e,n,c]) => `<button class="cofre ${ab[id]?'ab':''}" data-id="${id}">
+    sec.innerHTML = `<div class="cofres">${NADAL.reis.map(([id,e,n,c]) => `<button class="cofre ${ab[id]?'ab':''}" data-id="${id}">${rei(id)}
         <svg width="96" height="84" viewBox="0 0 100 86">${ab[id]?`<path d="M10 30 L20 4 L80 4 L90 30 Z" fill="${c}" stroke="#000" stroke-width="4" transform="rotate(-18 10 30)"/>`:`<path d="M10 34 Q50 8 90 34 Z" fill="${c}" stroke="#000" stroke-width="4"/>`}<rect x="10" y="34" width="80" height="48" rx="6" fill="${c}" stroke="#000" stroke-width="4"/><rect x="44" y="40" width="12" height="16" rx="3" fill="#111"/>${ab[id]?'<text x="50" y="40" font-size="26" text-anchor="middle">✨</text>':''}</svg>
-        <b>${e} ${n}</b><span class="cont">${ab[id]?'✓ aberto':'👆 abrir'}</span></button>`).join('')}</div>
-      ${NADAL.reis.filter(c => ab[c[0]]).map(([id,e,n,c,apps]) => `<div class="tarx" style="margin-top:14px"><div style="font-weight:900;margin-bottom:8px">${e} No cofre de ${n}…</div><div class="fila">${apps.map(a => ligazon(a, img(a))).join('')}</div></div>`).join('')}
+        <b>${e}</b><i>${n}</i><span class="cont">${ab[id]?'✓ aberto':'👆 abrir'}</span></button>`).join('')}</div>
+      ${NADAL.reis.filter(c => ab[c[0]]).map(([id,e,n,c,apps]) => `<div class="tarx" style="margin-top:14px"><div style="font-weight:900;margin-bottom:8px">No cofre de ${e} (${n.toLowerCase()})…</div><div class="fila">${apps.map(a => ligazon(a, img(a))).join('')}</div></div>`).join('')}
       ${NADAL.reis.every(c => ab[c[0]]) ? `<p class="axuda" style="margin-top:14px">🎉 Abriches os tres cofres!</p><p style="text-align:center;margin-top:8px"><button class="btn" id="verTodoReis">Ver toda a web</button></p>` : '<p class="axuda">Abre os tres cofres dos Reis 👑</p>'}
       ${grellaDias()}
       ${filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5')}
@@ -1625,6 +1667,7 @@ const NADAL = {
         <svg width="110" height="110" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FFF8E6" stroke="#000" stroke-width="5"/>${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<circle cx="${60+44*Math.sin(a)}" cy="${60-44*Math.cos(a)}" r="6" fill="#6BBF3A" stroke="#000" stroke-width="2"/>`}).join('')}<line x1="60" y1="60" x2="60" y2="18" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="57" y2="30" stroke="#E0312B" stroke-width="3" stroke-linecap="round"/></svg>
         <div style="font-size:32px;font-weight:900;color:#F5D23A;text-shadow:3px 3px 0 #000">BADALADAS</div>
         <div style="font-weight:700;margin:4px 0 10px">📝 Propósitos · 🍇 Uvas · 🥂 Brinde ás 00:00</div><span class="btn">ENTRAR</span></div>`) + (apps.length>1 ? `<div class="tarx" style="margin-top:12px">${apps.slice(1).map(n => tarxeta(n,'E TAMÉN HOXE')).join('')}</div>` : '');
+    else if (clave === '12-28') cab = `<div class="tarx noxo">${noel(true)}<div><div class="nm">Papá Noxo</div><div class="ds">O curmán malo de Papá Noel deixou un único agasallo. Sorte… 😈</div></div></div><div class="tarx" style="margin-top:12px">${apps.map(n => tarxeta(n)).join('')}</div>`;
     else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
     sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5') + filaMini('🚪 Os 24 do Advento', advento, 'todos abertos');

@@ -43,28 +43,32 @@
   "Futbolas"
  ],
  "12-31": [
-  "Badaladas",
-  "Mito Mito Gorgorito"
+  "Badaladas"
  ],
  "01-01": [
-  "Chis!",
-  "In bocca al lupo"
+  "In bocca al lupo",
+  "Chuletaria",
+  "Chis!"
  ],
  "01-02": [
   "ImproApp",
-  "Escaleta"
+  "Escaleta",
+  "Son do show"
  ],
  "01-03": [
   "Matamiolos",
-  "Xadrez"
+  "Xadrez",
+  "Terna"
  ],
  "01-04": [
   "Particol",
-  "Rastral"
+  "Rastral",
+  "Pedeefe"
  ],
  "01-05": [
   "Axente KK",
-  "Sinapse"
+  "Sinapse",
+  "Mito Mito Gorgorito"
  ],
  "01-06": {
   "ouro": [
@@ -72,14 +76,16 @@
    "Forxa",
    "Libro de heroes",
    "SATB",
-   "Opera Time"
+   "Opera Time",
+   "Que tipo!"
   ],
   "incenso": [
    "Acordarche",
    "Oído Fino",
    "Gymstrument",
    "¡Prevenidas!",
-   "Harmonicreques"
+   "Harmonicreques",
+   "Toxo"
   ],
   "mirra": [
    "Mirra"
