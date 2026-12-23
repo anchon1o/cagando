@@ -1380,10 +1380,11 @@ async function dataReal(){
   function modo(){
     const adv = !verTodo();
     document.body.classList.toggle('modo-advento', adv);
-    document.documentElement.classList.toggle('adv', adv);
+    const noSalon = document.documentElement.classList.contains('nad');   // o 24 pódese entrar directo ao salón
+    document.documentElement.classList.toggle('adv', adv && !noSalon);
     sec.hidden = !adv;
     document.getElementById('volver-advento').hidden = adv;
-    lema.textContent = adv ? 'Calendario de Advento: unha portiña cada día.' : lemaOrixinal;
+    if (!noSalon) lema.textContent = adv ? 'Calendario de Advento: unha portiña cada día.' : lemaOrixinal;
   }
   document.getElementById('volver-advento').onclick = () => { try { localStorage.removeItem('cagando-abrirtodo'); } catch(e){} modo(); pinta(); window.scrollTo({top:0}); };
 
@@ -1522,7 +1523,7 @@ async function dataReal(){
     if (n <= d || est.trampas.includes(n)) abrir(n, false); else pedirChocolatina(n);
   });
 
-  function arrancar(){ iniciado = true; document.documentElement.classList.add('adv'); pinta(); modo(); }
+  function arrancar(){ iniciado = true; if (!document.documentElement.classList.contains('nad')) document.documentElement.classList.add('adv'); pinta(); modo(); }
   function saír(){ document.documentElement.classList.remove('adv'); document.body.classList.remove('modo-advento'); sec.hidden = true; lema.textContent = lemaOrixinal; }
   if (enRango()) arrancar(); else saír();
   if (!proba && !window.NAD_CAL){
