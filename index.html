@@ -16,6 +16,8 @@ var qn=new URLSearchParams(location.search).get('nadal');if(qn){qn=qn.split('-')
 if(!t&&((M===12&&D>=25)||(M===1&&D<=6))){var r0=document.documentElement;r0.classList.remove('adv');r0.classList.add('nad');window.NAD_MD=[M,D];
 var NP=M===12&&D===25?['#17683F',1]:M===12&&D===31?['#1A0F2E',1]:M===1&&D===6?['#2E1546',1]:[['#B3262E',1],['#1B2A5A',1],['#5B2A86',1],['#17683F',1]][((M===12?D-26:D+5))%4];
 r0.style.setProperty('--nad-fondo',NP[0]);var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=NP[0]}
+var r1=document.documentElement,Y1=+f[0];if(!t&&location.hash==='#calendario'&&r1.classList.contains('nad')){r1.classList.remove('nad');r1.classList.add('adv');window.NAD_CAL=(M===12?Y1:Y1-1)}
+if(!t&&location.hash==='#salon'&&M===12&&D===24){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
 window.coresAdvento=function(d){/* a cor do calendario cambia cada día, igual que nas historias de Instagram */
 var P={amarelo:['#F5D23A','#E0B91F','#B8920F','#FFE680','#E0312B',0],verde:['#17683F','#0F4E2F','#0A3A22','#3E9A68','#F5D23A',1],
 vermello:['#B3262E','#8A1C23','#6A141A','#D9545B','#F5D23A',1],azul:['#1B2A5A','#121D42','#0B1430','#3A4F8F','#F5D23A',1],
@@ -404,6 +406,17 @@ html.nad .nadal{display:block}
 .nadal .noxo{display:flex;align-items:center;gap:10px;background:#2B2B2B;color:#fff}
 .nadal .noxo .pers{width:84px;flex:none}
 .nadal .noxo .nm{color:#B9D36A}
+.nadal .calad{position:absolute;right:4px;top:120px;width:82px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;font-weight:900;font-size:12px;line-height:1.1;text-shadow:1px 1px 0 #000;text-align:center}
+.nadal .calad svg{display:block;margin:0 auto 3px;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35));animation:abanear 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.nadal .vercal{color:#F5D23A;text-decoration:underline;font-weight:800}
+.nadal .bloqueo .sombra{position:relative;width:150px;margin:0 auto 6px}
+.nadal .bloqueo .sombra svg{width:150px;filter:brightness(0) drop-shadow(0 0 14px rgba(255,240,180,.7))}
+.nadal .bloqueo .sombra span{position:absolute;left:0;right:0;top:42px;text-align:center;font-size:64px;font-weight:900;color:#F5D23A;text-shadow:3px 3px 0 #000}
+.nadal .bloqueo .prog{position:relative;height:26px;border:3px solid #000;border-radius:99px;background:#fff;margin:14px 10px;overflow:hidden}
+.nadal .bloqueo .prog i{position:absolute;left:0;top:0;bottom:0;background:#F5D23A}
+.nadal .bloqueo .prog b{position:relative;line-height:20px;color:#000}
+.ir-salon{text-align:center;margin:18px 0 0}
+.ir-salon .btn{display:inline-block;background:#E0312B;color:#fff;border:3px solid #000;border-radius:99px;font:inherit;font-weight:900;font-size:17px;padding:8px 18px;box-shadow:4px 4px 0 #000;cursor:pointer}
 .nadal .fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .nadal .fila a img{width:56px;height:56px}
 .nadal .btn{display:inline-block;background:#E0312B;color:#fff;border:3px solid #000;border-radius:99px;font-weight:900;font-size:17px;padding:8px 18px;box-shadow:4px 4px 0 #000;text-decoration:none;cursor:pointer;font-family:inherit}
@@ -468,6 +481,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
         <h2 class="taboleiro-titulo">Calendario de <span>Advento</span></h2>
         <ul class="portas" id="portas"></ul>
       </div>
+      <p class="ir-salon" id="ir-salon" hidden><button class="btn" type="button"></button></p>
       <p class="advento-axuda">Un xogo novo cada día ata o 24. Toca a tapa dunha portiña aberta para pechala. Abrir unha antes de tempo custa unha chocolatina 🍫: consíguea compartindo o calendario.</p>
     </section>
     <section class="nadal" id="nadal" aria-label="Nadal ata Reis"></section>
@@ -1335,6 +1349,11 @@ async function dataReal(){
   const proba = new URLSearchParams(location.search).get('advento');
   let hoxeStr = proba ? await dataReal() : madrid(new Date());
   let {y, m, d} = ddmm(hoxeStr);
+  if (window.NAD_CAL){ y = window.NAD_CAL; m = 12; d = 24; hoxeStr = y + '-12-24'; }
+  { const bs = document.getElementById('ir-salon');
+    if (window.NAD_CAL || (m === 12 && d === 24)){ bs.hidden = false; const b = bs.querySelector('button');
+      b.textContent = window.NAD_CAL ? '🎄 Volver ao salón de Nadal' : '🎄 Asómate ao salón de Nadal';
+      b.onclick = () => { history.replaceState(null, '', location.pathname + location.search + (window.NAD_CAL ? '' : '#salon')); location.reload(); }; } }
   const enRango = () => m === 12 && d >= 1 && d <= 24;
   let iniciado = false;
   const KEY = K_ADV + y;
@@ -1495,7 +1514,7 @@ async function dataReal(){
   function arrancar(){ iniciado = true; document.documentElement.classList.add('adv'); pinta(); modo(); }
   function saír(){ document.documentElement.classList.remove('adv'); document.body.classList.remove('modo-advento'); sec.hidden = true; lema.textContent = lemaOrixinal; }
   if (enRango()) arrancar(); else saír();
-  if (!proba){
+  if (!proba && !window.NAD_CAL){
     try {   // a data do servidor manda: cambiar o reloxo do móbil non vale
       const r = await fetch(location.origin + '/?h=' + Date.now(), {method:'HEAD', cache:'no-store'});
       const h = r.headers.get('date');
@@ -1578,6 +1597,19 @@ const NADAL = {
       <div class="dia ${hoxeN>=12?'hoxe':''}"><span class="pr">👑</span><span>6 xan</span></div></div>`;
   const filaMini = (titulo, nomes, dereita='') => `<h3><span>${titulo}</span><span>${dereita}</span></h3><div class="mini">${nomes.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}" title="${esc(n)}">`)).join('')}</div>`;
   const arboreApps = NADAL.arbore.map(x => x[0]);
+  const irCal = () => { history.replaceState(null, '', location.pathname + location.search + (window.NAD_PREVIA ? '' : '#calendario')); location.reload(); };
+  const anoAdv = (() => { const y = +new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date()); return M === 12 ? y : y - 1; })();
+  const nAbertas = (() => { try { const e = JSON.parse(localStorage.getItem(K_ADV + anoAdv)) || {}; return new Set((e.abertas||[]).filter(n => n>=1 && n<=24)).size; } catch(_){ return 0; } })();
+  const calSVG = `<svg viewBox="0 0 80 80" width="74" height="74"><rect x="4" y="6" width="72" height="70" rx="8" fill="#E0312B" stroke="#000" stroke-width="4"/>${[0,1,2].map(r=>[0,1,2].map(c2=>`<rect x="${12+c2*21}" y="${14+r*20}" width="15" height="15" rx="3" fill="${(r+c2)%2?'#F5D23A':'#fff'}" stroke="#000" stroke-width="2.5"/>`).join('')).join('')}</svg>`;
+  function pintaBloqueo(){
+    sec.innerHTML = `<div class="tarx bloqueo" style="text-align:center">
+      <div class="sombra">${noel(false)}<span>?</span></div>
+      <div class="nm">O salón de Nadal está pechado 🔒</div>
+      <div class="ds">Para entrar, abre antes as 24 portiñas do calendario de Advento.</div>
+      <div class="prog"><i style="width:${nAbertas/24*100}%"></i><b>${nAbertas}/24</b></div>
+      <button class="btn" type="button" id="irCal">🚪 Ir ao calendario</button></div>`;
+    document.getElementById('irCal').onclick = irCal;
+  }
 
   // ----- 25: a árbore -----
   let estado = null, tickArb = 0;
@@ -1617,8 +1649,9 @@ const NADAL = {
   }
   function pintaArbore(){
     const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
-    const ab = est.map((e,k) => e.aberto || abertoPorHora(k));
-    const actual = ab.indexOf(false);
+    const previa = !!window.NAD_PREVIA;
+    const ab = est.map((e,k) => !previa && (e.aberto || abertoPorHora(k)));
+    const actual = previa ? -2 : ab.indexOf(false);
     const cores = ['#E0312B','#2F6FE0','#F5D23A','#8350B0','#1FA35B'], tam = [[58,50],[56,46],[64,54],[60,62],[74,66]];
     sec.innerHTML = `<div class="esc">
       <svg class="arb" viewBox="0 0 250 330"><polygon points="125,20 40,140 80,140 20,240 75,240 10,320 240,320 175,240 230,240 170,140 210,140" fill="#0F4E2F" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
@@ -1626,12 +1659,14 @@ const NADAL = {
       ${[[95,110,'#E0312B'],[150,128,'#F5D23A'],[80,190,'#2F6FE0'],[165,205,'#fff'],[120,175,'#E0312B'],[60,280,'#F5D23A'],[130,265,'#2F6FE0'],[190,290,'#E0312B']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#000" stroke-width="2.5"/>`).join('')}
       <path d="M60 150 Q125 175 190 150 M45 250 Q125 280 205 250" stroke="#F5D23A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
       <div class="noel">${noel(false)}<span>Papá Noel</span></div>
+      <button class="calad" type="button" id="calad">${calSVG}<span>Calendario de Advento</span></button>
       <div class="regs">${est.map((e,k) => { const n = NADAL.arbore[k][0];
         if (ab[k]) return `<div class="reg">${ligazon(n, img(n))}<div class="cont">✓ ${esc(n)}</div></div>`;
         const xa = (()=>{try{return localStorage.getItem('cag-arb-'+(k+1))}catch(_){return null}})();
-        return `<button class="reg ${k===actual?'toca':''}" data-k="${k}" ${k!==actual?'disabled':''}><div class="caixa" style="width:${tam[k][0]}px;height:${tam[k][1]}px;background:${cores[k]}"></div><div class="cont">${k===actual?(xa?'✓ ':'👆 ')+e.toques+'/'+e.lim:'🔒 '+e.lim}</div></button>`; }).join('')}</div></div>
-      <p class="axuda">${actual<0?'Abrimos todos os agasallos entre todos! 🎉':'Toca o agasallo que brilla. Ábrese cando o toquen '+est[actual].lim+' persoas: compárteo!'}</p>
-      ${filaMini('🚪 Os 24 do Advento', advento, 'todos abertos')}`;
+        return `<button class="reg ${k===actual?'toca':''}" data-k="${k}" ${k!==actual?'disabled':''}><div class="caixa" style="width:${tam[k][0]}px;height:${tam[k][1]}px;background:${cores[k]}"></div><div class="cont">${k===actual?(xa?'✓ ':'👆 ')+e.toques+'/'+e.lim:(previa?'🔒 00:00':'🔒 '+e.lim)}</div></button>`; }).join('')}</div></div>
+      <p class="axuda">${previa?'Os agasallos non se poden abrir ata as 12 da noite 🕛'+(nAbertas<24?'. Para entrar mañá, abre antes as 24 portiñas (levas '+nAbertas+'/24).':'. Xa tes as 24 portiñas abertas: mañá entras directo!'):actual<0?'Abrimos todos os agasallos entre todos! 🎉':'Toca o agasallo que brilla. Ábrese cando o toquen '+est[actual].lim+' persoas: compárteo!'}</p>
+      ${filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
+    document.getElementById('calad').onclick = irCal;
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
       try { if (localStorage.getItem(kk)) { b.querySelector('.cont').textContent = 'Xa tocaches! Compárteo 😉'; return; } localStorage.setItem(kk,'1'); } catch(_){}
@@ -1653,7 +1688,7 @@ const NADAL = {
       ${NADAL.reis.every(c => ab[c[0]]) ? `<p class="axuda" style="margin-top:14px">🎉 Abriches os tres cofres!</p><p style="text-align:center;margin-top:8px"><button class="btn" id="verTodoReis">Ver toda a web</button></p>` : '<p class="axuda">Abre os tres cofres dos Reis 👑</p>'}
       ${grellaDias()}
       ${filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5')}
-      ${filaMini('🚪 Os 24 do Advento', advento, 'todos abertos')}`;
+      ${filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
     sec.querySelectorAll('.cofre').forEach(b => b.onclick = () => { if (ab[b.dataset.id]) return; ab[b.dataset.id] = 1; try{localStorage.setItem(K, JSON.stringify(ab))}catch(_){}
       window.sonPorta && sonPorta(true); pintaReis(); });
     const vt = document.getElementById('verTodoReis'); if (vt) vt.onclick = () => { try{localStorage.setItem('cagando-abrirtodo','1')}catch(_){} location.href = location.pathname; };
@@ -1670,13 +1705,17 @@ const NADAL = {
     else if (clave === '12-28') cab = `<div class="tarx noxo">${noel(true)}<div><div class="nm">Papá Noxo</div><div class="ds">O curmán malo de Papá Noel deixou un único agasallo. Sorte… 😈</div></div></div><div class="tarx" style="margin-top:12px">${apps.map(n => tarxeta(n)).join('')}</div>`;
     else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
-    sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5') + filaMini('🚪 Os 24 do Advento', advento, 'todos abertos');
+    sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5') + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
   }
 
-  if (clave === '12-25'){ lema.textContent = 'Bo Nadal! Abrimos os agasallos entre todos 🎄'; pintaArbore(); refrescaArbore(); tickArb = setInterval(refrescaArbore, 6000); }
+  if (window.NAD_PREVIA){ lema.textContent = 'Asómate ao salón: mañá abrimos os agasallos 🎄'; pintaArbore(); }
+  else if (clave === '12-25' && nAbertas < 24){ lema.textContent = 'Bo Nadal! 🎄'; pintaBloqueo(); }
+  else if (clave === '12-25'){ lema.textContent = 'Bo Nadal! Abrimos os agasallos entre todos 🎄'; pintaArbore(); refrescaArbore(); tickArb = setInterval(refrescaArbore, 6000); }
   else if (clave === '01-06'){ lema.textContent = 'Chegaron os Reis 👑'; pintaReis(); }
   else { lema.textContent = clave === '12-31' ? 'Noitevella 🥂' : 'Un agasallo cada día ata Reis 🎁'; pintaDia(); }
 })();
+
+addEventListener('hashchange', () => location.reload());
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
