@@ -17,12 +17,13 @@ if(!t&&((M===12&&D>=25)||(M===1&&D<=6))){var r0=document.documentElement;r0.clas
 var NP=M===12&&D===25?['#17683F',1]:M===12&&D===31?['#1A0F2E',1]:M===1&&D===6?['#2E1546',1]:[['#B3262E',1],['#1B2A5A',1],['#5B2A86',1],['#17683F',1]][((M===12?D-26:D+5))%4];
 r0.style.setProperty('--nad-fondo',NP[0]);var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=NP[0]}
 var r1=document.documentElement,Y1=+f[0];if(!t&&location.hash==='#calendario'&&r1.classList.contains('nad')){r1.classList.remove('nad');r1.classList.add('adv');window.NAD_CAL=(M===12?Y1:Y1-1)}
-if(!t&&location.hash==='#salon'&&M===12&&D===24){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
+if(!t&&M===12&&D===24)window.NAD_24=1;
+if(window.NAD_24&&location.hash==='#salon'){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
 window.coresAdvento=function(d){/* a cor do calendario cambia cada día, igual que nas historias de Instagram */
 var P={amarelo:['#F5D23A','#E0B91F','#B8920F','#FFE680','#E0312B',0],verde:['#17683F','#0F4E2F','#0A3A22','#3E9A68','#F5D23A',1],
 vermello:['#B3262E','#8A1C23','#6A141A','#D9545B','#F5D23A',1],azul:['#1B2A5A','#121D42','#0B1430','#3A4F8F','#F5D23A',1],
 morado:['#5B2A86','#432063','#2E1546','#8350B0','#F5D23A',1]};
-var c=d<7?P.amarelo:P[['verde','vermello','azul','morado'][(d-7)%4]],r=document.documentElement,n=['fondo','reverso','dob-esc','dob-cla','acento'];
+var c=d<7||d===24?P.amarelo:P[['verde','vermello','azul','morado'][(d-7)%4]],r=document.documentElement,n=['fondo','reverso','dob-esc','dob-cla','acento'];
 for(var i=0;i<5;i++)r.style.setProperty('--adv-'+n[i],c[i]);r.classList.toggle('adv-escuro',!!c[5]);
 var m=document.querySelector('meta[name=theme-color]');if(m&&r.classList.contains('adv'))m.content=c[0]};
 coresAdvento(D)}catch(e){}
@@ -381,24 +382,34 @@ html.nad .nadal{display:block}
 .nadal .dia .pr{font-size:26px}
 .nadal .mini{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .nadal .mini img{width:100%;aspect-ratio:1;border-radius:8px;border:2px solid #000;display:block;object-fit:cover;background:#fff}
-.nadal .esc{position:relative;height:440px}
-.nadal .arb{position:absolute;left:50%;top:0;transform:translateX(-50%);width:250px}
-.nadal .regs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;gap:6px}
-.nadal .reg{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-.nadal .caixa{position:relative;border:3px solid #000;border-radius:6px;box-shadow:3px 3px 0 #000}
-.nadal .caixa::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:#F5D23A;border-left:2px solid #000;border-right:2px solid #000}
-.nadal .caixa::after{content:"🎀";position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:24px}
-.nadal .cont{margin-top:5px;font-size:11px;font-weight:900;background:#fff;color:#111;border:2px solid #000;border-radius:99px;padding:0 6px;white-space:nowrap}
-.nadal .reg.toca .caixa{animation:nadBrilla 1.1s ease-in-out infinite alternate}
+.nadal .conta{text-align:center;margin:2px 0 10px;font-weight:800;font-size:14px;line-height:1.15;text-shadow:1px 1px 0 #000}
+.nadal .conta .rel{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:5px}
+.nadal .conta .rel b{min-width:54px;padding:3px 6px 4px;background:#FFF8E6;color:#111;border:3px solid #000;border-radius:12px;box-shadow:3px 3px 0 #000;font-size:29px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:none}
+.nadal .conta .rel i{font-style:normal;font-size:24px;color:#F5D23A}
+.nadal .esc{position:relative;margin:0 calc(50% - 50vw);aspect-ratio:1080/1240;overflow:hidden;background:#17683F;border:solid #000;border-width:4px 0}
+@media (min-width:560px){.nadal .esc{margin:0;border-width:4px;border-radius:22px}}
+.nadal .mundo{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.nadal .mundo .sal-capa{left:0;top:330px;width:1080px;height:1250px}
+.nadal .regs{position:absolute;left:0;top:0;width:1080px;height:1580px;pointer-events:none}
+.nadal .reg{position:absolute;display:block;pointer-events:auto;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nadal .reg svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 92%}
+.nadal .reg.sacode svg{animation:sacode .6s ease-in-out}
+@keyframes sacode{0%,100%{transform:none}15%{transform:rotate(-7deg)}35%{transform:rotate(6deg) translateY(-14px)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg) translateY(-6px)}}
+.nadal .reg.toca svg{animation:nadBrilla 1.1s ease-in-out infinite alternate}
+.nadal .cont{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:31px;line-height:42px;font-weight:900;background:#fff;color:#111;border:6px solid #000;border-radius:99px;padding:0 15px;white-space:nowrap;max-width:226px;overflow:hidden;text-overflow:ellipsis}
 @keyframes nadBrilla{from{filter:drop-shadow(0 0 2px #F5D23A);transform:rotate(-3deg)}to{filter:drop-shadow(0 0 14px #F5D23A);transform:rotate(3deg) scale(1.06)}}
-.nadal .reg[disabled]{cursor:default}
+.nadal .calad{position:absolute;left:730px;top:380px;width:300px;height:460px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nadal .globo{position:absolute;left:12px;right:12px;bottom:34%;margin:auto;width:fit-content;max-width:330px;background:#FFF8E6;color:#111;border:3px solid #000;border-radius:16px;box-shadow:4px 4px 0 #000;padding:8px 14px;text-align:center;font-weight:700;font-size:14px;line-height:1.25;pointer-events:none;opacity:0;transform:translateY(10px) scale(.9);transition:.22s}
+.nadal .globo.ve{opacity:1;transform:none}.nadal .globo b{display:block;font-size:18px;font-weight:800;line-height:1.15;margin-bottom:2px}
+html.nad .lema{max-width:none}
+.nadal .volta{text-align:center;margin:12px 0 0}
+html.adv .ir-salon{position:sticky;bottom:12px;z-index:9;margin:14px 0 0}
 .nadal .axuda{text-align:center;font-weight:800;font-size:13px;margin:8px 0 0;text-shadow:1px 1px 0 #000}
 .nadal .cofres{display:flex;justify-content:space-around;margin-top:6px}
 .nadal .cofre{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;font:inherit;color:#fff;cursor:pointer}
 .nadal .cofre b{font-size:16px;text-shadow:1.5px 1.5px 0 #000}
 .nadal .cofre.ab svg{animation:none} .nadal .cofre:not(.ab) svg{animation:nadBrilla 1.4s ease-in-out infinite alternate}
 .nadal .pers{display:block}
-.nadal .noel{position:absolute;left:4px;top:120px;width:78px;text-align:center;font-weight:900;font-size:12px;text-shadow:1px 1px 0 #000}
 .nadal .cofre .pers{width:74px;margin-bottom:-14px;position:relative;z-index:1}
 .nadal .cofre svg:not(.pers){width:86px;height:76px}
 .nadal .cofre i{font-style:normal;font-size:12px;font-weight:800;opacity:.9;margin-top:-4px}
@@ -406,8 +417,6 @@ html.nad .nadal{display:block}
 .nadal .noxo{display:flex;align-items:center;gap:10px;background:#2B2B2B;color:#fff}
 .nadal .noxo .pers{width:84px;flex:none}
 .nadal .noxo .nm{color:#B9D36A}
-.nadal .calad{position:absolute;right:4px;top:120px;width:82px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;font-weight:900;font-size:12px;line-height:1.1;text-shadow:1px 1px 0 #000;text-align:center}
-.nadal .calad svg{display:block;margin:0 auto 3px;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35));animation:abanear 2.4s ease-in-out infinite;transform-origin:50% 100%}
 .nadal .vercal{color:#F5D23A;text-decoration:underline;font-weight:800}
 .nadal .bloqueo .sombra{position:relative;width:150px;margin:0 auto 6px}
 .nadal .bloqueo .sombra svg{width:150px;filter:brightness(0) drop-shadow(0 0 14px rgba(255,240,180,.7))}
@@ -508,6 +517,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel" id="trampa" aria-labelledby="trampa-titulo"></dialog>
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
+<script src="/salon.js"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1344,16 +1354,17 @@ async function dataReal(){
 }
 
 (async function iniciarAdvento(){
-  if (document.documentElement.classList.contains('nad')) return;   // do 25 dec ao 6 xan manda o modo Nadal
+  if (document.documentElement.classList.contains('nad') && !window.NAD_24) return;   // do 25 dec ao 6 xan manda o modo Nadal
   /* primeiro coa data do dispositivo (inmediato, sen parpadeo); despois confírmase coa do servidor */
   const proba = new URLSearchParams(location.search).get('advento');
   let hoxeStr = proba ? await dataReal() : madrid(new Date());
   let {y, m, d} = ddmm(hoxeStr);
   if (window.NAD_CAL){ y = window.NAD_CAL; m = 12; d = 24; hoxeStr = y + '-12-24'; }
   { const bs = document.getElementById('ir-salon');
-    if (window.NAD_CAL || (m === 12 && d === 24)){ bs.hidden = false; const b = bs.querySelector('button');
+    if (window.NAD_CAL || window.NAD_24){ bs.hidden = false; const b = bs.querySelector('button');
       b.textContent = window.NAD_CAL ? '🎄 Volver ao salón de Nadal' : '🎄 Asómate ao salón de Nadal';
-      b.onclick = () => { history.replaceState(null, '', location.pathname + location.search + (window.NAD_CAL ? '' : '#salon')); location.reload(); }; } }
+      b.onclick = () => { if (window.irSalon) return irSalon(); try { sessionStorage.setItem('cag-zoom','1'); } catch(e){}
+        history.replaceState(null, '', location.pathname + location.search); location.reload(); }; } }
   const enRango = () => m === 12 && d >= 1 && d <= 24;
   let iniciado = false;
   const KEY = K_ADV + y;
@@ -1571,7 +1582,8 @@ const NADAL = {
   horas: [11, 13.5, 16, 18.5, 21]
 };
 (function iniciarNadal(){
-  if (!document.documentElement.classList.contains('nad')) return;
+  if (window.NAD_24){ window.NAD_MD = [12,25]; window.NAD_PREVIA = 1; }
+  else if (!document.documentElement.classList.contains('nad')) return;
   const [M, D] = window.NAD_MD;
   const sec = document.getElementById('nadal'), lema = document.querySelector('.lema');
   const limpa = n => n.replace(/\u00AD/g,'');
@@ -1597,10 +1609,12 @@ const NADAL = {
       <div class="dia ${hoxeN>=12?'hoxe':''}"><span class="pr">👑</span><span>6 xan</span></div></div>`;
   const filaMini = (titulo, nomes, dereita='') => `<h3><span>${titulo}</span><span>${dereita}</span></h3><div class="mini">${nomes.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}" title="${esc(n)}">`)).join('')}</div>`;
   const arboreApps = NADAL.arbore.map(x => x[0]);
-  const irCal = () => { history.replaceState(null, '', location.pathname + location.search + (window.NAD_PREVIA ? '' : '#calendario')); location.reload(); };
+  const irCal = () => zoomSalon(true, () => {
+    if (window.NAD_24){ mostra(false); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#calendario'); location.reload(); });
   const anoAdv = (() => { const y = +new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date()); return M === 12 ? y : y - 1; })();
-  const nAbertas = (() => { try { const e = JSON.parse(localStorage.getItem(K_ADV + anoAdv)) || {}; return new Set((e.abertas||[]).filter(n => n>=1 && n<=24)).size; } catch(_){ return 0; } })();
-  const calSVG = `<svg viewBox="0 0 80 80" width="74" height="74"><rect x="4" y="6" width="72" height="70" rx="8" fill="#E0312B" stroke="#000" stroke-width="4"/>${[0,1,2].map(r=>[0,1,2].map(c2=>`<rect x="${12+c2*21}" y="${14+r*20}" width="15" height="15" rx="3" fill="${(r+c2)%2?'#F5D23A':'#fff'}" stroke="#000" stroke-width="2.5"/>`).join('')).join('')}</svg>`;
+  const abertas = () => { try { const e = JSON.parse(localStorage.getItem(K_ADV + anoAdv)) || {}; return new Set((e.abertas||[]).filter(n => n>=1 && n<=24)); } catch(_){ return new Set(); } };
+  const nAbertas = abertas().size;
   function pintaBloqueo(){
     sec.innerHTML = `<div class="tarx bloqueo" style="text-align:center">
       <div class="sombra">${noel(false)}<span>?</span></div>
@@ -1647,33 +1661,84 @@ const NADAL = {
       <circle cx="42" cy="50" r="3"/><circle cx="58" cy="50" r="3"/><path d="M44 68 Q50 72 56 68" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       ${coroa}</svg>`;
   }
+  /* a escena está en salon.js (as mesmas coordenadas ca nos vídeos); aquí só se coloca, se anima e se lle poñen os agasallos */
+  const PISTAS = ['Cheira a queimado…', 'Ti mandas… ata que te boten.', 'Alguén desta sala minte.', 'Pase o que pase, non apagues a lanterna.', 'Este pide xente, unha mesa e moito ruído.'];
+  const dous = n => String(n).padStart(2,'0');
+  const segMadrid = () => { const [a,b,c] = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number); return a*3600+b*60+c; };
+  const horaTxt = h => Math.floor(h)+':'+dous(Math.round(h%1*60));
+  const mundo = () => sec.querySelector('.mundo');
+  let abertosAntes = '', animando = false, tGlobo = 0;
+  function encaixa(){ const e = sec.querySelector('.esc'); if (e && e.clientWidth && !animando) mundo().style.transform = camara(0); }
+  function camara(u){ // u=0 salón enteiro · u=1 o calendario enche a escena
+    const W = sec.querySelector('.esc').clientWidth, a = {w:1080,x:540,y:950}, b = {w:352,x:879,y:626};
+    const w = a.w*Math.pow(b.w/a.w,u), k = (a.w-w)/(a.w-b.w), s = W/w, x = a.x+(b.x-a.x)*k, y = a.y+(b.y-a.y)*k;
+    return `translate(${W/2-x*s}px,${W*1240/1080/2-y*s}px) scale(${s})`; }
+  function zoomSalon(dentro, fin){
+    const m = mundo(); if (!m || !m.animate || matchMedia('(prefers-reduced-motion: reduce)').matches){ encaixa(); fin && fin(); return; }
+    if (animando) return; animando = true;
+    const K = [...Array(25)].map((_,i) => { const u = i/24, e = u*u*(3-2*u); return {transform: camara(dentro ? e : 1-e)}; });
+    const an = m.animate(K, {duration: dentro ? 850 : 1700, easing:'linear', fill:'forwards'});
+    let feito = false; const acaba = () => { if (feito) return; feito = true; fin && fin(); animando = false; an.cancel(); encaixa(); };
+    an.onfinish = acaba; setTimeout(acaba, dentro ? 1100 : 2000);
+  }
+  function mostra(salon){ // só o día 24: calendario e salón conviven na mesma páxina
+    const r = document.documentElement, mt = document.querySelector('meta[name=theme-color]');
+    r.classList.toggle('nad', salon); r.classList.toggle('adv', !salon);
+    if (salon) r.style.setProperty('--nad-fondo','#17683F'); if (mt) mt.content = salon ? '#17683F' : '#F5D23A';
+    lema.textContent = salon ? 'O salón, a piques das doce 🎄' : 'Calendario de Advento: unha portiña cada día.';
+    history.replaceState(null, '', location.pathname + location.search + (salon ? '#salon' : '')); scrollTo(0,0);
+    if (salon){ sec.innerHTML = ''; abertosAntes = ''; pintaArbore(); }
+  }
+  if (window.NAD_24) setInterval(() => { const b = document.querySelector('#ir-salon button'); if (!b || !document.documentElement.classList.contains('adv')) return;
+    const f = 86400 - segMadrid(), t = (abertas().size >= 24 ? '24 de 24! 🎉 Ao salón' : '🎄 Asómate ao salón') + ` · ${Math.floor(f/3600)}:${dous(Math.floor(f/60)%60)}:${dous(f%60)}`; if (b.textContent !== t) b.textContent = t; }, 1000);
+  if (window.NAD_24) window.irSalon = () => { mostra(true); zoomSalon(false); };
+  function globo(t, d){ const g = sec.querySelector('.globo'); g.innerHTML = `<b>${t}</b>${d}`; g.classList.add('ve'); clearTimeout(tGlobo); tGlobo = setTimeout(() => g.classList.remove('ve'), 4200); }
+  const estadoArb = () => { const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
+    const previa = !!window.NAD_PREVIA, ab = est.map((e,k) => !previa && (e.aberto || abertoPorHora(k))); return {est, previa, ab, actual: previa ? -2 : ab.indexOf(false)}; };
+  function reloxo(){ // conta atrás: o 24 ata as doce; o 25 ata a hora límite do seguinte agasallo
+    const c = sec.querySelector('.conta'); if (!c || !document.documentElement.classList.contains('nad')) return;
+    const {est, previa, actual} = estadoArb(); let f;
+    if (previa) f = 86400 - segMadrid(); else if (actual >= 0) f = NADAL.horas[actual]*3600 - segMadrid(); else { c.hidden = true; return; }
+    if (previa && window._contou && f > window._contou + 60){ history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
+    window._contou = f; f = Math.max(0, f);
+    const t = previa ? 'Os agasallos ábrense ás doce da noite. Faltan' : `O agasallo ${actual+1} ábrese con ${est[actual].lim} persoas, ou el só en`;
+    const h = `${t}<div class="rel"><b>${dous(Math.floor(f/3600))}</b><i>:</i><b>${dous(Math.floor(f/60)%60)}</b><i>:</i><b>${dous(f%60)}</b></div>`;
+    if (c.innerHTML !== h) c.innerHTML = h;
+  }
   function pintaArbore(){
-    const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
-    const previa = !!window.NAD_PREVIA;
-    const ab = est.map((e,k) => !previa && (e.aberto || abertoPorHora(k)));
-    const actual = previa ? -2 : ab.indexOf(false);
-    const cores = ['#E0312B','#2F6FE0','#F5D23A','#8350B0','#1FA35B'], tam = [[58,50],[56,46],[64,54],[60,62],[74,66]];
-    sec.innerHTML = `<div class="esc">
-      <svg class="arb" viewBox="0 0 250 330"><polygon points="125,20 40,140 80,140 20,240 75,240 10,320 240,320 175,240 230,240 170,140 210,140" fill="#0F4E2F" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
-      <text x="125" y="34" font-size="44" text-anchor="middle">⭐</text>
-      ${[[95,110,'#E0312B'],[150,128,'#F5D23A'],[80,190,'#2F6FE0'],[165,205,'#fff'],[120,175,'#E0312B'],[60,280,'#F5D23A'],[130,265,'#2F6FE0'],[190,290,'#E0312B']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#000" stroke-width="2.5"/>`).join('')}
-      <path d="M60 150 Q125 175 190 150 M45 250 Q125 280 205 250" stroke="#F5D23A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
-      <div class="noel">${noel(false)}<span>Papá Noel</span></div>
-      <button class="calad" type="button" id="calad">${calSVG}<span>Calendario de Advento</span></button>
-      <div class="regs">${est.map((e,k) => { const n = NADAL.arbore[k][0];
-        if (ab[k]) return `<div class="reg">${ligazon(n, img(n))}<div class="cont">✓ ${esc(n)}</div></div>`;
-        const xa = (()=>{try{return localStorage.getItem('cag-arb-'+(k+1))}catch(_){return null}})();
-        return `<button class="reg ${k===actual?'toca':''}" data-k="${k}" ${k!==actual?'disabled':''}><div class="caixa" style="width:${tam[k][0]}px;height:${tam[k][1]}px;background:${cores[k]}"></div><div class="cont">${k===actual?(xa?'✓ ':'👆 ')+e.toques+'/'+e.lim:(previa?'🔒 00:00':'🔒 '+e.lim)}</div></button>`; }).join('')}</div></div>
-      <p class="axuda">${previa?'Os agasallos non se poden abrir ata as 12 da noite 🕛'+(nAbertas<24?'. Para entrar mañá, abre antes as 24 portiñas (levas '+nAbertas+'/24).':'. Xa tes as 24 portiñas abertas: mañá entras directo!'):actual<0?'Abrimos todos os agasallos entre todos! 🎉':'Toca o agasallo que brilla. Ábrese cando o toquen '+est[actual].lim+' persoas: compárteo!'}</p>
-      ${filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
-    document.getElementById('calad').onclick = irCal;
+    const {est, previa, ab, actual} = estadoArb(), n24 = abertas().size;
+    if (!mundo()){
+      if (!document.getElementById('sal-css')){ const st = document.createElement('style'); st.id = 'sal-css'; st.textContent = SALON.css.replace(/\.sal-capa\{[^}]*\}/, '.sal-capa{position:absolute;pointer-events:none}'); document.head.appendChild(st); }
+      const LG = Object.fromEntries(advento.map(n => [n, logo(n)]));
+      sec.innerHTML = `<div class="conta"></div><div class="esc"><div class="mundo">${SALON.capas(noel(false), '0 330 1080 1250')}${SALON.calendario(advento, LG, abertas())}
+          <button class="calad" type="button" id="calad" aria-label="Ir ao calendario de Advento"></button><div class="regs"></div></div><div class="globo" role="status"></div></div>
+        <p class="axuda"></p><p class="volta"><button class="btn" type="button" id="irCal2">🚪 Volver ao calendario</button></p>
+        ${previa ? '' : filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
+      document.getElementById('calad').onclick = document.getElementById('irCal2').onclick = irCal;
+      encaixa(); reloxo();
+    }
+    sec.querySelector('.axuda').textContent = previa
+      ? 'Dende as doce, cada agasallo ábrese cando o toquen ✋ tantas persoas. ' + (n24 < 24 ? `Para entrar mañá, abre antes as 24 portiñas (levas ${n24}/24).` : 'Xa tes as 24 portiñas abertas: mañá entras directo!')
+      : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : 'Toca o agasallo que brilla. Ábrese cando o toquen '+est[actual].lim+' persoas: compárteo!';
+    const xa = k => { try { return localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return null; } };
+    const firma = JSON.stringify([ab, actual, est.map(e => e.toques), est.map((_,k) => xa(k))]); if (firma === abertosAntes) return; abertosAntes = firma;
+    sec.querySelector('.regs').innerHTML = est.map((e,k) => { const n = NADAL.arbore[k][0], b = SALON.regBox(k), pos = `left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px`;
+      if (ab[k]) return ligazon(n, `<div class="reg" style="${pos}">${SALON.agasallo(k,{aberto:1,icona:logo(n)})}<div class="cont" style="font-size:25px;padding:0 9px">${esc(n)}</div></div>`);
+      return `<button type="button" class="reg ${k===actual?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont">${k===actual ? (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim : (previa?'✋ ':'🔒 ')+e.lim}</div></button>`; }).join('');
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
-      try { if (localStorage.getItem(kk)) { b.querySelector('.cont').textContent = 'Xa tocaches! Compárteo 😉'; return; } localStorage.setItem(kk,'1'); } catch(_){}
+      b.classList.remove('sacode'); void b.offsetWidth; b.classList.add('sacode');
+      if (k !== actual){ globo('«'+PISTAS[k]+'»', previa ? `Agasallo ${k+1}: ábrese mañá cando o toquen ${est[k].lim} persoas (ou ás ${horaTxt(NADAL.horas[k])})` : `Antes hai que abrir o agasallo ${actual+1}`); return; }
+      if (xa(k)){ globo('Xa tocaches!', 'Compárteo para que se abra antes 😉'); return; }
+      try { localStorage.setItem(kk,'1'); } catch(_){}
       window.sonPorta && sonPorta(true);
       const r = await rpc('cag_arbore_toque', {p_n:k+1}); if (r) estado = r; pintaArbore();
     });
   }
+  addEventListener('resize', encaixa); setInterval(reloxo, 1000);
+  { let ult = 0; const t0 = performance.now(); (function volta(ts){ requestAnimationFrame(volta); // luces, lume e neve a uns 24 fps, e só cando se ve
+      if (ts - ult < 41 || document.hidden || animando || !mundo() || !document.documentElement.classList.contains('nad')) return; ult = ts;
+      SALON.anima(mundo(), (ts - t0)/1000, {min: segMadrid()/60}); })(t0); }
   async function refrescaArbore(){ const r = await rpc('cag_arbore_estado'); if (r && r.length) estado = r; pintaArbore(); }
 
   // ----- 6 xan: Reis -----
@@ -1708,9 +1773,10 @@ const NADAL = {
     sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, '5/5') + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
   }
 
-  if (window.NAD_PREVIA){ lema.textContent = 'Asómate ao salón: mañá abrimos os agasallos 🎄'; pintaArbore(); }
+  if (window.NAD_24){ if (document.documentElement.classList.contains('nad')) mostra(true); }
   else if (clave === '12-25' && nAbertas < 24){ lema.textContent = 'Bo Nadal! 🎄'; pintaBloqueo(); }
-  else if (clave === '12-25'){ lema.textContent = 'Bo Nadal! Abrimos os agasallos entre todos 🎄'; pintaArbore(); refrescaArbore(); tickArb = setInterval(refrescaArbore, 6000); }
+  else if (clave === '12-25'){ lema.textContent = 'Bo Nadal! Abrimos os agasallos entre todos 🎄'; pintaArbore(); refrescaArbore(); tickArb = setInterval(refrescaArbore, 6000);
+    try { if (sessionStorage.getItem('cag-zoom')){ sessionStorage.removeItem('cag-zoom'); zoomSalon(false); } } catch(_){} }
   else if (clave === '01-06'){ lema.textContent = 'Chegaron os Reis 👑'; pintaReis(); }
   else { lema.textContent = clave === '12-31' ? 'Noitevella 🥂' : 'Un agasallo cada día ata Reis 🎁'; pintaDia(); }
 })();
