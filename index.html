@@ -17,7 +17,7 @@ if(!t&&((M===12&&D>=25)||(M===1&&D<=6))){var r0=document.documentElement;r0.clas
 var NP=M===12&&D===25?['#17683F',1]:M===12&&D===31?['#1A0F2E',1]:M===1&&D===6?['#2E1546',1]:[['#B3262E',1],['#1B2A5A',1],['#5B2A86',1],['#17683F',1]][((M===12?D-26:D+5))%4];
 r0.style.setProperty('--nad-fondo',NP[0]);var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=NP[0]}
 var r1=document.documentElement,Y1=+f[0];if(!t&&location.hash==='#calendario'&&r1.classList.contains('nad')){r1.classList.remove('nad');r1.classList.add('adv');window.NAD_CAL=(M===12?Y1:Y1-1)}
-if(!t&&M===12&&D===24)window.NAD_24=1;
+if((!t||location.hash==='#salon')&&M===12&&D===24)window.NAD_24=1;
 if(window.NAD_24&&location.hash==='#salon'){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
 if(!t&&location.hash==='#arbore'&&r1.classList.contains('nad')&&!window.NAD_24&&!(M===12&&D===25)){window.NAD_MD=[12,25];window.NAD_ARB=1;r1.style.setProperty('--nad-fondo','#17683F');if(mt)mt.content='#17683F'}
 window.coresAdvento=function(d){/* a cor do calendario cambia cada día, igual que nas historias de Instagram */
@@ -1376,7 +1376,7 @@ async function dataReal(){
   if (window.NAD_CAL){ y = window.NAD_CAL; m = 12; d = 24; hoxeStr = y + '-12-24'; }
   { const bs = document.getElementById('ir-salon');
     if (window.NAD_CAL || window.NAD_24){ bs.hidden = false; const b = bs.querySelector('button');
-      b.textContent = window.NAD_CAL ? '🎄 Volver ao salón de Nadal' : '🎄 Asómate ao salón de Nadal';
+      b.textContent = window.NAD_CAL ? '🎄 Volver ao salón de Nadal' : '🎄 Ver o salón de Nadal';
       b.onclick = () => { if (window.irSalon) return irSalon(); try { sessionStorage.setItem('cag-zoom','1'); } catch(e){}
         history.replaceState(null, '', location.pathname + location.search); location.reload(); }; } }
   const enRango = () => m === 12 && d >= 1 && d <= 24;
@@ -1400,7 +1400,7 @@ async function dataReal(){
     document.getElementById('volver-advento').hidden = adv;
     if (!noSalon) lema.textContent = adv ? 'Calendario de Advento: unha portiña cada día.' : lemaOrixinal;
   }
-  document.getElementById('volver-advento').onclick = () => { try { localStorage.removeItem('cagando-abrirtodo'); } catch(e){} modo(); pinta(); window.scrollTo({top:0}); };
+  document.getElementById('volver-advento').onclick = () => { try { localStorage.removeItem('cagando-abrirtodo'); } catch(e){} location.reload(); };
 
   /* 5 toques seguidos no logo "cagando" → pide a contrasinal para ver toda a web */
   let toques = 0, ultimoToque = 0;
@@ -1627,6 +1627,8 @@ const NADAL = {
   const filaMini = (titulo, nomes, dereita='') => `<h3><span>${titulo}</span><span>${dereita}</span></h3><div class="mini">${nomes.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}" title="${esc(n)}">`)).join('')}</div>`;
   const arboreApps = NADAL.arbore.map(x => x[0]);
   const irCal = () => zoomSalon(true, () => {
+    let vt = false; try { vt = localStorage.getItem('cagando-abrirtodo') === '1'; } catch(_){}
+    if (window.NAD_24 && vt){ history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
     if (window.NAD_24){ mostra(false); return; }
     history.replaceState(null, '', location.pathname + location.search + '#calendario'); location.reload(); });
   const anoAdv = (() => { const y = +new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date()); return M === 12 ? y : y - 1; })();
@@ -1699,12 +1701,12 @@ const NADAL = {
     const r = document.documentElement, mt = document.querySelector('meta[name=theme-color]');
     r.classList.toggle('nad', salon); r.classList.toggle('adv', !salon);
     if (salon) r.style.setProperty('--nad-fondo','#17683F'); if (mt) mt.content = salon ? '#17683F' : '#F5D23A';
-    lema.textContent = salon ? 'O salón, a piques das doce 🎄' : 'Calendario de Advento: unha portiña cada día.';
+    lema.textContent = salon ? 'O salón de Nadal 🎄' : 'Calendario de Advento: unha portiña cada día.';
     history.replaceState(null, '', location.pathname + location.search + (salon ? '#salon' : '')); scrollTo(0,0);
     if (salon){ sec.innerHTML = ''; abertosAntes = ''; pintaArbore(); }
   }
   if (window.NAD_24) setInterval(() => { const b = document.querySelector('#ir-salon button'); if (!b || !document.documentElement.classList.contains('adv')) return;
-    const f = 86400 - segMadrid(), t = (abertas().size >= 24 ? '24 de 24! 🎉 Ao salón' : '🎄 Asómate ao salón') + ` · ${Math.floor(f/3600)}:${dous(Math.floor(f/60)%60)}:${dous(f%60)}`; if (b.textContent !== t) b.textContent = t; }, 1000);
+    const t = abertas().size >= 24 ? '24 de 24! 🎉 Ver o salón' : '🎄 Ver o salón de Nadal'; if (b.textContent !== t) b.textContent = t; }, 1000);
   if (window.NAD_24) window.irSalon = () => { mostra(true); zoomSalon(false); };
   async function comparteArb(){ const {est, actual} = estadoArb(), u = 'https://cagar.vercel.app';
         const t = actual < 0 ? 'Xa abrimos todos os agasallos da árbore! 🎄' : `${(f => f === 1 ? 'Fai falta 1 persoa máis' : `Fan falta ${f} persoas máis`)(Math.max(1, est[actual].lim - est[actual].toques))} para abrir o agasallo ${actual+1} da árbore 🎁 Entra e tócao!`;
@@ -1750,7 +1752,8 @@ const NADAL = {
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
       b.classList.remove('sacode'); void b.offsetWidth; b.classList.add('sacode');
-      if (k !== actual){ globo('«'+PISTAS[k]+'»', previa ? `Agasallo ${k+1}: ábrese mañá cando o toquen ${est[k].lim} persoas` : `Antes hai que abrir o agasallo ${actual+1}`); return; }
+      if (previa){ globo(`Agasallo ${k+1}`, 'Polo de agora non se pode abrir: aínda non é Nadal! 🎄'); return; }
+      if (k !== actual){ globo('«'+PISTAS[k]+'»', `Antes hai que abrir o agasallo ${actual+1}`); return; }
       if (xa(k)){ globo('Xa tocaches!', 'Compárteo para que se abra antes', true); return; }
       try { localStorage.setItem(kk,'1'); } catch(_){}
       window.sonPorta && sonPorta(true);
@@ -1805,6 +1808,10 @@ const NADAL = {
 })();
 
 addEventListener('hashchange', () => location.reload());
+/* se a páxina quedou aberta doutro día (móbil, app na pantalla de inicio), recárgase ao volver a ela */
+{ const dia = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date()), d0 = dia();
+  const mira = () => { if (!document.hidden && dia() !== d0) location.reload(); };
+  document.addEventListener('visibilitychange', mira); addEventListener('pageshow', mira); addEventListener('focus', mira); }
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
