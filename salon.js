@@ -67,15 +67,46 @@ const defsG=`<defs>
  <pattern id="ppa" width="120" height="150" patternUnits="userSpaceOnUse"><rect width="60" height="150" fill="#1C7447"/><g fill="none" stroke="#2A8A58" stroke-width="4" stroke-linecap="round"><path d="M30 26V62M30 34Q16 32 14 18Q28 18 30 34Q32 18 46 18Q44 32 30 34M30 50Q18 50 14 40M30 50Q42 50 46 40"/></g><g fill="#2A8A58"><circle cx="30" cy="12" r="5"/><path d="M90 86L96 98L108 100L98 108L101 120L90 113L79 120L82 108L72 100L84 98Z" opacity=".55"/></g></pattern>
 </defs>`;
 
+/* ---------- Papá Noel (e o seu curmán malo, Papá Noxo) ---------- */
+let nNoel=0;
+function noel(malo){
+  const i='pn'+(nNoel++), v=malo?{a:'#5A5A62',b:'#34343A',c:'#17171B',m:'#5B2A86',m2:'#3E1C68',n1:'#D8EE8E',n2:'#8FB04A',b1:'#E4E1D6',b2:'#B9B5A6'}:{a:'#FF6A5C',b:'#D9322B',c:'#8E1520',m:'#2FA765',m2:'#17683F',n1:'#FFB3A0',n2:'#E8705E',b1:'#FFFFFF',b2:'#D3DDEE'};
+  const S=`stroke="${T}" stroke-linejoin="round" stroke-linecap="round"`;
+  const g=(id,a,b,c,r)=>r?`<radialGradient id="${i+id}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`:`<linearGradient id="${i+id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const u=id=>`url(#${i+id})`;
+  const ollo=x=>`<g class="pn-ollo"><ellipse cx="${x}" cy="97" rx="6.4" ry="8.6" fill="${T}"/><circle cx="${x-2}" cy="93.5" r="2.7" fill="#fff"/><circle cx="${x+2.4}" cy="100.5" r="1.4" fill="#fff" opacity=".85"/></g>`;
+  return `<svg viewBox="0 0 220 214" class="pers" xmlns="http://www.w3.org/2000/svg"><defs>${g('r',v.a,v.b,v.c)}${g('p','#FFE3C6','#F8C79E','#DE9468',1)}${g('n',v.n1,v.n2,malo?'#5F7A2A':'#B9443A',1)}${g('b',v.b1,v.b1,v.b2,1)}${g('m',malo?'#8350B0':'#5CD08F',v.m,v.m2,1)}</defs>
+   <path d="M14 224Q14 166 62 156H158Q206 166 206 224Z" fill="${u('r')}" ${S} stroke-width="6"/><path d="M150 160Q190 170 196 224H172Q172 184 146 166Z" fill="${v.c}" opacity=".45"/>
+   <g transform="translate(222 0) scale(-1 1)"><g class="pn-man"><path d="M170 222Q170 190 178 160L206 164Q210 196 206 222Z" fill="${u('r')}" ${S} stroke-width="6"/>
+     <path d="M176 134Q166 128 164 116Q163 106 171 106Q178 107 180 116Q176 86 193 84Q212 83 212 108Q212 128 206 142Z" fill="${u('m')}" ${S} stroke-width="5.5"/><path d="M187 95Q193 90 200 94" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>
+     <path d="M172 140Q170 130 180 133Q186 126 194 132Q204 128 208 137Q216 142 210 151Q208 160 198 156Q190 163 182 156Q170 156 172 140Z" fill="${u('b')}" ${S} stroke-width="5"/></g></g>
+   <path d="M56 84Q44 100 47 118Q36 128 46 143Q42 160 60 166Q64 184 84 184Q94 200 110 203Q126 200 136 184Q156 184 160 166Q178 160 174 143Q184 128 173 118Q176 100 164 84Z" fill="${u('b')}" ${S} stroke-width="6"/>
+   <path d="M62 138Q60 152 74 158M84 160Q84 176 98 180M158 138Q160 152 146 158M136 160Q136 176 122 180M110 168V188" stroke="${v.b2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M64 84Q60 128 82 138Q110 148 138 138Q160 128 156 84Z" fill="${u('p')}"/>
+   <circle cx="76" cy="115" r="11" fill="${malo?'#A9C25A':'#FF7E70'}" opacity=".5"/><circle cx="144" cy="115" r="11" fill="${malo?'#A9C25A':'#FF7E70'}" opacity=".5"/>
+   ${ollo(90)}${ollo(130)}
+   ${malo?`<path d="M74 78L102 90M146 78L118 90" ${S} stroke-width="13"/><path d="M75 78L101 89M145 78L119 89" stroke="${v.b1}" stroke-width="7" stroke-linecap="round"/>`
+         :`<path d="M76 82Q88 71 101 80M119 80Q132 71 144 82" ${S} stroke-width="13" fill="none"/><path d="M76 82Q88 71 101 80M119 80Q132 71 144 82" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`}
+   ${malo?`<path d="M92 146Q110 132 128 146Q110 152 92 146Z" fill="#5A0F14" ${S} stroke-width="4.5"/><path d="M99 143L102 150L106 141ZM121 143L118 150L114 141Z" fill="#fff"/>`
+         :`<path d="M90 134Q110 142 130 134Q129 159 110 160Q91 159 90 134Z" fill="#7A1420" ${S} stroke-width="4.5"/><path d="M98 151Q110 143 122 151Q118 158 110 158Q102 158 98 151Z" fill="#F2716B"/>`}
+   <path d="M110 122Q96 114 84 122Q72 134 56 128Q62 148 84 146Q102 144 110 132Q118 144 136 146Q158 148 164 128Q148 134 136 122Q124 114 110 122Z" fill="${u('b')}" ${S} stroke-width="5"/>
+   <path d="M70 137Q84 139 94 130M150 137Q136 139 126 130" stroke="${v.b2}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="110" cy="112" rx="13.5" ry="11.5" fill="${u('n')}" ${S} stroke-width="4.5"/><ellipse cx="105.5" cy="108" rx="4" ry="2.8" fill="#fff" opacity=".8"/>
+   <path d="M58 64Q62 12 116 8Q160 8 178 44Q188 58 188 84L172 86Q170 66 156 58L162 68Z" fill="${u('r')}" ${S} stroke-width="6"/><path d="M128 20Q152 32 160 58M140 18Q166 30 175 62" stroke="${v.c}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M76 46Q84 24 106 19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4"/>
+   <path d="M52 76Q42 66 53 58Q58 46 72 52Q82 42 94 49Q106 40 118 48Q132 42 142 51Q156 46 162 57Q176 62 168 74Q164 86 150 80Q138 87 126 79Q112 86 100 79Q86 87 76 80Q60 88 52 76Z" fill="${u('b')}" ${S} stroke-width="5.5"/>
+   <circle cx="181" cy="92" r="14" fill="${u('b')}" ${S} stroke-width="5"/>
+  </svg>`;
+}
+
 /* ---------- capas ---------- */
 let VB="-600 -600 2280 3200";
 const svg=(id,c)=>`<svg id="${id}" class="sal-capa" viewBox="${VB}" xmlns="http://www.w3.org/2000/svg">${c}</svg>`;
 const FI={x:52,y:462,w:250,h:350};
-function detras(noel){ // o que se ve pola fiestra
+function detras(pn){ // o que se ve pola fiestra
   let est='';for(let i=0;i<16;i++)est+=`<circle cx="${f(R(60,296))}" cy="${f(R(470,640))}" r="${f(R(1.6,3.4))}" fill="#fff" opacity="${f(R(.4,1))}"/>`;
   return svg('sal-a',`<rect x="${FI.x-10}" y="${FI.y-10}" width="${FI.w+20}" height="${FI.h+20}" fill="url(#gce)"/>${est}<circle cx="246" cy="526" r="52" fill="#FFF3C4" opacity=".16"/><circle cx="246" cy="526" r="32" fill="#FFF3C4"/><circle cx="236" cy="518" r="6" fill="#E8D79A"/><circle cx="254" cy="536" r="4.5" fill="#E8D79A"/>
    <path d="M40 742L74 712L100 736V716H126V738L160 704L196 744V724L232 700L268 730L320 712V830H40Z" fill="#1A2560"/><g fill="#FFD24A"><rect x="70" y="738" width="9" height="11"/><rect x="152" y="730" width="10" height="12"/><rect x="226" y="728" width="10" height="12"/><rect x="246" y="744" width="9" height="11"/></g>
-   <g id="sal-noel" transform="translate(0 400)"><g style="filter:brightness(0)">${(noel||'').replace('<svg','<svg x="0" y="0" width="170" height="187"')}</g></g>
+   <g id="sal-noel" transform="translate(0 400)">${(pn||noel(false)).replace('<svg','<svg x="0" y="0" width="188" height="183" style="overflow:visible"')}</g>
    <path d="M40 830V778Q96 748 170 774T320 760V830Z" fill="#E9F1FF"/><path d="M40 830V800Q120 776 200 796T320 790V830Z" fill="#fff"/><g id="sal-neve" fill="#fff">${'<circle r="3.6"/>'.repeat(30)}</g>`);
 }
 function habitacion(){
@@ -88,7 +119,7 @@ function habitacion(){
   const parede=`<path fill-rule="evenodd" d="M-600 -600H1680V1400H-600ZM${x} ${y}V${y+h}H${x+w}V${y}Z"`;
   const corta=(s)=>`<path d="${s}" fill="url(#gco)" stroke="${T}" stroke-width="7" stroke-linejoin="round"/>`;
   const fiestra=`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8FB4FF" opacity=".08"/><path d="M${x+20} ${y+150}L${x+110} ${y+20}M${x+30} ${y+190}L${x+118} ${y+62}" stroke="#fff" stroke-width="9" opacity=".14" stroke-linecap="round"/>
-    <path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h*.46}H${x+w}" stroke="${T}" stroke-width="24"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h*.46}H${x+w}" stroke="#F3E4C2" stroke-width="12"/>
+    <path d="M${x+w/2} ${y}V${y+h*.42}M${x} ${y+h*.42}H${x+w}" stroke="${T}" stroke-width="24"/><path d="M${x+w/2} ${y}V${y+h*.42}M${x} ${y+h*.42}H${x+w}" stroke="#F3E4C2" stroke-width="12"/>
     <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${T}" stroke-width="34"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#F3E4C2" stroke-width="21"/><path d="M${x-9} ${y+h}V${y-9}H${x+w}" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>
     <path d="M${x+6} ${y+h-10}q30 -20 62 -6t58 2t60 -4t58 8Z" fill="#fff"/>
     <rect x="${x-34}" y="${y+h+8}" width="${w+68}" height="30" rx="7" fill="url(#gma)" stroke="${T}" stroke-width="7"/>
@@ -138,7 +169,7 @@ function calendario(adv,logos,abertas,pt){
     return `<div class="cel" style="left:${GX+(i%4)*SX}px;top:${GY+Math.floor(i/4)*SY}px">${a||pt===i+1?`<div class="oco"><img src="${logos[n]}" alt=""><i></i></div>`:''}${a?`<svg class="lap" viewBox="0 0 36 170"><path d="M34 5L4 16V154L34 165Z" fill="#D9B11C" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg>`:`<div class="por" id="p${i+1}">${i+1}</div>`}</div>`}).join('')}</div>`;
 }
 /* ---------- agasallos ---------- */
-const REG=[{x:26,w:186,h:128,y:1640,a:'#F0524A',b:'#C8322B',c:'#7F1420',l:'#FFF3D6',l2:'#D9BF8C',p:'copos'},{x:238,w:160,h:118,y:1640,a:'#6FB0FF',b:'#2F6FE0',c:'#173A94',l:'#F4F4F8',l2:'#A9B4D6',p:'raias'},{x:424,w:192,h:132,y:1640,a:'#FFE889',b:'#F2BE2E',c:'#B0700F',l:'#D9322B',l2:'#7F1420',p:'puntos'},{x:642,w:168,h:120,y:1640,a:'#B98AE0',b:'#7B47AC',c:'#3E1C68',l:'#F5C93A',l2:'#A5660C',p:'estrelas'},{x:836,w:206,h:130,y:1640,a:'#4CC47E',b:'#1E9A58',c:'#0C5530',l:'#D9322B',l2:'#7F1420',p:'cadros'},{x:120,w:168,h:118,y:1398,a:'#6FE0D8',b:'#1FA79E',c:'#0C5A5A',l:'#F5C93A',l2:'#A5660C',p:'raias'},{x:560,w:176,h:124,y:1402,a:'#FFA3C4',b:'#E8588E',c:'#8E2350',l:'#FFF3D6',l2:'#D9BF8C',p:'puntos2'},{x:806,w:176,h:116,y:1398,a:'#FFFFFF',b:'#EFE6D6',c:'#A99A84',l:'#C8322B',l2:'#7F1420',p:'copos2'}];
+const REG=[{x:26,w:186,h:128,y:1640,a:'#F0524A',b:'#C8322B',c:'#7F1420',l:'#FFF3D6',l2:'#D9BF8C',p:'copos'},{x:238,w:160,h:118,y:1640,a:'#6FB0FF',b:'#2F6FE0',c:'#173A94',l:'#F4F4F8',l2:'#A9B4D6',p:'raias'},{x:424,w:192,h:132,y:1640,a:'#FFE889',b:'#F2BE2E',c:'#B0700F',l:'#D9322B',l2:'#7F1420',p:'puntos'},{x:642,w:168,h:120,y:1640,a:'#B98AE0',b:'#7B47AC',c:'#3E1C68',l:'#F5C93A',l2:'#A5660C',p:'estrelas'},{x:836,w:206,h:130,y:1640,a:'#4CC47E',b:'#1E9A58',c:'#0C5530',l:'#D9322B',l2:'#7F1420',p:'cadros'},{x:134,w:168,h:118,y:1506,a:'#6FE0D8',b:'#1FA79E',c:'#0C5A5A',l:'#F5C93A',l2:'#A5660C',p:'raias'},{x:535,w:176,h:124,y:1508,a:'#FFA3C4',b:'#E8588E',c:'#8E2350',l:'#FFF3D6',l2:'#D9BF8C',p:'puntos2'},{x:745,w:176,h:116,y:1506,a:'#FFFFFF',b:'#EFE6D6',c:'#A99A84',l:'#C8322B',l2:'#7F1420',p:'copos2'}];
 const BASE=1500;
 function agasallo(k,o={}){ const g=REG[k],{w,h}=g,M=60,H=h+M+40,ll=Math.min(52,h*.27),id='rg'+k,ab=!!o.aberto; const y0=M+20,by=y0+ll,cx=w/2+20,x0=20;
   let pat='';const r2=((s)=>()=>{s=(s*16807)%2147483647;return s/2147483647})(77+k*13);
@@ -153,24 +184,27 @@ function agasallo(k,o={}){ const g=REG[k],{w,h}=g,M=60,H=h+M+40,ll=Math.min(52,h
   const tapa=`<g class="tapa-r">${caixa(x0-10,y0,w+20,ll,'t')}${lazo}</g>`;
   return `<svg viewBox="0 0 ${w+40} ${H}" xmlns="http://www.w3.org/2000/svg">${defs}<ellipse cx="${cx+8}" cy="${y0+h}" rx="${w*.56}" ry="13" fill="#16040A" opacity=".5"/>${ab?`<path d="M${x0} ${by}L${x0-14} 0H${w+54}L${x0+w} ${by}Z" fill="#FFE27A" opacity=".28"/><rect x="${x0}" y="${by-14}" width="${w}" height="30" fill="${g.c}" stroke="${T}" stroke-width="6"/>`:''}${ab&&o.icona?`<image href="${o.icona}" x="${cx-w*.36}" y="${by-w*.62}" width="${w*.72}" height="${w*.72}" clip-path="inset(0 round 18px)"/><rect x="${cx-w*.36}" y="${by-w*.62}" width="${w*.72}" height="${w*.72}" rx="16" fill="none" stroke="${T}" stroke-width="6"/>`:''}${caixa(x0,by,w,h-ll,'b')}${ab?'':tapa}</svg>`;
 }
+const etiq=k=>k<5?-4:82; // altura da etiqueta sobre o bordo de abaixo: a fila de atrás lévaa no medio, para que non a tapen os lazos de diante
 const regBox=k=>{const g=REG[k];return{l:g.x-20,t:(g.y||BASE)-g.h-80,w:g.w+40,h:g.h+100}};
 
 /* ---------- animación (determinista: serve para web e vídeo) ---------- */
 const hs=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 function chama(t,w,h,s){const X=876,Y=1282,n=5;let d=`M${X-w} ${Y}`;for(let i=0;i<n;i++){const u0=-1+2*i/n,u1=-1+2*(i+1)/n,m=(u0+u1)/2,al=h*(1-m*m*.75)*(.72+.28*Math.sin(t*(5+hs(i+s)*4)+i*2.1+s))+8,dx=9*Math.sin(t*4+i+s);d+=`Q${f(X+w*(u0*.8+m*.2)-4)} ${f(Y-al*.55)} ${f(X+w*m+dx)} ${f(Y-al)}Q${f(X+w*(u1*.75+m*.25)+4)} ${f(Y-al*.45)} ${f(X+w*u1)} ${f(Y-(i<n-1?h*.2:0))}`}return d+'Z'}
 function anima(root,t,o={}){
-  const q=root._q||(root._q={ch:[...root.querySelectorAll('.ch')],lz:[...root.querySelectorAll('.lzg')],ne:[...root.querySelectorAll('#sal-neve circle')],ve:[...root.querySelectorAll('#sal-velas path')],h:root.querySelector('#sal-hora'),m:root.querySelector('#sal-min'),n:root.querySelector('#sal-noel'),e:root.querySelector('#sal-est'),c:root.querySelector('#sal-cal')});
+  const q=root._q||(root._q={ch:[...root.querySelectorAll('.ch')],lz:[...root.querySelectorAll('.lzg')],ne:[...root.querySelectorAll('#sal-neve circle')],ve:[...root.querySelectorAll('#sal-velas path')],h:root.querySelector('#sal-hora'),m:root.querySelector('#sal-min'),n:root.querySelector('#sal-noel'),pm:root.querySelector('#sal-noel .pn-man'),po:[...root.querySelectorAll('#sal-noel .pn-ollo')],e:root.querySelector('#sal-est'),c:root.querySelector('#sal-cal')});
   q.ch[0].setAttribute('d',chama(t,78,118,1));q.ch[1].setAttribute('d',chama(t*1.1,60,86,4));q.ch[2].setAttribute('d',chama(t*1.2,38,52,8));
   q.lz.forEach((e,k)=>e.setAttribute('opacity',f(.35+.65*ease(cl(Math.sin(t*2.2+k*1.257),-.5,.5)))));
   q.ne.forEach((e,k)=>{e.setAttribute('cx',f(50+hs(k)*256+Math.sin(t+k)*8));e.setAttribute('cy',f(456+((hs(k*5)*360+t*(34+hs(k*3)*36))%360)))});
   q.ve.forEach((e,k)=>e.setAttribute('transform',`scale(${f(1+.1*Math.sin(t*9+k))} ${(1+.12*Math.sin(t*7+k*1.7)).toFixed(2)})`));
   q.e.setAttribute('opacity',(.5+.18*Math.sin(t*1.8)).toFixed(2));q.c.setAttribute('opacity',(.36+.06*Math.sin(t*6)+.05*Math.sin(t*9.7)).toFixed(2));
   if(o.min!=null){q.m.setAttribute('transform',`rotate(${f(o.min*6)})`);q.h.setAttribute('transform',`rotate(${f(o.min*.5)})`)}
-  const so=o.noel==null?(()=>{const p=t%14;return ease(cl(p,5,5.8))-ease(cl(p,9,9.6))})():o.noel;
-  q.n.setAttribute('transform',`translate(${f(92+Math.sin(t*1.5)*8)} ${f(840-196*so)}) rotate(${f(Math.sin(t*2)*4)} 85 200)`);
+  const so=o.noel==null?(()=>{const p=t%14;return ease(cl(p,2,3))-ease(cl(p,11.5,12.3))})():o.noel;
+  q.n.setAttribute('transform',`translate(${f(90+Math.sin(t*1.1)*4)} ${f(850-224*so)}) rotate(${f(Math.sin(t*1.6)*2)} 94 183)`);
+  if(q.pm)q.pm.setAttribute('transform',`rotate(${f(so>.9?6+13*Math.sin(t*7):4)} 190 214)`);
+  const pp=(t+.6)%3.4,ch=pp<.16?1-.92*Math.sin(pp/.16*Math.PI):1; q.po.forEach(e=>e.setAttribute('transform',`translate(0 ${f(97*(1-ch))}) scale(1 ${ch.toFixed(2)})`));
 }
-window.SALON={REG,BASE,regBox,agasallo,calendario,anima,
-  capas:(noel,vb)=>{if(vb)VB=vb;return detras(noel)+habitacion()+diante()},
+window.SALON={REG,BASE,regBox,etiq,noel,agasallo,calendario,anima,
+  capas:(pn,vb)=>{if(vb)VB=vb;return detras(pn)+habitacion()+diante()},
   css:`.sal-capa{position:absolute;left:-600px;top:-600px;width:2280px;height:3200px;pointer-events:none}
 #cal{position:absolute;left:744px;top:432px;width:900px;height:1290px;transform-origin:0 0;transform:scale(.3);text-align:center;color:#fff}#cal *{box-sizing:border-box}
 #cal .base{position:absolute;inset:0;background:linear-gradient(135deg,#FFE470,#F5D23A 45%,#EDC224);border:10px solid #000;border-radius:34px;box-shadow:inset -14px -14px 0 #D9B11C,inset 10px 10px 0 #FFEFA0,26px 26px 0 rgba(0,0,0,.35)}
