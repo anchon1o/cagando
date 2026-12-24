@@ -19,6 +19,7 @@ r0.style.setProperty('--nad-fondo',NP[0]);var mt=document.querySelector('meta[na
 var r1=document.documentElement,Y1=+f[0];if(!t&&location.hash==='#calendario'&&r1.classList.contains('nad')){r1.classList.remove('nad');r1.classList.add('adv');window.NAD_CAL=(M===12?Y1:Y1-1)}
 if(!t&&M===12&&D===24)window.NAD_24=1;
 if(window.NAD_24&&location.hash==='#salon'){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
+if(!t&&location.hash==='#arbore'&&r1.classList.contains('nad')&&!window.NAD_24&&!(M===12&&D===25)){window.NAD_MD=[12,25];window.NAD_ARB=1;r1.style.setProperty('--nad-fondo','#17683F');if(mt)mt.content='#17683F'}
 window.coresAdvento=function(d){/* a cor do calendario cambia cada día, igual que nas historias de Instagram */
 var P={amarelo:['#F5D23A','#E0B91F','#B8920F','#FFE680','#E0312B',0],verde:['#17683F','#0F4E2F','#0A3A22','#3E9A68','#F5D23A',1],
 vermello:['#B3262E','#8A1C23','#6A141A','#D9545B','#F5D23A',1],azul:['#1B2A5A','#121D42','#0B1430','#3A4F8F','#F5D23A',1],
@@ -385,6 +386,7 @@ html.nad .nadal{display:block}
 .nadal .conta{text-align:center;margin:2px 0 10px;font-weight:800;font-size:14px;line-height:1.15;text-shadow:1px 1px 0 #000}
 .nadal .conta .rel{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:5px}
 .nadal .conta .rel b{min-width:54px;padding:3px 6px 4px;background:#FFF8E6;color:#111;border:3px solid #000;border-radius:12px;box-shadow:3px 3px 0 #000;font-size:29px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:none}
+.nadal .conta .rel span{font-size:21px}
 .nadal .conta .rel i{font-style:normal;font-size:24px;color:#F5D23A}
 .nadal .esc{position:relative;margin:0 calc(50% - 50vw);aspect-ratio:1080/1350;overflow:hidden;background:#17683F;border:solid #000;border-width:4px 0}
 @media (min-width:560px){.nadal .esc{margin:0;border-width:4px;border-radius:22px}}
@@ -403,6 +405,7 @@ html.nad .nadal{display:block}
 .nadal .globo.ve{opacity:1;transform:none}.nadal .globo b{display:block;font-size:18px;font-weight:800;line-height:1.15;margin-bottom:2px}
 html.nad .lema{max-width:none}
 .nadal .globo button{pointer-events:auto;font:inherit;font-weight:800;font-size:15px;color:#fff;background:#E0312B;border:3px solid #000;border-radius:99px;padding:6px 16px;margin-top:7px;cursor:pointer}.nadal .globo:not(.ve) button{pointer-events:none}
+.nadal .mini .pechadiño{display:grid;place-items:center;font-size:24px;text-decoration:none;background:rgba(255,255,255,.12);border:3px dashed rgba(255,255,255,.5);border-radius:10px;aspect-ratio:1}
 .nadal .volta{text-align:center;margin:12px 0 0}
 html.adv .ir-salon{position:sticky;bottom:12px;z-index:9;margin:14px 0 0}
 .nadal .axuda{text-align:center;font-weight:800;font-size:13px;margin:8px 0 0;text-shadow:1px 1px 0 #000}
@@ -1583,15 +1586,13 @@ document.addEventListener('click', e => {
 
 /* ---------- Nadal ata Reis: 25 dec (árbore entre todos), días con agasallos, Noitevella e Reis (cofres) ---------- */
 const NADAL = {
-  arbore: [['Chamuscón',5],['Mandato',10],['Roles Ocultos',15],['Laberintoff',20],['De quen vés sendo',25],['Trangalladas',30],['Cubiletes',35],['Barullo',40]],
+  arbore: [['Chamuscón',5],['Mandato',5],['Roles Ocultos',10],['Laberintoff',10],['De quen vés sendo',15],['Trangalladas',15],['Cubiletes',20],['Barullo',20]],
   dias: { '12-26':['Ese bicho son eu','Red Flags'], '12-27':['Epostracismo','Tazos'], '12-28':['Turbozorra'], '12-29':['Queixo Rodante','Caldeiro'],
           '12-30':['Invasons','Futbolas'], '12-31':['Badaladas'], '01-01':['In bocca al lupo','Chuletaria','Chis!'], '01-02':['Escaleta','ImproApp','Son do show','Goboteca'],
           '01-03':['Matamiolos','Xadrez','Terna'], '01-04':['Particol','Rastral','Pedeefe'], '01-05':['Axente KK','Sinapse','Mito Mito Gorgorito'] },
   reis: [['ouro','Melchor','Ouro','#F5D23A',['Xogun','Forxa','Libro de heroes','SATB','Opera Time','Que tipo!']],
          ['incenso','Gaspar','Incenso','#B9A6E0',['Ton e son','Acordarche','Oído Fino','Gymstrument','¡Prevenidas!','Harmonicreques','Toxo']],
-         ['mirra','Baltasar','Mirra','#8A5A3A',['Mirra']]],
-  // seguro: se non hai xente abondo, cada agasallo ábrese só a esta hora do 25 (Madrid)
-  horas: [11, 12.5, 14, 15.5, 17, 18.5, 20, 21]
+         ['mirra','Baltasar','Mirra','#8A5A3A',['Mirra']]]
 };
 (function iniciarNadal(){
   if (window.NAD_24){ window.NAD_MD = [12,25]; window.NAD_PREVIA = 1; }
@@ -1612,6 +1613,10 @@ const NADAL = {
   const SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/';
   const rpc = (f, b) => fetch(SB+f, {method:'POST', headers:{apikey:CHAVE_SB, Authorization:'Bearer '+CHAVE_SB, 'Content-Type':'application/json'}, body: JSON.stringify(b||{})}).then(r => r.ok ? r.json() : null).catch(() => null);
 
+  // despois do 25: os agasallos que xa se abriron, e os pechados cunha ligazón para seguir tocándoos
+  const filaArb = () => { rpc('cag_arbore_estado').then(r => { const c = document.getElementById('miniArb'); if (!c || !r || !r.length) return; const n = r.filter(e => e.aberto).length;
+      c.innerHTML = n >= r.length ? filaMini('🎄 Agasallos de Nadal', arboreApps, n+'/'+n) : `<h3><span>🎄 Agasallos de Nadal</span><span><a href="#arbore" class="vercal">${n}/${r.length} · abrir máis ›</a></span></h3><div class="mini">${r.map((e,k) => e.aberto ? ligazon(arboreApps[k], `<img src="${logo(arboreApps[k])}" alt="${esc(arboreApps[k])}" title="${esc(arboreApps[k])}">`) : `<a href="#arbore" class="pechadiño" aria-label="Agasallo ${k+1}, pechado">🎁</a>`).join('')}</div>`; });
+    return `<div id="miniArb"><h3><span>🎄 Agasallos de Nadal</span><span><a href="#arbore" class="vercal">ver a árbore ›</a></span></h3></div>`; };
   const tarxeta = (n, chip='NOVO HOXE') => { const a = app(n);
     return ligazon(n, `<div class="novo">${img(n)}<div><span class="chip">${chip}</span><div class="nm">${esc(n)}</div><div class="ds">${esc(a.encamino ? 'Moi pronto…' : a.desc||'')}</div></div></div>`); };
   const grellaDias = () => `<h3><span>🎁 Agasallos ata Reis</span></h3><div class="dias">${ORDE.map(k => {
@@ -1639,8 +1644,6 @@ const NADAL = {
 
   // ----- 25: a árbore -----
   let estado = null, tickArb = 0;
-  const abertoPorHora = k => { const ag = new Date(); const h = +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'numeric',hour12:false}).format(ag) + ag.getMinutes()/60;
-    return new URLSearchParams(location.search).get('nadal') ? false : h >= NADAL.horas[k]; };
 
   // ----- personaxes (Papá Noel, Papá Noxo, Reis) -----
   const L = 'stroke="#000" stroke-width="3" stroke-linejoin="round"';
@@ -1677,7 +1680,6 @@ const NADAL = {
   const PISTAS = ['Cheira a queimado…', 'Ti mandas… ata que te boten.', 'Alguén desta sala minte.', 'Pase o que pase, non apagues a lanterna.', 'Canto sabes da xente que tes ao lado?', 'Cen parvadas, unha tele e moitos polgares.', 'Axita ben antes de abrir.', 'Este pide xente, unha mesa e moito ruído.'];
   const dous = n => String(n).padStart(2,'0');
   const segMadrid = () => { const [a,b,c] = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number); return a*3600+b*60+c; };
-  const horaTxt = h => Math.floor(h)+':'+dous(Math.round(h%1*60));
   const mundo = () => sec.querySelector('.mundo');
   let abertosAntes = '', animando = false, tGlobo = 0;
   function encaixa(){ const e = sec.querySelector('.esc'); if (e && e.clientWidth && !animando) mundo().style.transform = camara(0); }
@@ -1705,18 +1707,20 @@ const NADAL = {
     const f = 86400 - segMadrid(), t = (abertas().size >= 24 ? '24 de 24! 🎉 Ao salón' : '🎄 Asómate ao salón') + ` · ${Math.floor(f/3600)}:${dous(Math.floor(f/60)%60)}:${dous(f%60)}`; if (b.textContent !== t) b.textContent = t; }, 1000);
   if (window.NAD_24) window.irSalon = () => { mostra(true); zoomSalon(false); };
   async function comparteArb(){ const {est, actual} = estadoArb(), u = 'https://cagar.vercel.app';
-        const t = actual < 0 ? 'Xa abrimos todos os agasallos da árbore! 🎄' : `Fan falta ${Math.max(1, est[actual].lim - est[actual].toques)} persoas máis para abrir o agasallo ${actual+1} da árbore 🎁 Entra e tócao!`;
+        const t = actual < 0 ? 'Xa abrimos todos os agasallos da árbore! 🎄' : `${(f => f === 1 ? 'Fai falta 1 persoa máis' : `Fan falta ${f} persoas máis`)(Math.max(1, est[actual].lim - est[actual].toques))} para abrir o agasallo ${actual+1} da árbore 🎁 Entra e tócao!`;
         try { if (navigator.share) await navigator.share({text:t, url:u}); else { await navigator.clipboard.writeText(t+' '+u); globo('Copiado!', 'Pégao onde queiras'); } } catch(_){} }
   function globo(t, d, comp){ const g = sec.querySelector('.globo'); g.innerHTML = `<b>${t}</b>${d}${comp ? '<br><button type="button">📣 Compartir</button>' : ''}`; const bc = g.querySelector('button'); if (bc) bc.onclick = comparteArb; g.classList.add('ve'); clearTimeout(tGlobo); tGlobo = setTimeout(() => g.classList.remove('ve'), comp ? 9000 : 4200); }
   const estadoArb = () => { const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
-    const previa = !!window.NAD_PREVIA, ab = est.map((e,k) => !previa && (e.aberto || abertoPorHora(k))); return {est, previa, ab, actual: previa ? -2 : ab.indexOf(false)}; };
-  function reloxo(){ // conta atrás: o 24 ata as doce; o 25 ata a hora límite do seguinte agasallo
+    const previa = !!window.NAD_PREVIA, ab = est.map((e,k) => !previa && e.aberto); return {est, previa, ab, actual: previa ? -2 : ab.indexOf(false)}; };
+  function reloxo(){ // o 24, conta atrás ata as doce; o 25, cantas persoas faltan para o seguinte agasallo
     const c = sec.querySelector('.conta'); if (!c || !document.documentElement.classList.contains('nad')) return;
     const {est, previa, actual} = estadoArb(); let f;
-    if (previa) f = 86400 - segMadrid(); else if (actual >= 0) f = NADAL.horas[actual]*3600 - segMadrid(); else { c.hidden = true; return; }
+    if (!previa){ c.hidden = actual < 0; if (actual < 0) return; const falta = Math.max(1, est[actual].lim - est[actual].toques);
+      const h2 = `Agasallo ${actual+1} de ${est.length} · ábrese entre todos<div class="rel"><span>${falta===1?'Falta':'Faltan'}</span><b>${falta}</b><span>${falta===1?'persoa':'persoas'}</span></div>`; if (c.innerHTML !== h2) c.innerHTML = h2; return; }
+    f = 86400 - segMadrid();
     if (previa && window._contou && f > window._contou + 60){ history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
     window._contou = f; f = Math.max(0, f);
-    const t = previa ? 'Os agasallos ábrense ás doce da noite. Faltan' : `O agasallo ${actual+1} ábrese con ${est[actual].lim} persoas, ou el só en`;
+    const t = 'Os agasallos chegan ás doce da noite. Faltan';
     const h = `${t}<div class="rel"><b>${dous(Math.floor(f/3600))}</b><i>:</i><b>${dous(Math.floor(f/60)%60)}</b><i>:</i><b>${dous(f%60)}</b></div>`;
     if (c.innerHTML !== h) c.innerHTML = h;
   }
@@ -1730,13 +1734,14 @@ const NADAL = {
         <p class="axuda"></p>${previa ? '' : '<p class="volta"><button class="btn comp" type="button" id="compArb"></button></p>'}<p class="volta"><button class="btn" type="button" id="irCal2">🚪 Volver ao calendario</button></p>
         ${previa ? '' : filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
       document.getElementById('calad').onclick = document.getElementById('irCal2').onclick = irCal;
+      if (window.NAD_ARB){ const b = document.getElementById('irCal2'); b.textContent = '🎁 Ir ao agasallo de hoxe'; b.onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); }; }
       const ca = document.getElementById('compArb'); if (ca) ca.onclick = comparteArb;
       encaixa(); reloxo();
     }
     { const ca = document.getElementById('compArb'); if (ca) ca.textContent = actual < 0 ? '📣 Compartir' : `📣 Faltan ${Math.max(1, est[actual].lim - est[actual].toques)}: pídelle axuda á xente`; }
     sec.querySelector('.axuda').textContent = previa
       ? 'Dende as doce, cada agasallo ábrese cando o toquen ✋ tantas persoas. ' + (n24 < 24 ? `Para entrar mañá, abre antes as 24 portiñas (levas ${n24}/24).` : 'Xa tes as 24 portiñas abertas: mañá entras directo!')
-      : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : 'Toca o agasallo que brilla. Ábrese cando o toquen '+est[actual].lim+' persoas: compárteo!';
+      : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : 'Toca o agasallo que brilla e compárteo: só se abre se chegades a '+est[actual].lim+'.';
     const xa = k => { try { return localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return null; } };
     const firma = JSON.stringify([ab, actual, est.map(e => e.toques), est.map((_,k) => xa(k))]); if (firma === abertosAntes) return; abertosAntes = firma;
     sec.querySelector('.regs').innerHTML = est.map((e,k) => { const n = NADAL.arbore[k][0], b = SALON.regBox(k), pos = `left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px;z-index:${k<5?2:1}`;
@@ -1745,12 +1750,12 @@ const NADAL = {
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
       b.classList.remove('sacode'); void b.offsetWidth; b.classList.add('sacode');
-      if (k !== actual){ globo('«'+PISTAS[k]+'»', previa ? `Agasallo ${k+1}: ábrese mañá cando o toquen ${est[k].lim} persoas (ou ás ${horaTxt(NADAL.horas[k])})` : `Antes hai que abrir o agasallo ${actual+1}`); return; }
+      if (k !== actual){ globo('«'+PISTAS[k]+'»', previa ? `Agasallo ${k+1}: ábrese mañá cando o toquen ${est[k].lim} persoas` : `Antes hai que abrir o agasallo ${actual+1}`); return; }
       if (xa(k)){ globo('Xa tocaches!', 'Compárteo para que se abra antes', true); return; }
       try { localStorage.setItem(kk,'1'); } catch(_){}
       window.sonPorta && sonPorta(true);
       const r = await rpc('cag_arbore_toque', {p_n:k+1}); if (r) estado = r; else { try { localStorage.removeItem(kk); } catch(_){} pintaArbore(); globo('Sen conexión', 'Non se contou: téntao outra vez'); return; } pintaArbore();
-      const e = estadoArb().est[k]; if (!e.aberto) globo('Contado! 🎁', `Faltan ${Math.max(1, e.lim - e.toques)} persoas para abrilo`, true); else globo('Abriuse! 🎉', 'Tócao para xogar', true);
+      const e = estadoArb().est[k]; if (!e.aberto) globo('Contado! 🎁', (f => f === 1 ? 'Falta 1 persoa para abrilo' : `Faltan ${f} persoas para abrilo`)(Math.max(1, e.lim - e.toques)), true); else globo('Abriuse! 🎉', 'Tócao para xogar', true);
     });
   }
   addEventListener('resize', encaixa); setInterval(reloxo, 1000);
@@ -1770,7 +1775,7 @@ const NADAL = {
       ${NADAL.reis.filter(c => ab[c[0]]).map(([id,e,n,c,apps]) => `<div class="tarx" style="margin-top:14px"><div style="font-weight:900;margin-bottom:8px">No cofre de ${e} (${n.toLowerCase()})…</div><div class="fila">${apps.map(a => ligazon(a, img(a))).join('')}</div></div>`).join('')}
       ${NADAL.reis.every(c => ab[c[0]]) ? `<p class="axuda" style="margin-top:14px">🎉 Abriches os tres cofres!</p><p style="text-align:center;margin-top:8px"><button class="btn" id="verTodoReis">Ver toda a web</button></p>` : '<p class="axuda">Abre os tres cofres dos Reis 👑</p>'}
       ${grellaDias()}
-      ${filaMini('🎄 Agasallos de Nadal', arboreApps, NADAL.arbore.length+'/'+NADAL.arbore.length)}
+      ${filaArb()}
       ${filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
     sec.querySelectorAll('.cofre').forEach(b => b.onclick = () => { if (ab[b.dataset.id]) return; ab[b.dataset.id] = 1; try{localStorage.setItem(K, JSON.stringify(ab))}catch(_){}
       window.sonPorta && sonPorta(true); pintaReis(); });
@@ -1788,7 +1793,7 @@ const NADAL = {
     else if (clave === '12-28') cab = `<div class="tarx noxo">${noel(true)}<div><div class="nm">Papá Noxo</div><div class="ds">O curmán malo de Papá Noel deixou un único agasallo. Sorte… 😈</div></div></div><div class="tarx" style="margin-top:12px">${apps.map(n => tarxeta(n)).join('')}</div>`;
     else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
-    sec.innerHTML = cab + grellaDias() + filaMini('🎄 Agasallos de Nadal', arboreApps, NADAL.arbore.length+'/'+NADAL.arbore.length) + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
+    sec.innerHTML = cab + grellaDias() + filaArb() + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
   }
 
   if (window.NAD_24){ if (document.documentElement.classList.contains('nad')) mostra(true); }
