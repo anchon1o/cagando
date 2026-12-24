@@ -40,14 +40,14 @@ coresAdvento(D)}catch(e){}
 
 <!-- Vista previa ao compartir (WhatsApp, Telegram...). Se o enderezo final non é cagar.vercel.app, cámbiao nestas tres liñas -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="cagando">
-<meta property="og:description" content="Os meus xogos e ferramentas, todos nun sitio.">
+<meta property="og:title" content="cagando · Un agasallo cada día ata Reis 🎁">
+<meta property="og:description" content="Os agasallos da árbore ábrense entre todos. Entra e toca!">
 <meta property="og:url" content="https://cagar.vercel.app/">
-<meta property="og:image" content="https://cagar.vercel.app/og.png">
+<meta property="og:image" content="https://cagar.vercel.app/og-nadal.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cagar.vercel.app/og.png">
+<meta name="twitter:image" content="https://cagar.vercel.app/og-nadal.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1752,7 +1752,7 @@ const NADAL = {
   if (window.NAD_24) setInterval(() => { const b = document.querySelector('#ir-salon button'); if (!b || !document.documentElement.classList.contains('adv')) return;
     const t = abertas().size >= 24 ? '24 de 24! 🎉 Ver o salón' : '🎄 Ver o salón de Nadal'; if (b.textContent !== t) b.textContent = t; }, 1000);
   if (window.NAD_24) window.irSalon = () => { mostra(true); zoomSalon(false); };
-  async function comparteArb(){ const {est, actual} = estadoArb(), u = 'https://cagar.vercel.app';
+  async function comparteArb(){ const {est, actual} = estadoArb(), u = 'https://cagar.vercel.app/?a=' + (actual + 1);
         const t = actual < 0 ? 'Xa abrimos todos os agasallos da árbore! 🎄' : `${(f => f === 1 ? 'Fai falta 1 persoa máis' : `Fan falta ${f} persoas máis`)(Math.max(1, est[actual].lim - est[actual].toques))} para abrir o agasallo ${actual+1} da árbore 🎁 Entra e tócao!`;
         try { if (navigator.share) await navigator.share({text:t, url:u}); else { await navigator.clipboard.writeText(t+' '+u); globo('Copiado!', 'Pégao onde queiras'); } } catch(_){} }
   function globo(t, d, comp){ const g = sec.querySelector('.globo'); g.innerHTML = `<b>${t}</b>${d}${comp ? '<br><button type="button">📣 Compartir</button>' : ''}`; const bc = g.querySelector('button'); if (bc) bc.onclick = comparteArb; g.classList.add('ve'); clearTimeout(tGlobo); tGlobo = setTimeout(() => g.classList.remove('ve'), comp ? 9000 : 4200); }
