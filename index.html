@@ -17,6 +17,7 @@ if(!t&&((M===12&&D>=25)||(M===1&&D<=6))){var r0=document.documentElement;r0.clas
 var NP=M===12&&D===25?['#17683F',1]:M===12&&D===31?['#1A0F2E',1]:M===1&&D===6?['#2E1546',1]:[['#B3262E',1],['#1B2A5A',1],['#5B2A86',1],['#17683F',1]][((M===12?D-26:D+5))%4];
 r0.style.setProperty('--nad-fondo',NP[0]);var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=NP[0]}
 var r1=document.documentElement,Y1=+f[0];if(!t&&location.hash==='#calendario'&&r1.classList.contains('nad')){r1.classList.remove('nad');r1.classList.add('adv');window.NAD_CAL=(M===12?Y1:Y1-1)}
+window.NAD_D0=[M,D];
 if((!t||location.hash==='#salon')&&M===12&&D===24)window.NAD_24=1;
 if(window.NAD_24&&location.hash==='#salon'){r1.classList.remove('adv');r1.classList.add('nad');window.NAD_MD=[12,25];window.NAD_PREVIA=1;r1.style.setProperty('--nad-fondo','#17683F')}
 if(!t&&location.hash==='#arbore'&&r1.classList.contains('nad')&&!window.NAD_24&&!(M===12&&D===25)){window.NAD_MD=[12,25];window.NAD_ARB=1;r1.style.setProperty('--nad-fondo','#17683F');if(mt)mt.content='#17683F'}
@@ -421,6 +422,21 @@ html.adv .ir-salon{position:sticky;bottom:12px;z-index:9;margin:14px 0 0}
 .nadal .noxo{display:flex;align-items:center;gap:10px;background:#2B2B2B;color:#fff}
 .nadal .noxo .pers{width:84px;flex:none}
 .nadal .noxo .nm{color:#B9D36A}
+/* o agasallo negro */
+.nadal .negro{background:#241C2E;color:#fff}
+.nadal button.negro{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;font:inherit;text-align:left;cursor:pointer}
+.nadal .negro .cx{display:block;width:74px;flex:none}.nadal .negro .nm{display:block;color:#D8EE8E}.nadal .negro .ds{display:block}
+.nadal .negro.grande{text-align:center;box-sizing:border-box;max-width:100%}.nadal .negro.grande .cx{width:104px;margin:0 auto 6px;animation:sacode 1.6s ease-in-out infinite}
+.acert{list-style:none;margin:10px 0 0;padding:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.acert li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:13px;padding:7px 10px;font-size:14px;line-height:1.25;font-weight:600}
+.acert li>div{flex:1;min-width:0}.acert .res{display:flex;align-items:baseline;gap:8px;margin-top:2px}.acert b{color:#D8EE8E;font-size:16px;font-weight:900;letter-spacing:.06em}.acert i{font-style:normal;font-size:12px;opacity:.8}
+.acert .non{opacity:.65}.acert .non i{display:block}.acert .agora{border-color:#D8EE8E}
+.fnegro{display:flex;gap:7px;margin:7px 0 3px}.fnegro input{flex:1;min-width:0;font:inherit;font-size:17px;font-weight:800;padding:7px 10px;border:3px solid #000;border-radius:12px;background:#FFF8E6;color:#111;text-transform:uppercase}.fnegro input::placeholder{text-transform:none;font-weight:600}
+.nadal .fnegro .btn,.fnegro .btn{background:#8350B0;color:#fff;border:3px solid #000;border-radius:12px;font:inherit;font-weight:900;font-size:16px;padding:6px 14px;box-shadow:none;cursor:pointer}.fnegro.mal{animation:nega .35s}
+@keyframes nega{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+#dnegro{border:4px solid #000;border-radius:22px;background:#241C2E;color:#fff;width:min(92vw,400px);max-height:88vh;overflow:auto;padding:14px 16px 16px;text-align:center;box-shadow:6px 6px 0 #000;font-family:inherit}
+#dnegro::backdrop{background:rgba(8,4,16,.72)}#dnegro .cx{width:92px;margin:0 auto}#dnegro h2{margin:4px 0 2px;color:#D8EE8E;font-size:23px}#dnegro p{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+#dnegro .pecha{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .nadal .vercal{color:#F5D23A;text-decoration:underline;font-weight:800}
 .nadal .bloqueo .sombra{position:relative;width:150px;margin:0 auto 6px}
 .nadal .bloqueo .sombra svg{width:150px;filter:brightness(0) drop-shadow(0 0 14px rgba(255,240,180,.7))}
@@ -521,7 +537,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel" id="trampa" aria-labelledby="trampa-titulo"></dialog>
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
-<script src="/salon.js?v=2"></script>
+<script src="/salon.js?v=3"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1613,6 +1629,34 @@ const NADAL = {
   const SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/';
   const rpc = (f, b) => fetch(SB+f, {method:'POST', headers:{apikey:CHAVE_SB, Authorization:'Bearer '+CHAVE_SB, 'Content-Type':'application/json'}, body: JSON.stringify(b||{})}).then(r => r.ok ? r.json() : null).catch(() => null);
 
+  // ----- o agasallo negro: catro acertixos. O 25, 26 e 27 aparece un xa resolto cada día; o cuarto resólveo cada quen o 28 -----
+  const ACERTIXOS = [['Caio do ceo calada, cubro montes e tellados, e se me colles na man, marcho.', 'NEVE'],
+    ['Somos dous irmáns veciños: vémolo todo e nunca nos vemos un ao outro.', 'OLLOS'],
+    ['Fun auga e auga volverei ser. Se me pisas, quen cae es ti.', 'XEO'],
+    ['Xunta a primeira letra das tres respostas. Fáltalle unha máis, redonda coma un ovo. Quen deixou aquí este agasallo?', 'NOXO']];
+  const [M0, D0] = window.NAD_D0 || [M, D], diaN = M0 === 12 ? D0 : 99, KN = 'cag-negro';
+  const negroAberto = () => { try { return localStorage.getItem(KN) === '1'; } catch(_){ return false; } };
+  const nResoltos = () => diaN < 25 ? 0 : diaN > 28 ? 4 : diaN === 28 ? (negroAberto() ? 4 : 3) : diaN - 24;
+  const negroVese = () => diaN < 24 || diaN > 28 ? false : diaN === 24 ? segMadrid() >= 82800 : true;   // o 24, dende as 23 h, coma na historia
+  let fallosN = 0;
+  const listaNegra = () => { const n = nResoltos(); return `<ol class="acert">${ACERTIXOS.map(([p,r],k) => k < n
+      ? `<li class="ok"><span>🔓</span><div>${diaN === 28 ? '' : p}<div class="res"><b>${r}</b><i>${k === n-1 && diaN < 28 ? '✓ Alguén resolveuno hoxe' : '✓ Resolto'}</i></div></div></li>`
+      : k === 3 && diaN === 28 ? `<li class="agora"><span>🔑</span><div>${p}<form class="fnegro"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="A túa resposta" aria-label="A túa resposta"><button class="btn">Abrir</button></form><i class="dica" role="status"></i></div></li>`
+      : `<li class="non"><span>🔒</span><div>Acertixo ${k+1}<i>${k === n ? 'Aínda ninguén deu con el' : '???'}</i></div></li>`).join('')}</ol>`; };
+  function escoitaNegro(raiz, ben){ const f = raiz.querySelector('.fnegro'); if (!f) return;
+    f.onsubmit = e => { e.preventDefault(); const i = f.querySelector('input'), d = raiz.querySelector('.dica');
+      const v = i.value.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase(); if (!v) return;
+      if (['NOXO','PAPANOXO','OPAPANOXO'].includes(v)){ try { localStorage.setItem(KN,'1'); } catch(_){} window.sonPorta && sonPorta(true); ben(); return; }
+      fallosN++; d.textContent = fallosN > 1 ? 'Pista: N · O · X · _' : 'Non, non é iso… proba outra vez'; f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal'); i.select(); }; }
+  function abreNegro(){ let d = document.getElementById('dnegro'); if (!d){ d = document.createElement('dialog'); d.id = 'dnegro'; document.body.appendChild(d); d.onclick = e => { if (e.target === d) d.close(); }; }
+    const n = nResoltos();
+    d.innerHTML = `<button class="pecha" type="button" aria-label="Pechar">×</button><div class="cx">${SALON.negro()}</div><h2>O agasallo negro</h2>
+      <p>${diaN === 24 ? 'Un agasallo de máis… Este non o deixou Papá Noel. De quen será?' : n > 3 ? 'Aberto!' : diaN === 28 ? 'Só queda unha pechadura. Tócache a ti.' : 'Ninguén sabe quen o deixou. Ten catro pechaduras, e cada unha ábrese cun acertixo.'}</p>${diaN === 24 ? '' : listaNegra()}`;
+    d.querySelector('.pecha').onclick = () => d.close();
+    escoitaNegro(d, () => { d.close(); if (clave === '12-28') pintaDia(); else { history.replaceState(null, '', location.pathname + location.search); location.reload(); } });
+    d.showModal(); }
+  const cartonNegro = () => `<button type="button" class="tarx negro" id="irNegro"><span class="cx">${SALON.negro()}</span><span><b class="nm">O agasallo negro</b><span class="ds">${nResoltos()} de 4 acertixos resoltos. Quen o deixaría aquí?</span></span></button>`;
+
   // despois do 25: os agasallos que xa se abriron, e os pechados cunha ligazón para seguir tocándoos
   const filaArb = () => { rpc('cag_arbore_estado').then(r => { const c = document.getElementById('miniArb'); if (!c || !r || !r.length) return; const n = r.filter(e => e.aberto).length;
       c.innerHTML = n >= r.length ? filaMini('🎄 Agasallos de Nadal', arboreApps, n+'/'+n) : `<h3><span>🎄 Agasallos de Nadal</span><span><a href="#arbore" class="vercal">${n}/${r.length} · abrir máis ›</a></span></h3><div class="mini">${r.map((e,k) => e.aberto ? ligazon(arboreApps[k], `<img src="${logo(arboreApps[k])}" alt="${esc(arboreApps[k])}" title="${esc(arboreApps[k])}">`) : `<a href="#arbore" class="pechadiño" aria-label="Agasallo ${k+1}, pechado">🎁</a>`).join('')}</div>`; });
@@ -1621,7 +1665,7 @@ const NADAL = {
     return ligazon(n, `<div class="novo">${img(n)}<div><span class="chip">${chip}</span><div class="nm">${esc(n)}</div><div class="ds">${esc(a.encamino ? 'Moi pronto…' : a.desc||'')}</div></div></div>`); };
   const grellaDias = () => `<h3><span>🎁 Agasallos ata Reis</span></h3><div class="dias">${ORDE.map(k => {
       const o = ordeDe(k), apps = NADAL.dias[k], ab = o < hoxeN, h = o === hoxeN, [mm, dd] = k.split('-');
-      const dentro = (ab || h) ? (apps.length ? `<div class="par">${apps.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}">`)).join('')}</div>` : '<span class="pr">✨</span>') : '<span class="pr">🎁</span>';
+      const dentro = (ab || h) && !(k === '12-28' && h && !negroAberto()) ? (apps.length ? `<div class="par">${apps.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}">`)).join('')}</div>` : '<span class="pr">✨</span>') : '<span class="pr">🎁</span>';
       return `<div class="dia ${ab?'ab':''} ${h?'hoxe':''}">${dentro}<span>${+dd} ${mm==='12'?'dec':'xan'}</span></div>`; }).join('')}
       <div class="dia ${hoxeN>=12?'hoxe':''}"><span class="pr">👑</span><span>6 xan</span></div></div>`;
   const filaMini = (titulo, nomes, dereita='') => `<h3><span>${titulo}</span><span>${dereita}</span></h3><div class="mini">${nomes.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}" title="${esc(n)}">`)).join('')}</div>`;
@@ -1700,7 +1744,8 @@ const NADAL = {
   function globo(t, d, comp){ const g = sec.querySelector('.globo'); g.innerHTML = `<b>${t}</b>${d}${comp ? '<br><button type="button">📣 Compartir</button>' : ''}`; const bc = g.querySelector('button'); if (bc) bc.onclick = comparteArb; g.classList.add('ve'); clearTimeout(tGlobo); tGlobo = setTimeout(() => g.classList.remove('ve'), comp ? 9000 : 4200); }
   const estadoArb = () => { const est = estado || NADAL.arbore.map(([n,l],k) => ({n:k+1, lim:l, toques:0, aberto:false}));
     const previa = !!window.NAD_PREVIA, ab = est.map((e,k) => !previa && e.aberto); return {est, previa, ab, actual: previa ? -2 : ab.indexOf(false)}; };
-  function reloxo(){ // o 24, conta atrás ata as doce; o 25, cantas persoas faltan para o seguinte agasallo
+  function reloxo(){ if (window.NAD_PREVIA && negroVese() && mundo() && !document.getElementById('regNegro') && document.documentElement.classList.contains('nad')) pintaArbore();
+    // o 24, conta atrás ata as doce; o 25, cantas persoas faltan para o seguinte agasallo
     const c = sec.querySelector('.conta'); if (!c || !document.documentElement.classList.contains('nad')) return;
     const {est, previa, actual} = estadoArb(); let f;
     if (!previa){ c.hidden = actual < 0; if (actual < 0) return; const falta = Math.max(1, est[actual].lim - est[actual].toques);
@@ -1731,10 +1776,12 @@ const NADAL = {
       ? 'Dende as doce, cada agasallo ábrese cando o toquen ✋ tantas persoas. ' + (n24 < 24 ? `Para entrar mañá, abre antes as 24 portiñas (levas ${n24}/24).` : 'Xa tes as 24 portiñas abertas: mañá entras directo!')
       : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : 'Toca o agasallo que brilla e compárteo: só se abre se chegades a '+est[actual].lim+'.';
     const xa = k => { try { return localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return null; } };
-    const firma = JSON.stringify([ab, actual, est.map(e => e.toques), est.map((_,k) => xa(k))]); if (firma === abertosAntes) return; abertosAntes = firma;
+    const firma = JSON.stringify([ab, actual, est.map(e => e.toques), est.map((_,k) => xa(k)), negroVese(), nResoltos()]); if (firma === abertosAntes) return; abertosAntes = firma;
     sec.querySelector('.regs').innerHTML = est.map((e,k) => { const n = NADAL.arbore[k][0], b = SALON.regBox(k), pos = `left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px;z-index:${k<5?2:1}`;
       if (ab[k]) return ligazon(n, `<div class="reg" style="${pos}">${SALON.agasallo(k,{aberto:1,icona:logo(n)})}<div class="cont" style="font-size:25px;padding:0 9px;bottom:${SALON.etiq(k)}px">${esc(n)}</div></div>`);
-      return `<button type="button" class="reg ${k===actual?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont" style="bottom:${SALON.etiq(k)}px">${k===actual ? (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim : (previa?'✋ ':'🔒 ')+e.lim}</div></button>`; }).join('');
+      return `<button type="button" class="reg ${k===actual?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont" style="bottom:${SALON.etiq(k)}px">${k===actual ? (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim : (previa?'✋ ':'🔒 ')+e.lim}</div></button>`; }).join('')
+      + (negroVese() ? `<button type="button" class="reg" id="regNegro" style="left:346px;top:1352px;width:142px;height:149px;z-index:1" aria-label="O agasallo negro">${SALON.negro()}<div class="cont" style="bottom:66px;font-size:27px;padding:0 11px">${previa ? '?' : '🔓 '+nResoltos()+'/4'}</div></button>` : '');
+    { const rn = document.getElementById('regNegro'); if (rn) rn.onclick = () => { rn.classList.remove('sacode'); void rn.offsetWidth; rn.classList.add('sacode'); setTimeout(abreNegro, 350); }; }
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
       b.classList.remove('sacode'); void b.offsetWidth; b.classList.add('sacode');
@@ -1779,10 +1826,13 @@ const NADAL = {
         <svg width="110" height="110" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#FFF8E6" stroke="#000" stroke-width="5"/>${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<circle cx="${60+44*Math.sin(a)}" cy="${60-44*Math.cos(a)}" r="6" fill="#6BBF3A" stroke="#000" stroke-width="2"/>`}).join('')}<line x1="60" y1="60" x2="60" y2="18" stroke="#000" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="57" y2="30" stroke="#E0312B" stroke-width="3" stroke-linecap="round"/></svg>
         <div style="font-size:32px;font-weight:900;color:#F5D23A;text-shadow:3px 3px 0 #000">BADALADAS</div>
         <div style="font-weight:700;margin:4px 0 10px">📝 Propósitos · 🍇 Uvas · 🥂 Brinde ás 00:00</div><span class="btn">ENTRAR</span></div>`) + (apps.length>1 ? `<div class="tarx" style="margin-top:12px">${apps.slice(1).map(n => tarxeta(n,'E TAMÉN HOXE')).join('')}</div>` : '');
+    else if (clave === '12-28' && !negroAberto()) cab = `<div class="tarx negro grande"><span class="cx">${SALON.negro()}</span><b class="nm">O agasallo negro</b><span class="ds">Só queda unha pechadura. Resolve o último acertixo e ábrese.</span>${listaNegra()}</div>`;
     else if (clave === '12-28') cab = `<div class="tarx noxo">${noel(true)}<div><div class="nm">Papá Noxo</div><div class="ds">O curmán malo de Papá Noel deixou un único agasallo. Sorte… 😈</div></div></div><div class="tarx" style="margin-top:12px">${apps.map(n => tarxeta(n)).join('')}</div>`;
     else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
+    if (clave === '12-26' || clave === '12-27') cab += cartonNegro();
     sec.innerHTML = cab + grellaDias() + filaArb() + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
+    escoitaNegro(sec, () => { pintaDia(); scrollTo(0,0); }); const bn = document.getElementById('irNegro'); if (bn) bn.onclick = abreNegro;
   }
 
   if (window.NAD_24){ if (document.documentElement.classList.contains('nad')) mostra(true); }

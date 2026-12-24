@@ -187,6 +187,11 @@ function agasallo(k,o={}){ const g=REG[k],{w,h}=g,M=60,H=h+M+40,ll=Math.min(52,h
 const etiq=k=>k<5?-4:82; // altura da etiqueta sobre o bordo de abaixo: a fila de atrás lévaa no medio, para que non a tapen os lazos de diante
 const regBox=k=>{const g=REG[k];return{l:g.x-20,t:(g.y||BASE)-g.h-80,w:g.w+40,h:g.h+100}};
 
+/* ---------- o agasallo negro (o de Papá Noxo) ---------- */
+function negro(n='?'){const L=`stroke="${T}" stroke-width="7" stroke-linejoin="round"`;return `<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;display:block;width:100%;height:100%"><ellipse cx="102" cy="200" rx="100" ry="13" fill="#12030A" opacity=".5"/><rect x="18" y="96" width="164" height="104" rx="8" fill="#34303C" ${L}/><path d="M18 128H182M50 96V200M150 96V200" stroke="#4A4556" stroke-width="6"/><rect x="146" y="100" width="33" height="96" fill="#15121A" opacity=".5"/><rect x="82" y="96" width="36" height="104" fill="#8350B0" ${L}/><rect x="8" y="66" width="184" height="40" rx="8" fill="#45404F" ${L}/><rect x="82" y="66" width="36" height="40" fill="#A06AD0" ${L}/>
+ <path d="M100 66C86 14 30 8 26 34C24 58 70 68 100 66Z" fill="#8350B0" ${L}/><path d="M100 66C114 14 170 8 174 34C176 58 130 68 100 66Z" fill="#8350B0" ${L}/><rect x="84" y="46" width="32" height="28" rx="10" fill="#B9D36A" ${L}/>
+ ${n?`<g transform="rotate(-8 100 152)"><rect x="58" y="126" width="84" height="54" rx="10" fill="#FFF7E6" ${L}/><text x="100" y="169" text-anchor="middle" font-weight="900" font-size="46" fill="#5B2A86">${n}</text></g>`:''}</svg>`}
+
 /* ---------- animación (determinista: serve para web e vídeo) ---------- */
 const hs=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 function chama(t,w,h,s){const X=876,Y=1282,n=5;let d=`M${X-w} ${Y}`;for(let i=0;i<n;i++){const u0=-1+2*i/n,u1=-1+2*(i+1)/n,m=(u0+u1)/2,al=h*(1-m*m*.75)*(.72+.28*Math.sin(t*(5+hs(i+s)*4)+i*2.1+s))+8,dx=9*Math.sin(t*4+i+s);d+=`Q${f(X+w*(u0*.8+m*.2)-4)} ${f(Y-al*.55)} ${f(X+w*m+dx)} ${f(Y-al)}Q${f(X+w*(u1*.75+m*.25)+4)} ${f(Y-al*.45)} ${f(X+w*u1)} ${f(Y-(i<n-1?h*.2:0))}`}return d+'Z'}
@@ -203,7 +208,7 @@ function anima(root,t,o={}){
   if(q.pm)q.pm.setAttribute('transform',`rotate(${f(so>.9?6+13*Math.sin(t*7):4)} 190 214)`);
   const pp=(t+.6)%3.4,ch=pp<.16?1-.92*Math.sin(pp/.16*Math.PI):1; q.po.forEach(e=>e.setAttribute('transform',`translate(0 ${f(97*(1-ch))}) scale(1 ${ch.toFixed(2)})`));
 }
-window.SALON={REG,BASE,regBox,etiq,noel,agasallo,calendario,anima,
+window.SALON={negro,REG,BASE,regBox,etiq,noel,agasallo,calendario,anima,
   capas:(pn,vb)=>{if(vb)VB=vb;return detras(pn)+habitacion()+diante()},
   css:`.sal-capa{position:absolute;left:-600px;top:-600px;width:2280px;height:3200px;pointer-events:none}
 #cal{position:absolute;left:744px;top:432px;width:900px;height:1290px;transform-origin:0 0;transform:scale(.3);text-align:center;color:#fff}#cal *{box-sizing:border-box}
