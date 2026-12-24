@@ -537,7 +537,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel" id="trampa" aria-labelledby="trampa-titulo"></dialog>
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
-<script src="/salon.js?v=3"></script>
+<script src="/salon.js?v=4"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1642,7 +1642,7 @@ const NADAL = {
   const listaNegra = () => { const n = nResoltos(); return `<ol class="acert">${ACERTIXOS.map(([p,r],k) => k < n
       ? `<li class="ok"><span>🔓</span><div>${diaN === 28 ? '' : p}<div class="res"><b>${r}</b><i>${k === n-1 && diaN < 28 ? '✓ Alguén resolveuno hoxe' : '✓ Resolto'}</i></div></div></li>`
       : k === 3 && diaN === 28 ? `<li class="agora"><span>🔑</span><div>${p}<form class="fnegro"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="A túa resposta" aria-label="A túa resposta"><button class="btn">Abrir</button></form><i class="dica" role="status"></i></div></li>`
-      : `<li class="non"><span>🔒</span><div>Acertixo ${k+1}<i>${k === n ? 'Aínda ninguén deu con el' : '???'}</i></div></li>`).join('')}</ol>`; };
+      : `<li class="non"><span>🔒</span><div>Acertixo ${k+1}<i>${k === n ? 'Aínda ninguén deu con el' : 'Pechado'}</i></div></li>`).join('')}</ol>`; };
   function escoitaNegro(raiz, ben){ const f = raiz.querySelector('.fnegro'); if (!f) return;
     f.onsubmit = e => { e.preventDefault(); const i = f.querySelector('input'), d = raiz.querySelector('.dica');
       const v = i.value.normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase(); if (!v) return;
@@ -1780,7 +1780,7 @@ const NADAL = {
     sec.querySelector('.regs').innerHTML = est.map((e,k) => { const n = NADAL.arbore[k][0], b = SALON.regBox(k), pos = `left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px;z-index:${k<5?2:1}`;
       if (ab[k]) return ligazon(n, `<div class="reg" style="${pos}">${SALON.agasallo(k,{aberto:1,icona:logo(n)})}<div class="cont" style="font-size:25px;padding:0 9px;bottom:${SALON.etiq(k)}px">${esc(n)}</div></div>`);
       return `<button type="button" class="reg ${k===actual?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont" style="bottom:${SALON.etiq(k)}px">${k===actual ? (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim : (previa?'✋ ':'🔒 ')+e.lim}</div></button>`; }).join('')
-      + (negroVese() ? `<button type="button" class="reg" id="regNegro" style="left:346px;top:1352px;width:142px;height:149px;z-index:1" aria-label="O agasallo negro">${SALON.negro()}<div class="cont" style="bottom:66px;font-size:27px;padding:0 11px">${previa ? '?' : '🔓 '+nResoltos()+'/4'}</div></button>` : '');
+      + (negroVese() ? `<button type="button" class="reg" id="regNegro" style="left:346px;top:1352px;width:142px;height:149px;z-index:1" aria-label="O agasallo negro">${SALON.negro()}<div class="cont" style="bottom:66px;font-size:27px;padding:0 11px">${previa ? '🔒' : '🔓 '+nResoltos()+'/4'}</div></button>` : '');
     { const rn = document.getElementById('regNegro'); if (rn) rn.onclick = () => { rn.classList.remove('sacode'); void rn.offsetWidth; rn.classList.add('sacode'); setTimeout(abreNegro, 350); }; }
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
