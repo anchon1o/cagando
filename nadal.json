@@ -7,19 +7,31 @@
    ],
    [
     "Mandato",
-    5
+    10
    ],
    [
     "Roles Ocultos",
-    10
+    15
    ],
    [
     "Laberintoff",
-    10
+    20
+   ],
+   [
+    "De quen vés sendo",
+    25
+   ],
+   [
+    "Trangalladas",
+    30
+   ],
+   [
+    "Cubiletes",
+    35
    ],
    [
     "Barullo",
-    15
+    40
    ]
   ]
  },
@@ -51,9 +63,10 @@
   "Chis!"
  ],
  "01-02": [
-  "ImproApp",
   "Escaleta",
-  "Son do show"
+  "ImproApp",
+  "Son do show",
+  "Goboteca"
  ],
  "01-03": [
   "Matamiolos",
@@ -80,6 +93,7 @@
    "Que tipo!"
   ],
   "incenso": [
+   "Ton e son",
    "Acordarche",
    "Oído Fino",
    "Gymstrument",
