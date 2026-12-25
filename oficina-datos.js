@@ -71,7 +71,7 @@ const FICHAS = {
 
   "Chis!":{d:["culturais","diarios","convivencia"],f:"Come caramelos no concerto sen facer ruído",q:"1 ou máis",s:1,g:1,t:5,k:"concerto orquestra musica sixilo auditorio"},
   "Gymstrument":{d:["culturais"],f:"Colle o teu instrumento e adestra",q:"1 ou máis",s:1,g:1,t:10,k:"instrumento trompeta lectura partitura practicar musica"},
-  "Colocanción":{d:["tecnica","culturais"],f:"Coloca o coro ou a orquestra no escenario",q:"",s:1,t:0,k:"coro orquestra banda escenario gradas colocacion plano divisi atril musica director"},
+  "Colocacions":{d:["tecnica","culturais"],f:"Coloca o coro ou a orquestra no escenario",q:"",s:1,t:0,k:"coro orquestra banda escenario gradas colocacion plano divisi atril musica director"},
   "Harmonicreques":{d:["culturais"],f:"Practica harmonía xogando",q:"Só ti",s:1,t:5,k:"harmonia acordes musica conservatorio estudar"},
   "In bocca al lupo":{d:["culturais","longa"],f:"Sobrevive a unha función de Tosca",q:"Só ti",s:1,t:20,k:"opera tosca puccini teatro escena cantar"},
   "Invasons":{d:["culturais","diarios"],f:"Defende a casa a base de oído",q:"Só ti",s:1,t:5,k:"oido notas intervalos acordes musica zombis"},
