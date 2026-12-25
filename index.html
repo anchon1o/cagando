@@ -1763,8 +1763,8 @@ const NADAL = {
     // o 24, conta atrás ata as doce; o 25, cantas persoas faltan para o seguinte agasallo
     const c = sec.querySelector('.conta'); if (!c || !document.documentElement.classList.contains('nad')) return;
     const {est, previa, actual} = estadoArb(); let f;
-    if (!previa){ c.hidden = actual < 0; if (actual < 0) return; const falta = Math.max(1, est[actual].lim - est[actual].toques);
-      const h2 = `Agasallo ${actual+1} de ${est.length} · ábrese entre todos<div class="rel"><span>${falta===1?'Falta':'Faltan'}</span><b>${falta}</b><span>${falta===1?'persoa':'persoas'}</span></div>`; if (c.innerHTML !== h2) c.innerHTML = h2; return; }
+    if (!previa){ c.hidden = actual < 0; if (actual < 0) return; const nA = est.filter(e => e.aberto).length;
+      const h2 = `Un toque por persoa en cada agasallo<div class="rel"><span>Abertos</span><b>${nA}</b><span>de ${est.length}</span></div>`; if (c.innerHTML !== h2) c.innerHTML = h2; return; }
     f = 86400 - segMadrid();
     if (previa && window._contou && f > window._contou + 60){ history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
     window._contou = f; f = Math.max(0, f);
@@ -1786,27 +1786,27 @@ const NADAL = {
       const ca = document.getElementById('compArb'); if (ca) ca.onclick = comparteArb;
       encaixa(); reloxo();
     }
-    { const ca = document.getElementById('compArb'); if (ca) ca.textContent = actual < 0 ? '📣 Compartir' : `📣 Faltan ${Math.max(1, est[actual].lim - est[actual].toques)}: pídelle axuda á xente`; }
+    { const ca = document.getElementById('compArb'); if (ca) ca.textContent = actual < 0 ? '📣 Compartir' : '📣 Compárteo para abrilos antes'; }
+    const xa = k => { try { return localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return null; } };
+    const porTocar = est.filter((e,k) => !e.aberto && !xa(k)).length;
     sec.querySelector('.axuda').textContent = previa
       ? 'Dende as doce, cada agasallo ábrese cando o toquen ✋ tantas persoas. ' + (n24 < 24 ? `Para entrar mañá, abre antes as 24 portiñas (levas ${n24}/24).` : 'Xa tes as 24 portiñas abertas: mañá entras directo!')
-      : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : 'Toca o agasallo que brilla e compárteo: só se abre se chegades a '+est[actual].lim+'.';
-    const xa = k => { try { return localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return null; } };
+      : actual < 0 ? 'Abrimos todos os agasallos entre todos! 🎉' : porTocar ? (porTocar === est.length ? 'Toca os oito agasallos: un toque en cada un.' : porTocar === 1 ? 'Quédache un agasallo por tocar: o que brilla.' : `Quédanche ${porTocar} agasallos por tocar: os que brillan.`) : 'Xa tocaches todos! Agora compárteo para que se abran.';
     const firma = JSON.stringify([ab, actual, est.map(e => e.toques), est.map((_,k) => xa(k)), negroVese(), nResoltos()]); if (firma === abertosAntes) return; abertosAntes = firma;
     sec.querySelector('.regs').innerHTML = est.map((e,k) => { const n = NADAL.arbore[k][0], b = SALON.regBox(k), pos = `left:${b.l}px;top:${b.t}px;width:${b.w}px;height:${b.h}px;z-index:${k<5?2:1}`;
       if (ab[k]) return ligazon(n, `<div class="reg" style="${pos}">${SALON.agasallo(k,{aberto:1,icona:logo(n)})}<div class="cont" style="font-size:25px;padding:0 9px;bottom:${SALON.etiq(k)}px">${esc(n)}</div></div>`);
-      return `<button type="button" class="reg ${k===actual?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont" style="bottom:${SALON.etiq(k)}px">${k===actual ? (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim : (previa?'✋ ':'🔒 ')+e.lim}</div></button>`; }).join('')
+      return `<button type="button" class="reg ${!previa && !xa(k)?'toca':''}" data-k="${k}" style="${pos}" aria-label="Agasallo ${k+1}">${SALON.agasallo(k)}<div class="cont" style="bottom:${SALON.etiq(k)}px">${previa ? '✋ '+e.lim : (xa(k)?'✓ ':'👆 ')+e.toques+'/'+e.lim}</div></button>`; }).join('')
       + (negroVese() ? `<button type="button" class="reg" id="regNegro" style="left:346px;top:1352px;width:142px;height:149px;z-index:1" aria-label="O agasallo negro">${SALON.negro()}<div class="cont" style="bottom:66px;font-size:27px;padding:0 11px">${previa ? '🔒' : '🔓 '+nResoltos()+'/4'}</div></button>` : '');
     { const rn = document.getElementById('regNegro'); if (rn) rn.onclick = () => { rn.classList.remove('sacode'); void rn.offsetWidth; rn.classList.add('sacode'); setTimeout(abreNegro, 350); }; }
     sec.querySelectorAll('button.reg[data-k]').forEach(b => b.onclick = async () => {
       const k = +b.dataset.k, kk = 'cag-arb-'+(k+1);
       b.classList.remove('sacode'); void b.offsetWidth; b.classList.add('sacode');
       if (previa){ globo(`Agasallo ${k+1}`, 'Polo de agora non se pode abrir: aínda non é Nadal! 🎄'); return; }
-      if (k !== actual){ globo('«'+PISTAS[k]+'»', `Antes hai que abrir o agasallo ${actual+1}`); return; }
-      if (xa(k)){ globo('Xa tocaches!', 'Compárteo para que se abra antes', true); return; }
+      if (xa(k)){ globo('Este xa o tocaches!', '«'+PISTAS[k]+'»<br>Compárteo para que se abra antes', true); return; }
       try { localStorage.setItem(kk,'1'); } catch(_){}
       window.sonPorta && sonPorta(true);
       const r = await rpc('cag_arbore_toque', {p_n:k+1}); if (r) estado = r; else { try { localStorage.removeItem(kk); } catch(_){} pintaArbore(); globo('Sen conexión', 'Non se contou: téntao outra vez'); return; } pintaArbore();
-      const e = estadoArb().est[k]; if (!e.aberto) globo('Contado! 🎁', (f => f === 1 ? 'Falta 1 persoa para abrilo' : `Faltan ${f} persoas para abrilo`)(Math.max(1, e.lim - e.toques)), true); else globo('Abriuse! 🎉', 'Tócao para xogar', true);
+      const e = estadoArb().est[k]; if (!e.aberto) globo('Contado! 🎁', '«'+PISTAS[k]+'»<br>'+(f => f === 1 ? 'Falta 1 persoa para abrilo' : `Faltan ${f} persoas para abrilo`)(Math.max(1, e.lim - e.toques)), !est.some((x,m) => !x.aberto && !xa(m))); else globo('Abriuse! 🎉', 'Tócao para xogar', true);
     });
   }
   addEventListener('resize', encaixa); setInterval(reloxo, 1000);
