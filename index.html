@@ -403,12 +403,11 @@ html.nad .nadal{display:block}
 .nadal .dia .pr{font-size:26px}
 .nadal .mini{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .nadal .mini img{width:100%;aspect-ratio:1;border-radius:8px;border:2px solid #000;display:block;object-fit:cover;background:#fff}
+.nadal .conta[hidden]{display:none}
 .nadal .conta{text-align:center;margin:2px 0 10px;font-weight:800;font-size:14px;line-height:1.15;text-shadow:1px 1px 0 #000}
 .nadal .conta .rel{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:5px}
 .nadal .conta .rel b{min-width:54px;padding:3px 6px 4px;background:#FFF8E6;color:#111;border:3px solid #000;border-radius:12px;box-shadow:3px 3px 0 #000;font-size:29px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:none}
 .nadal .conta .rel span{font-size:21px}
-.nadal .conta.unha{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 7px;font-size:clamp(11px,3.15vw,14px);white-space:nowrap}
-.nadal .conta.unha .rel{margin:0;gap:5px} .nadal .conta.unha .rel b{min-width:30px;font-size:19px;padding:1px 6px 2px;border-radius:9px;box-shadow:2px 2px 0 #000} .nadal .conta.unha .rel span{font-size:16px}
 .nadal .conta .rel i{font-style:normal;font-size:24px;color:#F5D23A}
 .nadal .esc{position:relative;margin:0 calc(50% - 50vw);aspect-ratio:1080/1350;overflow:hidden;background:#17683F;border:solid #000;border-width:4px 0}
 @media (min-width:560px){.nadal .esc{margin:0;border-width:4px;border-radius:22px}}
@@ -1775,8 +1774,7 @@ const NADAL = {
     // o 24, conta atrás ata as doce; o 25, cantas persoas faltan para o seguinte agasallo
     const c = sec.querySelector('.conta'); if (!c || !document.documentElement.classList.contains('nad')) return;
     const {est, previa, actual} = estadoArb(); let f;
-    if (!previa){ c.hidden = actual < 0; if (actual < 0) return; const nA = est.filter(e => e.aberto).length;
-      const h2 = `<div class="rel"><span>Abertos</span><b>${nA}</b><span>de ${est.length}</span></div><span>Un toque por persoa en cada un</span>`; c.classList.add('unha'); if (c.innerHTML !== h2) c.innerHTML = h2; return; }
+    if (!previa){ c.hidden = true; return; }
     f = 86400 - segMadrid();
     if (previa && window._contou && f > window._contou + 60){ history.replaceState(null, '', location.pathname + location.search); location.reload(); return; }
     window._contou = f; f = Math.max(0, f);
@@ -1789,7 +1787,7 @@ const NADAL = {
     if (!mundo()){
       if (!document.getElementById('sal-css')){ const st = document.createElement('style'); st.id = 'sal-css'; st.textContent = SALON.css.replace(/\.sal-capa\{[^}]*\}/, '.sal-capa{position:absolute;pointer-events:none}'); document.head.appendChild(st); }
       const LG = Object.fromEntries(advento.map(n => [n, logo(n)]));
-      sec.innerHTML = `<div class="conta"></div><div class="esc"><div class="mundo">${SALON.capas(noel(false), '0 330 1080 1360')}${SALON.calendario(advento, LG, abertas())}
+      sec.innerHTML = `<div class="conta"${previa ? '' : ' hidden'}></div><div class="esc"><div class="mundo">${SALON.capas(noel(false), '0 330 1080 1360')}${SALON.calendario(advento, LG, abertas())}
           <button class="calad" type="button" id="calad" aria-label="Ir ao calendario de Advento">${n24 < 24 ? `<span class="calav">👆 ${24-n24} por abrir</span>` : ''}</button><div class="regs"></div></div><div class="globo" role="status"></div></div>
         <p class="axuda"></p>${previa ? '' : '<p class="volta"><button class="btn comp" type="button" id="compArb"></button></p>'}<p class="volta"><button class="btn" type="button" id="irCal2">🚪 Volver ao calendario</button></p>
         ${previa ? '' : filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
