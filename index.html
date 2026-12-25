@@ -7,6 +7,11 @@
 <meta name="description" content="Os meus xogos e ferramentas, todos nun sitio.">
 <meta name="theme-color" content="#F5D23A">
 
+<!-- Desde o 7/1/2027 a portada é a oficina (oficina.html). Para ver a de sempre: /?antiga · para adiantar a oficina: /?oficina -->
+<script>
+try{var u=new URLSearchParams(location.search),fo=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+if(!u.has('antiga')&&!u.has('nadal')&&!u.has('advento')&&(u.has('oficina')||fo>='2027-01-07'))location.replace('/oficina.html'+location.hash)}catch(e){}
+</script>
 <!-- Instalable (pantalla de inicio) -->
 <script>
 /* Antes de pintar: se é Advento (1–24 dec. en Madrid), non se amosa a grella nin un instante */
@@ -655,7 +660,7 @@ const APPS = [
   { nome:"Opera Time", desc:"Ordena as óperas no tempo", url:"https://operatime.vercel.app", cor:"#A3262A", icona:"timeline", novo:"2026-12-05" },
   { nome:"Queixo Rodante", desc:"Corre tras o queixo", url:"https://queixo.vercel.app", cor:"#8CC4E8", icona:"queixo", novo:"2026-12-12", diario:true, ranking:"https://queixo.vercel.app/ranking.html?n=10&p=hoxe" },
   { nome:"¡Prevenidas!",      desc:"Regiduría de ópera",         url:"https://prevenidas.vercel.app",        cor:"#0E1726", icona:"regidoria", novo:"2026-12-09" },
-  { nome:"Matamiolos",        desc:"Quen foi? Lóxica pura",      url:"https://matamiolos.vercel.app",        cor:"#1C2132", icona:"lupa", novo:"2026-12-09", diario:true },
+  { nome:"Matamiolos",        desc:"Quen foi? Lóxica pura",      url:"https://matamiolos.vercel.app",        cor:"#1C2132", icona:"lupa", novo:"2026-12-09", diario:true, ranking:"https://matamiolos.vercel.app/ranking.html?n=10&p=hoxe" },
   { nome:"Libro de heroes",   desc:"Follas de personaxe D&D",    url:"https://folladnd.vercel.app",     cor:"#E9D8B4", icona:"libro",   novo:"2026-12-12" },
   { nome:"Xogun",             desc:"Os xogos de mesa",           url:"https://xogun.vercel.app",             cor:"#1D1A33", icona:"meeple", novo:"2026-12-05" },
 ];

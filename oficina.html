@@ -7,10 +7,20 @@
 <title>C.A.G.A.N.D.O.</title>
 <meta name="description" content="Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas.">
 <meta name="theme-color" content="#1E4238">
+<meta name="apple-mobile-web-app-title" content="cagando">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="C.A.G.A.N.D.O.">
+<meta property="og:title" content="C.A.G.A.N.D.O.">
+<meta property="og:description" content="Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas. Colle número e pasa.">
+<meta property="og:url" content="https://cagar.vercel.app/">
+<meta property="og:image" content="https://cagar.vercel.app/og-oficina.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <!--
-  PORTADA NOVA (proba). Non está ligada desde ningures: cagar.vercel.app/oficina.html
+  PORTADA NOVA. Entra soa o 7/1/2027 (index.html manda aquí). Antes diso: cagar.vercel.app/oficina.html
   - As apps, enderezos, iconas e rankings lense de APPS e LOGOS en index.html.
   - As frases, departamentos e palabras do buscador están en oficina-datos.js.
 -->
@@ -170,7 +180,8 @@ dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none}
 
 <script src="/oficina-datos.js?v=2"></script>
 <script>
-const PROBA = /oficina/.test(location.pathname);   // na proba non se contan visitas nin clics
+const PROBA = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Madrid'}).format(new Date()) < '2027-01-07';   // ata o 7 de xaneiro non se contan visitas nin clics
+if (!PROBA) try { history.replaceState(null, '', '/' + location.hash); } catch(e){}   // é a portada: o enderezo queda limpo
 const $ = s => document.querySelector(s);
 const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
 const gardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
@@ -208,6 +219,7 @@ async function cargar(){
       o.diario ? 'diario reto dia hoxe diaria' : '', o.ranking ? 'ranking clasificacion marca' : '', o.e === 'tele' ? 'tele television' : '', o.t && o.t <= 3 ? 'rapido curto minuto' : '', o.d.includes('tecnica') ? 'ferramenta utilidade util traballo' : 'xogo'].join(' ')).replace(/[^a-zñ0-9&]+/g,' ') + ' ';
     porId[id] = o; return o;
   });
+  for (const rel of ['icon', 'apple-touch-icon']){ const h = s.match(new RegExp('<link rel="' + rel + '"[^>]*href="([^"]+)"')); if (h){ const k = document.createElement('link'); k.rel = rel; k.href = h[1]; document.head.appendChild(k); } }
   const m = s.match(/id="caca"[\s\S]*?<img src="([^"]+)"/); if (m) $('#caca').src = m[1];
 }
 const novo = a => { if (!a.novo || a.novo > hoxe()) return false; const v = ler(K_VIS, {})[a.nome]; return (Date.now() - new Date(a.novo)) < 14*864e5 && !(v && v >= a.novo); };
@@ -418,6 +430,8 @@ function cisterna(){
 }
 amosar();
 
+if (!PROBA){ const kv = 'cagando-visita-' + new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Madrid'}).format(new Date()); let xa = false; try { xa = localStorage.getItem(kv) === '1'; } catch(e){}
+  if (!xa) rpc('cag_visita', {sumar:true}).then(v => { if (v) try { localStorage.setItem(kv, '1'); } catch(e){} }); }
 cargar().then(() => { pintar(); Promise.all([rpc('cag_estatisticas'), rpc('cag_notas')]).then(([r, n]) => { if (n) NOTAS = n; if (r && r.clics) for (const c of r.clics) CLICS[c.nome] = c.n; if (r || n){ if (!q.value && !filtro && scrollY < 40 && !document.querySelector('dialog[open]')) pintar(); } }); })
   .catch(e => { console.error(e); vista.innerHTML = '<p class="nada">Non se puideron cargar as apps. Comproba a conexión e volve abrir a páxina.</p>'; });
 </script>
