@@ -14,7 +14,8 @@ const DEPARTAMENTOS = [
   { id:"convivencia", nome:"Convivencia",     claro:"Para xogar con xente",   di:"Na mesa, na tele ou cada quen dende a súa casa." },
   { id:"culturais", nome:"Asuntos Culturais", claro:"Música e escena",        di:"Ópera, oído, harmonía e instrumentos." },
   { id:"tecnica",   nome:"Oficina Técnica",   claro:"Ferramentas",            di:"Isto non son xogos: serven para algo." },
-  { id:"arquivo",   nome:"Arquivo",           claro:"Tempada pasada e cousas sen uso", di:"Expedientes pechados. Pódense consultar." }
+  { id:"arquivo",   nome:"Arquivo",           claro:"Tempada pasada",         di:"Expedientes pechados e cousas sen uso. Pódense consultar." },
+  { id:"indice",    nome:"Índice xeral",      claro:"Todas, da A ao Z",       di:"Todo o que temos. Tamén podes ordenalo polo máis usado ou polo mellor valorado." }
 ];
 const FICHAS = {
   "A chave":{d:["urxencias"],f:"Tira discos e derruba a chave",q:"1 ou máis",s:1,g:1,t:3,k:"tradicional galego punteria lanzar chave"},

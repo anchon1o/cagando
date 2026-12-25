@@ -53,15 +53,13 @@ a{color:inherit; -webkit-tap-highlight-color:transparent}
 
 /* Arquivador */
 .arquivador{background:var(--aceiro); border-radius:5px 5px 2px 2px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:7px; box-shadow:inset 0 3px 0 var(--aceiro-cla), inset 0 -4px 0 var(--aceiro-esc)}
-.caixon{position:relative; display:grid; grid-template-rows:1fr auto; gap:5px; text-align:left; border:0; min-height:88px; padding:8px 8px 7px; background:var(--aceiro); border-radius:3px;
+.caixon{position:relative; display:grid; grid-template-rows:1fr auto; gap:5px; text-align:left; border:0; min-height:86px; padding:8px 8px 7px; background:var(--aceiro); border-radius:3px;
   box-shadow:0 0 0 2px var(--aceiro-fon), inset 0 2px 0 2px var(--aceiro-cla), inset 0 -3px 0 1px var(--aceiro-esc); transition:transform .16s}
-.caixon:last-child{grid-column:1/-1; min-height:62px; grid-template-columns:1fr auto; grid-template-rows:auto; align-items:center}
 .caixon:active,.caixon.abrindo{transform:translateY(3px) scale(1.012)}
 .etiqueta{display:block; background:var(--papel); border-radius:1px; padding:5px 7px 6px; box-shadow:0 0 0 2px #DDE5E0, 0 0 0 3.5px var(--aceiro-fon); min-width:0; align-self:start}
 .etiqueta b{display:block; font-size:clamp(15px,4.35vw,20px); line-height:1.08; font-weight:800; letter-spacing:-.015em; font-stretch:88%}
 .etiqueta span{display:block; font-size:13px; font-weight:500; line-height:1.15; color:#4A4636; font-stretch:90%; margin-top:1px}
 .tirador{justify-self:center; width:62px; height:13px; border-radius:0 0 8px 8px; background:linear-gradient(#26342D 0 45%, #7C9186 45%); box-shadow:0 1px 0 var(--aceiro-cla)}
-.caixon:last-child .tirador{width:54px; margin:0 8px}
 
 /* Dentro do caixón */
 .volver{border:0; background:none; font-weight:700; padding:10px 12px 10px 0; min-height:44px; display:inline-flex; align-items:center; gap:7px} .volver svg{width:20px; height:20px}
@@ -81,7 +79,15 @@ a{color:inherit; -webkit-tap-highlight-color:transparent}
 .exp .dt{display:flex; flex-wrap:wrap; gap:1px 11px; margin-top:4px; font-size:13px; font-weight:500; color:#4B3D18; line-height:1.3}
 .exp .dt span{display:inline-flex; align-items:center; gap:4px} .exp .dt svg{width:14px; height:14px; flex:none}
 .selo{color:var(--selo)!important; font-weight:700}
-.chincheta{flex:none; width:44px; border:0; background:none; display:grid; place-items:center; align-self:stretch} .chincheta svg{width:21px; height:21px}
+.lado{flex:none; width:50px; display:grid; grid-template-rows:1fr 1fr; border-left:1.5px dashed var(--manila2)}
+.nota{border:0; background:none; padding:0; display:grid; place-content:center; justify-items:center; min-height:42px; font-size:13px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums} .nota svg{width:20px; height:20px}
+.nota path,.estrelas path{fill:none; stroke:#6F5A26; stroke-width:1.8; stroke-linejoin:round} .nota.ten path,.estrelas .on path{fill:#F2B705; stroke:#6F4E00}
+.barra{display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 8px; font-weight:600; font-size:15px} .barra label{display:flex; align-items:center; gap:6px}
+.barra select{font:inherit; font-weight:700; color:inherit; height:44px; border:2px solid var(--tinta); border-radius:3px; background:var(--papel); padding:0 8px; font-size:16px}
+.letras{display:flex; overflow-x:auto; margin:0 -14px 2px; padding:0 8px; scrollbar-width:none} .letras::-webkit-scrollbar{display:none} .letras button{flex:none; border:0; background:none; min-width:36px; height:40px; font-weight:800; font-size:18px; padding:0}
+.expedientes .letra{grid-column:1/-1; font-size:24px; font-weight:800; line-height:1; margin:9px 0 -1px; scroll-margin-top:8px}
+.estrelas{display:flex; justify-content:center; gap:2px; margin:6px 0 4px} .estrelas button{border:0; background:none; padding:4px; width:56px; height:56px} .estrelas svg{width:46px; height:46px}
+.chincheta{border:0; background:none; display:grid; place-items:center; min-height:42px} .chincheta svg{width:21px; height:21px}
 .chincheta path{fill:none; stroke:#6F5A26; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round} .chincheta[aria-pressed=true] path{fill:var(--selo); stroke:#6E120C}
 .nada{background:var(--papel); padding:14px 16px; border-radius:3px; font-weight:500; margin:0}
 
@@ -125,7 +131,7 @@ dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none}
 #honra iframe{flex:1; border:0; width:100%; background:#fff; min-height:0} #honra .boton{border-radius:0}
 
 @media (min-width:700px){
-  .arquivador{grid-template-columns:repeat(3,1fr); padding:12px; gap:10px} .caixon{min-height:128px; padding:12px} .caixon:last-child{min-height:76px}
+  .arquivador{grid-template-columns:repeat(3,1fr); padding:12px; gap:10px} .caixon{min-height:128px; padding:12px} .caixon:last-child{grid-column:span 2}
   .etiqueta{padding:8px 11px 10px} .etiqueta span{font-size:15px} .etiqueta b{font-size:22px} .tirador{width:92px; height:16px}
   .fichar img{width:62px; height:62px} .post li,.post img,.post .sen{width:92px} .post img,.post .sen{height:92px} .post .ok{top:68px}
 }
@@ -157,7 +163,7 @@ dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none}
 <dialog id="ticket" aria-label="A túa quenda"></dialog>
 <dialog id="honra" aria-label="Cadro de honra"></dialog>
 
-<script src="/oficina-datos.js?v=1"></script>
+<script src="/oficina-datos.js?v=2"></script>
 <script>
 const PROBA = /oficina/.test(location.pathname);   // na proba non se contan visitas nin clics
 const $ = s => document.querySelector(s);
@@ -167,7 +173,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const dd = n => String(n).padStart(2, '0');
 const hoxe = () => { const d = new Date(); return `${d.getFullYear()}-${dd(d.getMonth()+1)}-${dd(d.getDate())}`; };
 const plano = s => s.toLowerCase().normalize('NFD').replace(/ñ/g,'ñ').replace(/[\u0300-\u036f\u00AD]/g,'');
-const K_VIS = 'cagando-visitas', K_MESA = 'cagando-mesa', K_CRONO = 'cagando-crono', K_HIST = 'cagando-historial', K_SON = 'cagando-son', K_RK = 'cagando-ranking-elixido';
+const K_VIS = 'cagando-visitas', K_MESA = 'cagando-mesa', K_CRONO = 'cagando-crono', K_HIST = 'cagando-historial', K_SON = 'cagando-son', K_RK = 'cagando-ranking-elixido', K_NOTAS = 'cagando-notas', K_ORD = 'cagando-oficina-orde', K_DISP = 'cagando-dispositivo';
 const SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
 const rpc = (f, b) => fetch(SB+f, {method:'POST', keepalive:true, headers:{apikey:KEY, 'Content-Type':'application/json'}, body:JSON.stringify(b||{})}).then(r => r.ok ? r.text().then(t => t ? JSON.parse(t) : null) : null).catch(() => null);
 const I = {
@@ -176,9 +182,10 @@ const I = {
   tele:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.6" y="3" width="12.8" height="8.4" rx="1"/><path d="M5.5 14h5"/></svg>',
   mobil:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="5.4" height="9.6" rx="1"/><rect x="9.1" y="2" width="5.4" height="9.6" rx="1"/></svg>',
   ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#B3231B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  estr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',
   chin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7l-1 6 3.5 3.5H6l3.5-3.5zM12 13v7.5"/></svg>'
 };
-let APPS = [], LOGOS = {}, CLICS = {}, porId = {};
+let APPS = [], CLICS = {}, NOTAS = {}, porId = {};
 const vista = $('#vista'), q = $('#q');
 
 /* ---------- Datos: APPS e LOGOS saen de index.html ---------- */
@@ -201,12 +208,21 @@ async function cargar(){
 const novo = a => { if (!a.novo || a.novo > hoxe()) return false; const v = ler(K_VIS, {})[a.nome]; return (Date.now() - new Date(a.novo)) < 14*864e5 && !(v && v >= a.novo); };
 const feito = a => a.diario && ler(K_VIS, {})[a.nome] === hoxe();
 const mesa = () => ler(K_MESA, []).filter(n => porId[n]);
-const popular = (x, y) => (CLICS[y.nome]||0) - (CLICS[x.nome]||0) || x.id.localeCompare(y.id, 'gl');
+const clave = a => a.nomePlano.replace(/^[^a-zñ0-9]+/, '');
+const az = (x, y) => clave(x).localeCompare(clave(y), 'gl', {numeric:true});
+const popular = (x, y) => (CLICS[y.nome]||0) - (CLICS[x.nome]||0) || az(x, y);
+/* Nota con peso: cun só voto de 5 non se vai á cabeza. As que non teñen votos van ao final */
+const peso = a => { const n = NOTAS[a.id]; return n && n[1] ? (n[0]*n[1] + 3.5*3)/(n[1] + 3) : 0; };
+const mellor = (x, y) => peso(y) - peso(x) || popular(x, y);
+const ORDES = {usadas:['Máis usadas', popular], az:['Da A ao Z', az], nota:['Mellor valoradas', mellor]};
 document.addEventListener('click', e => { const a = e.target.closest('a[data-app]'); if (!a) return; const o = porId[a.dataset.app]; const v = ler(K_VIS, {}); v[o.nome] = hoxe(); gardar(K_VIS, v); if (!PROBA) rpc('cag_clic', {nome:o.nome}); }, true);
 
 /* ---------- Pezas ---------- */
 const img = a => a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" style="--cor:${esc(a.cor)}">` : `<span class="sen" style="--cor:${esc(a.cor)}"></span>`;
 const tempo = t => t === 1 ? '1 minuto' : t >= 30 ? 'media hora' : t + ' minutos';
+function botonNota(a){ const n = NOTAS[a.id], mina = ler(K_NOTAS, {})[a.id], hai = n && n[1];
+  return `<button class="nota${mina ? ' ten' : ''}" type="button" data-nota="${esc(a.id)}" aria-label="Valorar ${esc(a.id)}${hai ? `. Nota ${num(n[0])} de ${n[1]} ${n[1] === 1 ? 'persoa' : 'persoas'}` : ''}">${I.estr}${hai ? `<span>${num(n[0])}</span>` : ''}</button>`; }
+const num = x => (Math.round(x*10)/10).toFixed(1).replace('.', ',');
 function expediente(a){
   const dt = [];
   if (feito(a)) dt.push('<span class="selo">Feito hoxe</span>'); else if (a.diario) dt.push('<span class="selo">Reto de hoxe</span>');
@@ -216,36 +232,42 @@ function expediente(a){
   if (a.e === 'tele') dt.push(`<span>${I.tele}Tele e móbiles</span>`); if (a.e === 'mobiles') dt.push(`<span>${I.mobil}Varios móbiles</span>`);
   const p = ler(K_MESA, []).includes(a.id);
   return `<li class="exp"><a href="${esc(a.url)}" data-app="${esc(a.id)}">${img(a)}<span class="tx"><span class="nm">${esc(a.id)}</span><div class="fr">${esc(a.f)}</div>${dt.length ? `<div class="dt">${dt.join('')}</div>` : ''}</span></a>
-    <button class="chincheta" type="button" data-mesa="${esc(a.id)}" aria-pressed="${p}" aria-label="Deixar ${esc(a.id)} na miña mesa">${I.chin}</button></li>`;
+    <span class="lado"><button class="chincheta" type="button" data-mesa="${esc(a.id)}" aria-pressed="${p}" aria-label="Deixar ${esc(a.id)} na miña mesa">${I.chin}</button>${botonNota(a)}</span></li>`;
 }
 const postit = a => `<li><a href="${esc(a.url)}" data-app="${esc(a.id)}">${img(a)}${feito(a) ? `<span class="ok">${I.ok}</span>` : ''}<b>${esc(a.id)}</b></a></li>`;
 const tira = (t, l, extra='') => l.length ? `<section class="tira"><h2>${t}<span>${extra}</span></h2><ul class="post">${l.map(postit).join('')}</ul></section>` : '';
 
 /* ---------- Vistas ---------- */
 const FILTROS = [['so','Só eu',a => a.s && a.xogo],['grupo','En grupo',a => a.g && a.xogo],['curto','Ata 3 minutos',a => a.t && a.t <= 3],['reto','Reto de hoxe',a => a.diario],['novo','Novo',novo]];
-let filtro = null;
-function lista(l, onde){
+let filtro = null, escollida = ler(K_ORD, null), ordeIndice = null;   // o índice abre sempre da A ao Z
+function lista(l, defecto, busca){
   const uteis = FILTROS.filter(f => { const n = l.filter(f[2]).length; return n && n < l.length; });
   if (filtro && !uteis.some(f => f[0] === filtro)) filtro = null;
-  const v = filtro ? l.filter(FILTROS.find(f => f[0] === filtro)[2]) : l;
-  return `${uteis.length > 1 || filtro ? `<div class="filtros" role="group" aria-label="Filtrar">${uteis.map(f => `<button type="button" data-filtro="${f[0]}" aria-pressed="${filtro === f[0]}">${f[1]}</button>`).join('')}</div>` : ''}<ul class="expedientes">${v.map(expediente).join('')}</ul>`;
+  const pedida = defecto === 'az' ? ordeIndice : escollida, orde = ORDES[pedida] ? pedida : defecto, letras = defecto === 'az' && orde === 'az' && !busca;
+  const v = (filtro ? l.filter(FILTROS.find(f => f[0] === filtro)[2]) : l.slice()); if (!busca) v.sort(ORDES[orde][1]);
+  let ant = '', corpo = ''; const ls = [];
+  for (const a of v){ if (letras){ let c = clave(a)[0].toUpperCase(); if (/[0-9]/.test(c)) c = '0-9'; if (c !== ant){ ant = c; ls.push(c); corpo += `<li class="letra" id="l-${c}">${c}</li>`; } } corpo += expediente(a); }
+  return `${uteis.length > 1 || filtro ? `<div class="filtros" role="group" aria-label="Filtrar">${uteis.map(f => `<button type="button" data-filtro="${f[0]}" aria-pressed="${filtro === f[0]}">${f[1]}</button>`).join('')}</div>` : ''}${busca ? '' : `<div class="barra"><span>${v.length} ${v.length === 1 ? 'expediente' : 'expedientes'}</span><label>Orde <select id="orde">${Object.entries(ORDES).map(([k, o]) => `<option value="${k}"${k === orde ? ' selected' : ''}>${o[0]}</option>`).join('')}</select></label></div>`}
+    ${ls.length > 5 ? `<div class="letras" role="group" aria-label="Ir á letra">${ls.map(c => `<button type="button" data-letra="${c}">${c}</button>`).join('')}</div>` : ''}<ul class="expedientes">${corpo}</ul>`;
 }
 function portada(){
   const d = APPS.filter(a => a.diario), nd = d.filter(feito).length;
   const nv = APPS.filter(a => a.novo && a.novo <= hoxe()).sort((a, b) => b.novo.localeCompare(a.novo)).slice(0, 10);
   const pop = Object.keys(CLICS).length ? APPS.filter(a => CLICS[a.nome]).sort(popular).slice(0, 10) : [];
+  const val = APPS.filter(a => peso(a) >= 3.5).sort(mellor).slice(0, 10);
   vista.innerHTML = `<nav class="arquivador" aria-label="Departamentos">${DEPARTAMENTOS.map(x => `<button class="caixon" type="button" data-dep="${x.id}"><span class="etiqueta"><b>${x.nome}</b><span>${x.claro}</span></span><i class="tirador" aria-hidden="true"></i></button>`).join('')}</nav>
     ${tira('Na túa mesa', mesa().map(n => porId[n]))}
     ${tira('Retos de hoxe', [...d].sort((a, b) => feito(a) - feito(b) || popular(a, b)), `${nd} de ${d.length} feitos`)}
     ${tira('Últimas altas', nv)}
     ${tira('O máis solicitado', pop)}
+    ${tira('O mellor valorado', val.length > 2 ? val : [])}
     <div class="pe"><button type="button" id="ir-honra">Cadro de honra</button><button type="button" id="ir-fichaxes">Os teus fichaxes</button><a href="/stats.html">Estatísticas</a></div>`;
 }
 const VOLVER = '<button class="volver" type="button" data-volver><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Todos os departamentos</button>';
 function depto(id){
   const x = DEPARTAMENTOS.find(d => d.id === id); if (!x) return portada();
-  const l = APPS.filter(a => a.d.includes(id) || (id === 'diarios' && a.diario)).sort((a, b) => (id === 'diarios' ? feito(a) - feito(b) : 0) || (a.d[0] === id ? 0 : 1) - (b.d[0] === id ? 0 : 1) || popular(a, b));
-  vista.innerHTML = `<section class="depto">${VOLVER}<h2>${x.nome}</h2><p>${x.di}</p>${lista(l)}</section>`;
+  const l = APPS.filter(a => id === 'indice' || a.d.includes(id) || (id === 'diarios' && a.diario));
+  vista.innerHTML = `<section class="depto">${VOLVER}<h2>${x.nome}</h2><p>${x.di}</p>${lista(l, id === 'indice' ? 'az' : 'usadas')}</section>`;
 }
 const BALEIRAS = new Set('a o as os un unha uns unhas de do da dos das en no na nos nas para por con e ou que quero algo xogo xogos app apps un una juego juegos quiero el la los las del al'.split(' '));
 function buscar(t){
@@ -254,7 +276,7 @@ function buscar(t){
   let r = APPS.map(a => [pts(a), a]).filter(x => x[0] > 0), axeitado = true;
   if (!r.length && p.length > 1){ axeitado = false; const todas = p; r = APPS.map(a => { let n = 0; for (const w of todas){ p = [w]; n += Math.max(0, pts(a)); } return [n, a]; }).filter(x => x[0] > 0); }
   r = r.sort((x, y) => y[0] - x[0] || popular(x[1], y[1])).slice(0, axeitado ? 80 : 12).map(x => x[1]);
-  vista.innerHTML = r.length ? `<section class="depto">${axeitado ? '' : '<p>Non hai nada con todo iso xunto. Isto é o máis parecido:</p>'}${lista(r)}</section>` : `<p class="nada">Non atopamos ese expediente. Proba cunha soa palabra, como «ópera», «tele» ou «mapa», ou colle número.</p>`;
+  vista.innerHTML = r.length ? `<section class="depto">${axeitado ? '' : '<p>Non hai nada con todo iso xunto. Isto é o máis parecido:</p>'}${lista(r, 'usadas', true)}</section>` : `<p class="nada">Non atopamos ese expediente. Proba cunha soa palabra, como «ópera», «tele» ou «mapa», ou colle número.</p>`;
 }
 function pintar(){
   const t = q.value.trim(); $('#limpar').hidden = !t;
@@ -266,22 +288,41 @@ let rTic = 0, scrollInicio = 0;
 q.addEventListener('input', () => { clearTimeout(rTic); filtro = null; rTic = setTimeout(pintar, 90); });
 q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); });
 $('#limpar').onclick = () => { q.value = ''; filtro = null; pintar(); q.focus(); };
-addEventListener('hashchange', () => { filtro = null; q.value = ''; pintar(); scrollTo(0, location.hash.slice(1) ? 0 : scrollInicio); });
+addEventListener('hashchange', () => { filtro = null; ordeIndice = null; q.value = ''; pintar(); scrollTo(0, location.hash.slice(1) ? 0 : scrollInicio); });
 addEventListener('pageshow', e => { if (e.persisted && APPS.length) pintar(); });
 vista.addEventListener('click', e => {
   const c = e.target.closest('[data-dep]'), f = e.target.closest('[data-filtro]'), m = e.target.closest('[data-mesa]');
   if (c){ c.classList.add('abrindo'); scrollInicio = scrollY; setTimeout(() => { location.hash = c.dataset.dep; }, 110); }
   else if (f){ const x = document.querySelector('.filtros').scrollLeft; filtro = filtro === f.dataset.filtro ? null : f.dataset.filtro; pintar(); const n = document.querySelector('.filtros'); if (n) n.scrollLeft = x; }
   else if (m){ const n = m.dataset.mesa; let l = ler(K_MESA, []); const ten = l.includes(n); l = ten ? l.filter(x => x !== n) : [...l, n]; gardar(K_MESA, l); m.setAttribute('aria-pressed', !ten); }
+  else if (e.target.closest('[data-nota]')) valorar(e.target.closest('[data-nota]').dataset.nota);
+  else if (e.target.closest('[data-letra]')) document.getElementById('l-' + e.target.closest('[data-letra]').dataset.letra).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   else if (e.target.closest('[data-volver]')) location.hash = 'inicio';
   else if (e.target.id === 'ir-honra') honra(); else if (e.target.id === 'ir-fichaxes') fichaxes();
 });
+
+vista.addEventListener('change', e => { if (e.target.id === 'orde'){ if (location.hash === '#indice') ordeIndice = e.target.value; else { escollida = e.target.value; gardar(K_ORD, escollida); } pintar(); $('#orde').focus(); } });
+
+/* ---------- Valoracións: unha por móbil e app, pódese cambiar ou quitar ---------- */
+function dispositivo(){ let d = ler(K_DISP, null); if (!d){ d = crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c/4).toString(16)); gardar(K_DISP, d); } return d; }
+function valorar(id){
+  const a = porId[id], mina = ler(K_NOTAS, {})[id] || 0, n = NOTAS[id];
+  const d = papel(`<h2>Que tal ${esc(id)}?</h2><p>${n && n[1] ? `Nota media: ${num(n[0])}, de ${n[1]} ${n[1] === 1 ? 'persoa' : 'persoas'}.` : 'Aínda non o valorou ninguén.'}</p>
+    <div class="estrelas" role="group" aria-label="Pon unha nota">${[1,2,3,4,5].map(k => `<button type="button" data-k="${k}" class="${k <= mina ? 'on' : ''}" aria-pressed="${k === mina}" aria-label="${k} de 5">${I.estr}</button>`).join('')}</div>
+    <p id="msx" role="status"></p>${mina ? '<button class="boton claro" type="button" id="quitar">Quitar a miña nota</button>' : ''}`);
+  const manda = async k => { d.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k <= (k || 0)));
+    const r = await rpc('cag_valorar', {p_app:id, p_dispositivo:dispositivo(), p_nota:k});
+    if (!Array.isArray(r)){ d.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k <= mina)); d.querySelector('#msx').textContent = 'Non se gardou a nota. Comproba a conexión e téntao outra vez.'; return; }
+    NOTAS[id] = r; const m = ler(K_NOTAS, {}); if (k) m[id] = k; else delete m[id]; gardar(K_NOTAS, m);
+    vista.querySelectorAll('[data-nota]').forEach(b => { if (b.dataset.nota === id) b.outerHTML = botonNota(a); }); setTimeout(() => d.close(), 350); };
+  d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => manda(+b.dataset.k)); const x = d.querySelector('#quitar'); if (x) x.onclick = () => manda(null);
+}
 
 /* ---------- Colle número: unha app ao chou ---------- */
 let ultimo = '';
 function ticket(){
   const h = decodeURIComponent(location.hash.slice(1)), dep = DEPARTAMENTOS.find(d => d.id === h);
-  let l = APPS.filter(a => dep ? a.d.includes(h) : a.s && a.xogo && a.d[0] !== 'arquivo');
+  let l = APPS.filter(a => dep && h !== 'indice' ? a.d.includes(h) : a.s && a.xogo && a.d[0] !== 'arquivo');
   if (l.length > 1) l = l.filter(a => a.id !== ultimo);
   const a = l[Math.random()*l.length | 0], x = DEPARTAMENTOS.find(d => d.id === a.d[0]); ultimo = a.id;
   const d = $('#ticket');
@@ -372,7 +413,7 @@ function cisterna(){
 }
 amosar();
 
-cargar().then(() => { pintar(); rpc('cag_estatisticas').then(r => { if (r && r.clics){ for (const c of r.clics) CLICS[c.nome] = c.n; if (!q.value && !filtro && scrollY < 40 && !document.querySelector('dialog[open]')) pintar(); } }); })
+cargar().then(() => { pintar(); Promise.all([rpc('cag_estatisticas'), rpc('cag_notas')]).then(([r, n]) => { if (n) NOTAS = n; if (r && r.clics) for (const c of r.clics) CLICS[c.nome] = c.n; if (r || n){ if (!q.value && !filtro && scrollY < 40 && !document.querySelector('dialog[open]')) pintar(); } }); })
   .catch(e => { console.error(e); vista.innerHTML = '<p class="nada">Non se puideron cargar as apps. Comproba a conexión e volve abrir a páxina.</p>'; });
 </script>
 </body>
