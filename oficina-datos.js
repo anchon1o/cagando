@@ -19,7 +19,7 @@ const DEPARTAMENTOS = [
 ];
 const FICHAS = {
   "A chave":{d:["urxencias"],f:"Tira discos e derruba a chave",q:"1 ou máis",s:1,g:1,t:3,k:"tradicional galego punteria lanzar chave"},
-  "Atasco!":{d:["longa","diarios"],f:"Manda nos semáforos e que ninguén se pique",q:"Só ti",s:1,t:3,k:"trafico semaforo coches cidade cruce ambulancia policia niveis pixel"},
+  "Semaforitos":{d:["longa","diarios"],f:"Manda nos semáforos e que ninguén se pique",q:"Só ti",s:1,t:3,k:"trafico semaforo coches cidade cruce ambulancia policia niveis pixel"},
   "Axente KK":{d:["urxencias"],f:"Multa a quen non recolle as cacas",q:"Só ti",s:1,t:5,k:"policia can multa caca noite"},
   "En bólas!":{d:["urxencias","diarios"],f:"Bota a rolar a túa canica",q:"Só ti",s:1,t:2,k:"carreira canicas velocidade apostas"},
   "Epostracismo":{d:["urxencias","diarios"],f:"Fai botar pedras na auga",q:"Só ti",s:1,t:2,k:"pedra rio patitos lanzar natureza"},
