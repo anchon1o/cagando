@@ -392,6 +392,7 @@ html.nad .lema{color:rgba(255,255,255,.9)} html.nad .firma{color:rgba(255,255,25
 html.nad .nadal{display:block}
 .nadal h3{font-size:15px;margin:18px 4px 8px;display:flex;justify-content:space-between;text-shadow:1px 1px 0 #000}
 .nadal .tarx{background:#FFF8E6;color:#111;border:3px solid #000;border-radius:18px;box-shadow:5px 5px 0 #000;padding:12px}
+  #nadal .novo.pech .caixa{display:grid;place-items:center;font-size:40px;background:#17683F;border:3px dashed #F5D23A}#nadal .novo.pech b{font-variant-numeric:tabular-nums}#nadal .par .mpr{font-style:normal;font-size:20px;display:grid;place-items:center}
 .nadal .novo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .nadal .novo + .novo{margin-top:10px;padding-top:10px;border-top:2px dashed #0003}
 .nadal .ico{width:64px;height:64px;border-radius:14px;border:3px solid #000;box-shadow:3px 3px 0 #000;object-fit:cover;background:#fff;flex:none}
@@ -1696,11 +1697,18 @@ const NADAL = {
   const filaArb = () => { rpc('cag_arbore_estado').then(r => { const c = document.getElementById('miniArb'); if (!c || !r || !r.length) return; const n = r.filter(e => e.aberto).length;
       c.innerHTML = n >= r.length ? filaMini('🎄 Agasallos de Nadal', arboreApps, n+'/'+n) : `<h3><span>🎄 Agasallos de Nadal</span><span><a href="#arbore" class="vercal">${n}/${r.length} · abrir máis ›</a></span></h3><div class="mini">${r.map((e,k) => e.aberto ? ligazon(arboreApps[k], `<img src="${logo(arboreApps[k])}" alt="${esc(arboreApps[k])}" title="${esc(arboreApps[k])}">`) : `<a href="#arbore" class="pechadiño" aria-label="Agasallo ${k+1}, pechado">🎁</a>`).join('')}</div>`; });
     return `<div id="miniArb"><h3><span>🎄 Agasallos de Nadal</span><span><a href="#arbore" class="vercal">ver a árbore ›</a></span></h3></div>`; };
+  // cada agasallo do día abre á súa hora: 2 → 0 e 12 h; 3 → 0, 8 e 16 h; 4 → 0, 6, 12 e 18 h
+  const horaDe = (k, i) => i * 24 / NADAL.dias[k].length;
+  const saiu = (k, i) => ordeDe(k) < hoxeN || (ordeDe(k) === hoxeN && segMadrid() >= horaDe(k,i)*3600);
+  const agarda = h => { const f = Math.max(0, h*3600 - segMadrid()), d2 = n => String(n).padStart(2,'0'); return `${Math.floor(f/3600)}:${d2(Math.floor(f/60)%60)}:${d2(f%60)}`; };
+  const tarxetaPechada = (k, i) => `<div class="novo pech"><span class="ico caixa">🎁</span><div><span class="chip">ÁS ${horaDe(k,i)}:00</span><div class="nm">Outro agasallo</div><div class="ds">Ábrese en <b data-ata="${horaDe(k,i)}">${agarda(horaDe(k,i))}</b></div></div></div>`;
+  const tarxetasDia = k => { const a = NADAL.dias[k].map((n,i) => ({n,i,s:saiu(k,i)})), ab = a.filter(x => x.s).reverse(), pe = a.filter(x => !x.s), ult = ab.length && ab[0].i;
+    return ab.map(x => tarxeta(x.n, a.length > 1 && x.i === ult && ult ? `NOVO ÁS ${horaDe(k,x.i)}:00` : 'NOVO HOXE')).join('') + pe.map(x => tarxetaPechada(k,x.i)).join(''); };
   const tarxeta = (n, chip='NOVO HOXE') => { const a = app(n);
     return ligazon(n, `<div class="novo">${img(n)}<div><span class="chip">${chip}</span><div class="nm">${esc(n)}</div><div class="ds">${esc(a.encamino ? 'Moi pronto…' : a.desc||'')}</div></div></div>`); };
   const grellaDias = () => `<h3><span>🎁 Agasallos ata Reis</span></h3><div class="dias">${ORDE.map(k => {
       const o = ordeDe(k), apps = NADAL.dias[k], ab = o < hoxeN, h = o === hoxeN, [mm, dd] = k.split('-');
-      const dentro = (ab || h) && !(k === '12-28' && h && !negroAberto()) ? (apps.length ? `<div class="par">${apps.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}">`)).join('')}</div>` : '<span class="pr">✨</span>') : '<span class="pr">🎁</span>';
+      const dentro = (ab || h) && !(k === '12-28' && h && !negroAberto()) ? (apps.length ? `<div class="par">${apps.map((n,i) => saiu(k,i) ? ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}">`) : '<i class="mpr">🎁</i>').join('')}</div>` : '<span class="pr">✨</span>') : '<span class="pr">🎁</span>';
       return `<div class="dia ${ab?'ab':''} ${h?'hoxe':''}">${dentro}<span>${+dd} ${mm==='12'?'dec':'xan'}</span></div>`; }).join('')}
       <div class="dia ${hoxeN>=12?'hoxe':''}"><span class="pr">👑</span><span>6 xan</span></div></div>`;
   const filaMini = (titulo, nomes, dereita='') => `<h3><span>${titulo}</span><span>${dereita}</span></h3><div class="mini">${nomes.map(n => ligazon(n, `<img src="${logo(n)}" alt="${esc(n)}" title="${esc(n)}">`)).join('')}</div>`;
@@ -1864,12 +1872,17 @@ const NADAL = {
         <div style="font-weight:700;margin:4px 0 10px">📝 Propósitos · 🍇 Uvas · 🥂 Brinde ás 00:00</div><span class="btn">ENTRAR</span></div>`) + (apps.length>1 ? `<div class="tarx" style="margin-top:12px">${apps.slice(1).map(n => tarxeta(n,'E TAMÉN HOXE')).join('')}</div>` : '');
     else if (clave === '12-28' && !negroAberto()) cab = `<div class="tarx negro grande"><span class="cx">${SALON.negro()}</span><b class="nm">O agasallo negro</b><span class="ds">Só queda unha pechadura. Resolve o último acertixo e ábrese.</span>${listaNegra()}</div>`;
     else if (clave === '12-28') cab = `<div class="tarx noxo">${noel(true)}<div><div class="nm">Papá Noxo</div><div class="ds">O curmán malo de Papá Noel deixou un único agasallo. Sorte… 😈</div></div></div><div class="tarx" style="margin-top:12px">${apps.map(n => tarxeta(n)).join('')}</div>`;
-    else if (apps.length) cab = `<div class="tarx">${apps.map(n => tarxeta(n)).join('')}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
+    else if (apps.length) cab = `<div class="tarx">${tarxetasDia(clave)}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
     if (clave === '12-26' || clave === '12-27') cab += cartonNegro();
     sec.innerHTML = cab + grellaDias() + filaArb() + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
     escoitaNegro(sec, () => { pintaDia(); scrollTo(0,0); }); const bn = document.getElementById('irNegro'); if (bn) bn.onclick = abreNegro;
   }
+
+  // conta atrás do seguinte agasallo; ao chegar a hora, píntase só
+  { let nab = null; const conta = () => (NADAL.dias[clave]||[]).filter((_,i) => saiu(clave,i)).length;
+    setInterval(() => { if (document.hidden || !document.documentElement.classList.contains('nad')) return; sec.querySelectorAll('[data-ata]').forEach(e => e.textContent = agarda(+e.dataset.ata));
+      const n = conta(); if (nab !== null && n !== nab && !['12-25','12-31','01-06'].includes(clave)) pintaDia(); nab = n; }, 1000); }
 
   if (window.NAD_24){ if (document.documentElement.classList.contains('nad')) mostra(true);
     if (!window.NAD_PREVIA){ refrescaArbore(); tickArb = setInterval(refrescaArbore, 6000); } }
