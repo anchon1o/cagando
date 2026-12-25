@@ -392,6 +392,9 @@ html.nad .lema{color:rgba(255,255,255,.9)} html.nad .firma{color:rgba(255,255,25
 html.nad .nadal{display:block}
 .nadal h3{font-size:15px;margin:18px 4px 8px;display:flex;justify-content:space-between;text-shadow:1px 1px 0 #000}
 .nadal .tarx{background:#FFF8E6;color:#111;border:3px solid #000;border-radius:18px;box-shadow:5px 5px 0 #000;padding:12px}
+  #nadal .belen{position:relative;border:3px solid #000;border-radius:18px;box-shadow:5px 5px 0 #000;overflow:hidden;margin-bottom:14px;background:#2C3C8C}#nadal .bl-rolo{height:clamp(300px,54vh,460px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}#nadal .bl-rolo::-webkit-scrollbar{display:none}#nadal .bl-rolo:focus{outline:none}
+  #nadal .bl-fr{position:absolute;top:50%;margin-top:-20px;width:34px;height:40px;border:2.5px solid #000;border-radius:12px;background:#FFF8E6;color:#111;font:900 24px/1 inherit;font-size:24px;padding:0 0 4px}#nadal .bl-fr.e{left:6px}#nadal .bl-fr.d{right:6px}#nadal .bl-n{position:absolute;left:8px;top:8px;background:#111;color:#fff;border-radius:99px;font-weight:800;font-size:13px;padding:3px 10px}
+  #nadal .novo .pista{font-weight:800;font-size:16px;line-height:1.25;margin:3px 0 5px}#nadal .amosa{border:0;background:none;padding:4px 0;font:inherit;font-size:13px;font-weight:700;color:#8E1520;text-decoration:underline}
   #nadal .novo.pech .caixa{display:grid;place-items:center;font-size:40px;background:#17683F;border:3px dashed #F5D23A}#nadal .novo.pech b{font-variant-numeric:tabular-nums}#nadal .par .mpr{font-style:normal;font-size:20px;display:grid;place-items:center}
 .nadal .novo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .nadal .novo + .novo{margin-top:10px;padding-top:10px;border-top:2px dashed #0003}
@@ -568,6 +571,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
+<script src="/belen.js?v=1"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1701,9 +1705,32 @@ const NADAL = {
   const horaDe = (k, i) => i * 24 / NADAL.dias[k].length;
   const saiu = (k, i) => ordeDe(k) < hoxeN || (ordeDe(k) === hoxeN && segMadrid() >= horaDe(k,i)*3600);
   const agarda = h => { const f = Math.max(0, h*3600 - segMadrid()), d2 = n => String(n).padStart(2,'0'); return `${Math.floor(f/3600)}:${d2(Math.floor(f/60)%60)}:${d2(f%60)}`; };
+  // ----- o Belén: os agasallos do día están agochados nel -----
+  const K_BL = 'cag-belen-' + (M === 12 ? '' : '') + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5));
+  const atopados = () => { try { return new Set(JSON.parse(localStorage.getItem(K_BL)) || []); } catch(_){ return new Set(); } };
+  const noBelen = () => ORDE.flatMap(k => NADAL.dias[k].filter((n,i) => saiu(k,i) && !(k === '12-28' && clave === '12-28' && !negroAberto())).map(n => ({n, k})));
+  let blX = null;
+  function belen(){ const at = atopados(), L2 = noBelen(), ag = L2.map(({n,k}) => ({n, icona:logo(n), aberto: at.has(n) || k === '12-28' || k === '12-31'})), f = ag.filter(a => !a.aberto).length;
+    return `<div class="belen"><div class="bl-rolo" tabindex="0" aria-label="Belén: arrastra para percorrelo">${BELEN.escena({dia:hoxeN, agasallos:ag, negro:clave === '12-26' || clave === '12-27' || (clave === '12-28' && !negroAberto())})}</div>
+      <button type="button" class="bl-fr e" aria-label="Cara á esquerda">‹</button><button type="button" class="bl-fr d" aria-label="Cara á dereita">›</button><span class="bl-n">${f ? `🔍 ${f} ${f === 1 ? 'agochado' : 'agochados'}` : `🎁 ${ag.length} ${ag.length === 1 ? 'atopado' : 'atopados'}`}</span></div>`; }
+  function vaiA(x, suave){ const r = sec.querySelector('.bl-rolo'); if (!r) return; const e = r.clientHeight/BELEN.H, q = Math.max(0, x*e - r.clientWidth/2); if (suave && r.scrollTo) r.scrollTo({left:q, behavior:'smooth'}); else r.scrollLeft = q; }
+  function abreAg(n){ const a = atopados(), g = [...sec.querySelectorAll('.bl-ag')].find(e => e.dataset.n === n); if (!g) return;
+    if (g.classList.contains('ab')){ const u = app(n).url; if (u && !app(n).encamino){ try { window.contaClic && contaClic(n); } catch(_){} window.open(u, '_blank', 'noopener'); } return; }
+    a.add(n); try { localStorage.setItem(K_BL, JSON.stringify([...a])); } catch(_){} window.sonPorta && sonPorta(true);
+    (clave === '01-06' ? pintaReis : pintaDia)(); const g2 = [...sec.querySelectorAll('.bl-ag')].find(e => e.dataset.n === n); g2 && g2.classList.add('sae'); }
+  function enlazaBelen(){ const r = sec.querySelector('.bl-rolo'); if (!r) return;
+    if (blX === null) vaiA(BELEN.posReis(hoxeN) + 60); else r.scrollLeft = blX; r.addEventListener('scroll', () => { blX = r.scrollLeft; }, {passive:true});
+    sec.querySelectorAll('.bl-fr').forEach(b => b.onclick = () => r.scrollBy({left: r.clientWidth*.75*(b.classList.contains('d') ? 1 : -1), behavior:'smooth'}));
+    let px = null, moveu = 0; r.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse'){ px = e.clientX; moveu = 0; } });   // co rato tamén se arrastra
+    r.addEventListener('pointermove', e => { if (px === null) return; r.scrollLeft -= e.clientX - px; moveu += Math.abs(e.clientX - px); px = e.clientX; }); ['pointerup','pointerleave'].forEach(t => r.addEventListener(t, () => px = null));
+    const toca = e => { const t = e.target.closest('.bl-t'); if (!t || moveu > 6){ moveu = 0; return; } if (t.dataset.n) abreAg(t.dataset.n); else if (t.dataset.ir === 'negro') abreNegro(); else if (t.dataset.ir) location.hash = t.dataset.ir; };
+    r.addEventListener('click', toca); r.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.bl-t')) toca(e); });
+    sec.querySelectorAll('[data-amosa]').forEach(b => b.onclick = () => { const n = b.dataset.amosa; sec.querySelector('.belen').scrollIntoView({block:'nearest'}); vaiA(BELEN.SITIOS[n].x, true); setTimeout(() => abreAg(n), 900); }); }
+  document.head.insertAdjacentHTML('beforeend', '<style>' + BELEN.css + '</style>');
+  const tarxetaBusca = n => `<div class="novo pech"><span class="ico caixa">🔍</span><div><span class="chip">AGOCHADO NO BELÉN</span><div class="pista">${BELEN.SITIOS[n].pista}</div><button type="button" class="amosa" data-amosa="${esc(n)}">Non o atopo</button></div></div>`;
   const tarxetaPechada = (k, i) => `<div class="novo pech"><span class="ico caixa">🎁</span><div><span class="chip">ÁS ${horaDe(k,i)}:00</span><div class="nm">Outro agasallo</div><div class="ds">Ábrese en <b data-ata="${horaDe(k,i)}">${agarda(horaDe(k,i))}</b></div></div></div>`;
   const tarxetasDia = k => { const a = NADAL.dias[k].map((n,i) => ({n,i,s:saiu(k,i)})), ab = a.filter(x => x.s).reverse(), pe = a.filter(x => !x.s), ult = ab.length && ab[0].i;
-    return ab.map(x => tarxeta(x.n, a.length > 1 && x.i === ult && ult ? `NOVO ÁS ${horaDe(k,x.i)}:00` : 'NOVO HOXE')).join('') + pe.map(x => tarxetaPechada(k,x.i)).join(''); };
+    const at = atopados(); return ab.map(x => !at.has(x.n) && BELEN.SITIOS[x.n] ? tarxetaBusca(x.n) : tarxeta(x.n, a.length > 1 && x.i === ult && ult ? `NOVO ÁS ${horaDe(k,x.i)}:00` : 'NOVO HOXE')).join('') + pe.map(x => tarxetaPechada(k,x.i)).join(''); };
   const tarxeta = (n, chip='NOVO HOXE') => { const a = app(n);
     return ligazon(n, `<div class="novo">${img(n)}<div><span class="chip">${chip}</span><div class="nm">${esc(n)}</div><div class="ds">${esc(a.encamino ? 'Moi pronto…' : a.desc||'')}</div></div></div>`); };
   const grellaDias = () => `<h3><span>🎁 Agasallos ata Reis</span></h3><div class="dias">${ORDE.map(k => {
@@ -1854,11 +1881,12 @@ const NADAL = {
         <b>${e}</b><i>${n}</i><span class="cont">${ab[id]?'✓ aberto':'👆 abrir'}</span></button>`).join('')}</div>
       ${NADAL.reis.filter(c => ab[c[0]]).map(([id,e,n,c,apps]) => `<div class="tarx" style="margin-top:14px"><div style="font-weight:900;margin-bottom:8px">No cofre de ${e} (${n.toLowerCase()})…</div><div class="fila">${apps.map(a => ligazon(a, img(a))).join('')}</div></div>`).join('')}
       ${NADAL.reis.every(c => ab[c[0]]) ? `<p class="axuda" style="margin-top:14px">🎉 Abriches os tres cofres!</p><p style="text-align:center;margin-top:8px"><button class="btn" id="verTodoReis">Ver toda a web</button></p>` : '<p class="axuda">Abre os tres cofres dos Reis 👑</p>'}
+      <div style="margin-top:16px">${belen()}</div>
       ${grellaDias()}
       ${filaArb()}
       ${filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>')}`;
     sec.querySelectorAll('.cofre').forEach(b => b.onclick = () => { if (ab[b.dataset.id]) return; ab[b.dataset.id] = 1; try{localStorage.setItem(K, JSON.stringify(ab))}catch(_){}
-      window.sonPorta && sonPorta(true); pintaReis(); });
+      window.sonPorta && sonPorta(true); pintaReis(); }); enlazaBelen();
     const vt = document.getElementById('verTodoReis'); if (vt) vt.onclick = () => { try{localStorage.setItem('cagando-abrirtodo','1')}catch(_){} location.href = location.pathname; };
   }
 
@@ -1875,8 +1903,8 @@ const NADAL = {
     else if (apps.length) cab = `<div class="tarx">${tarxetasDia(clave)}</div>` + (clave==='01-05' ? `<p class="axuda" style="margin-top:10px">👑 Mañá chegan os Reis con tres cofres!</p>` : '');
     else cab = `<div class="tarx" style="text-align:center"><div class="nm">👑 Mañá chegan os Reis</div><div class="ds">Tres cofres cheos de xogos. Volve mañá!</div></div>`;
     if (clave === '12-26' || clave === '12-27') cab += cartonNegro();
-    sec.innerHTML = cab + grellaDias() + filaArb() + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
-    escoitaNegro(sec, () => { pintaDia(); scrollTo(0,0); }); const bn = document.getElementById('irNegro'); if (bn) bn.onclick = abreNegro;
+    sec.innerHTML = belen() + cab + grellaDias() + filaArb() + filaMini('🚪 Os 24 do Advento', advento, '<a href="#calendario" class="vercal">ver calendario ›</a>');
+    enlazaBelen(); escoitaNegro(sec, () => { pintaDia(); scrollTo(0,0); }); const bn = document.getElementById('irNegro'); if (bn) bn.onclick = abreNegro;
   }
 
   // conta atrás do seguinte agasallo; ao chegar a hora, píntase só
