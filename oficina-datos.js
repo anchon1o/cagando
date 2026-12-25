@@ -89,6 +89,7 @@ const FICHAS = {
   "O meu caos":{d:["tecnica"],f:"Pon orde nas túas rutinas",q:"",s:1,g:1,t:0,k:"rutinas tarefas habitos lista casa"},
   "Particol":{d:["tecnica","culturais"],f:"Escribe partituras a varias mans",q:"",s:1,g:1,t:0,k:"partitura musica editor notas compoñer"},
   "Pedeefe":{d:["tecnica"],f:"Une, separa e ordena PDF",q:"",s:1,t:0,k:"pdf documento unir separar xirar papel"},
+  "Dedal":{d:["tecnica"],f:"Imprime patróns de costura á túa medida",q:"",s:1,t:0,k:"costura patron coser roupa vestido camiseta bolso coxin tea imprimir pdf"},
   "Que tipo!":{d:["tecnica"],f:"Crea a túa propia tipografía",q:"",s:1,t:0,k:"letra fonte tipografia deseño"},
   "Rastral":{d:["tecnica","culturais"],f:"Imprime papel pautado á túa medida",q:"",s:1,t:0,k:"pentagrama papel musica imprimir pdf"},
   "Son do show":{d:["tecnica"],f:"Lanza música e sons no show",q:"",s:1,t:0,k:"botoneira musica efectos teatro impro son"},
