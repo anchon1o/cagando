@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>C.A.G.A.N.D.O.</title>
+<meta name="description" content="Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas.">
+<meta name="theme-color" content="#F5D23A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<!--
+  PORTADA NOVA (proba). Non está ligada desde ningures: cagar.vercel.app/oficina.html
+  - As apps, enderezos, iconas e rankings lense de APPS e LOGOS en index.html.
+  - As frases, departamentos e palabras do buscador están en oficina-datos.js.
+-->
+<style>
+:root{
+  --amarelo:#F5D23A; --tinta:#17150F; --papel:#FFFDF6; --manila:#EBCF93; --manila2:#D9B66E;
+  --aceiro:#93A89D; --aceiro-cla:#B4C5BC; --aceiro-esc:#5E7468; --aceiro-fon:#3F5249;
+  --selo:#B3231B; --suave:#5B5646;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:12px; -webkit-text-size-adjust:100%}
+body{margin:0; min-height:100dvh; background:var(--amarelo); color:var(--tinta); font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; font-size:16px; line-height:1.3; -webkit-font-smoothing:antialiased}
+button,input{font:inherit; color:inherit}
+button{cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+a{color:inherit; -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--tinta); outline-offset:3px}
+[hidden]{display:none!important}
+.marco{max-width:980px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom))}
+
+/* Cabeceira */
+.cab{display:flex; align-items:center; gap:10px}
+.cab h1{margin:0; font-size:clamp(29px,8.6vw,54px); font-weight:800; line-height:1; letter-spacing:-.035em}
+.cab h1 button{all:unset; cursor:pointer} .cab h1 button:focus-visible{outline:3px solid var(--tinta); outline-offset:3px}
+.cab p{margin:3px 0 0; font-size:clamp(12px,3.2vw,16px); font-weight:500; line-height:1.2; font-stretch:88%; color:#3B3415}
+.fichar{margin-left:auto; flex:none; display:grid; justify-items:center; gap:0; border:0; background:none; padding:2px; min-width:60px}
+.fichar img{width:44px; height:44px; object-fit:contain; display:block}
+.fichar span{font-size:13px; font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums}
+.fichar.dentro span{background:var(--tinta); color:var(--amarelo); border-radius:3px; padding:1px 5px}
+
+/* Buscador e quenda */
+.mostrador{display:flex; gap:8px; margin:10px 0 12px}
+.busca{position:relative; flex:1; min-width:0}
+.busca input{width:100%; height:48px; border:2px solid var(--tinta); border-radius:3px; background:var(--papel); padding:0 40px 0 40px; font-size:16px; font-weight:500}
+.busca input::placeholder{color:var(--suave); opacity:1}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca svg{position:absolute; left:11px; top:13px; width:22px; height:22px; pointer-events:none}
+.busca button{position:absolute; right:2px; top:2px; width:44px; height:44px; border:0; background:none; font-size:24px; line-height:1}
+.quenda{flex:none; height:48px; border:0; background:var(--selo); color:#fff; font-weight:700; border-radius:3px; padding:0 14px; line-height:1.05; box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.quenda:active{box-shadow:inset 0 2px 0 rgba(0,0,0,.25); padding-top:3px}
+
+/* Arquivador */
+.arquivador{background:var(--aceiro); border-radius:5px 5px 2px 2px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:7px; box-shadow:inset 0 3px 0 var(--aceiro-cla), inset 0 -4px 0 var(--aceiro-esc)}
+.caixon{position:relative; display:grid; grid-template-rows:1fr auto; gap:5px; text-align:left; border:0; min-height:88px; padding:8px 8px 7px; background:var(--aceiro); border-radius:3px;
+  box-shadow:0 0 0 2px var(--aceiro-fon), inset 0 2px 0 2px var(--aceiro-cla), inset 0 -3px 0 1px var(--aceiro-esc); transition:transform .16s}
+.caixon:last-child{grid-column:1/-1; min-height:62px; grid-template-columns:1fr auto; grid-template-rows:auto; align-items:center}
+.caixon:active,.caixon.abrindo{transform:translateY(3px) scale(1.012)}
+.etiqueta{display:block; background:var(--papel); border-radius:1px; padding:5px 7px 6px; box-shadow:0 0 0 2px #DDE5E0, 0 0 0 3.5px var(--aceiro-fon); min-width:0; align-self:start}
+.etiqueta b{display:block; font-size:clamp(15px,4.35vw,20px); line-height:1.08; font-weight:800; letter-spacing:-.015em; font-stretch:88%}
+.etiqueta span{display:block; font-size:13px; font-weight:500; line-height:1.15; color:#4A4636; font-stretch:90%; margin-top:1px}
+.tirador{justify-self:center; width:62px; height:13px; border-radius:0 0 8px 8px; background:linear-gradient(#26342D 0 45%, #7C9186 45%); box-shadow:0 1px 0 var(--aceiro-cla)}
+.caixon:last-child .tirador{width:54px; margin:0 8px}
+
+/* Dentro do caixón */
+.volver{border:0; background:none; font-weight:700; padding:10px 12px 10px 0; min-height:44px; display:inline-flex; align-items:center; gap:7px} .volver svg{width:20px; height:20px}
+.depto h2{margin:0; font-size:clamp(28px,8vw,46px); line-height:1; letter-spacing:-.03em; font-weight:800}
+.depto>p{margin:5px 0 12px; font-weight:500; max-width:46ch}
+.filtros{display:flex; gap:6px; overflow-x:auto; margin:0 -14px 10px; padding:3px 14px; scrollbar-width:none} .filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none; min-height:40px; border:2px solid var(--tinta); background:transparent; border-radius:3px; padding:4px 12px; font-weight:600; font-size:15px}
+.filtros button[aria-pressed=true]{background:var(--tinta); color:var(--amarelo)}
+.expedientes{list-style:none; margin:0; padding:0; display:grid; gap:9px 12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.exp{position:relative; display:flex; background:var(--manila); border-radius:2px 5px 4px 4px; box-shadow:0 2px 0 var(--manila2), 0 4px 7px -3px rgba(60,40,0,.45)}
+.exp>a{flex:1; min-width:0; display:flex; gap:11px; align-items:center; padding:9px 0 9px 9px; text-decoration:none; color:inherit; border-radius:inherit}
+.exp>a:active{background:rgba(255,255,255,.25)}
+.exp img,.exp .sen{flex:none; width:62px; height:62px; border-radius:2px; object-fit:cover; display:block; background:var(--cor)}
+.exp .tx{min-width:0; flex:1}
+.exp .nm{font-weight:800; font-size:17.5px; line-height:1.12; letter-spacing:-.01em}
+.exp .fr{font-size:15px; font-weight:500; line-height:1.2; margin-top:1px}
+.exp .dt{display:flex; flex-wrap:wrap; gap:1px 11px; margin-top:4px; font-size:13px; font-weight:500; color:#4B3D18; line-height:1.3}
+.exp .dt span{display:inline-flex; align-items:center; gap:4px} .exp .dt svg{width:14px; height:14px; flex:none}
+.selo{color:var(--selo)!important; font-weight:700}
+.chincheta{flex:none; width:44px; border:0; background:none; display:grid; place-items:center; align-self:stretch} .chincheta svg{width:21px; height:21px}
+.chincheta path{fill:none; stroke:#6F5A26; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round} .chincheta[aria-pressed=true] path{fill:var(--selo); stroke:#6E120C}
+.nada{background:var(--papel); padding:14px 16px; border-radius:3px; font-weight:500; margin:0}
+
+/* Taboleiro */
+.tira{margin-top:22px}
+.tira h2{margin:0 0 7px; font-size:20px; font-weight:800; letter-spacing:-.015em; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.tira h2 span{font-size:14px; font-weight:600; letter-spacing:0}
+.post{list-style:none; display:flex; gap:10px; overflow-x:auto; margin:0 -14px; padding:5px 14px 8px; scrollbar-width:none} .post::-webkit-scrollbar{display:none}
+.post li{flex:none; width:74px} .post a{display:block; text-decoration:none; position:relative; text-align:center}
+.post img,.post .sen{display:block; width:74px; height:74px; object-fit:cover; border-radius:2px; background:var(--cor); box-shadow:1px 7px 9px -6px rgba(0,0,0,.6)}
+.post b{display:block; font-size:12.5px; line-height:1.1; font-weight:700; margin-top:5px; font-stretch:85%}
+.post .ok{position:absolute; right:-4px; top:52px; width:26px; height:26px; border-radius:50%; background:var(--papel); border:2px solid var(--selo); display:grid; place-items:center} .post .ok svg{width:15px; height:15px}
+.pe{display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:22px; padding-top:8px; border-top:2px solid var(--tinta)}
+.pe a,.pe button{border:0; background:none; padding:10px 0; min-height:44px; font-weight:700; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px}
+.firma{margin:6px 0 0; font-weight:600; font-size:14px}
+
+/* Diálogos */
+dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none} dialog::backdrop{background:rgba(30,26,8,.68)}
+.papel{width:min(92vw,400px); max-height:88dvh; overflow:auto; background:var(--papel); border-radius:3px; padding:18px 18px 16px}
+.papel h2{margin:0 36px 8px 0; font-size:25px; line-height:1.05; letter-spacing:-.02em}
+.papel p{margin:0 0 10px} .papel ul{margin:0 0 12px; padding:0; list-style:none}
+.siglas li{font-size:18px; font-weight:500; line-height:1.4} .siglas b{display:inline-block; width:1.15em; font-weight:800}
+.pecha{position:absolute; right:4px; top:4px; width:44px; height:44px; border:0; background:none; font-size:28px; line-height:1}
+.boton{display:block; width:100%; min-height:48px; border:0; border-radius:3px; background:var(--tinta); color:var(--amarelo); font-weight:700; font-size:17px; text-align:center; text-decoration:none; padding:12px}
+.boton.claro{background:none; color:var(--tinta); box-shadow:inset 0 0 0 2px var(--tinta); margin-top:8px}
+#ticket{background:none; overflow:visible; width:min(82vw,310px)}
+.boca{height:15px; background:var(--selo); border-radius:4px; box-shadow:inset 0 -6px 0 #6E120C; position:relative; z-index:1; margin:0 -9px}
+.sae{overflow:hidden; margin-top:-4px}
+.tk{background:var(--papel); text-align:center; padding:20px 18px 24px; clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px)); animation:sae .75s steps(9)}
+@keyframes sae{from{transform:translateY(-100%)}}
+.tk .num{font-size:78px; font-weight:800; line-height:.85; letter-spacing:-.05em; font-variant-numeric:tabular-nums; margin:2px 0 8px}
+.tk .vai{font-weight:500; margin:0} .tk img{width:92px; height:92px; object-fit:cover; border-radius:3px; margin:10px auto 7px; display:block}
+.tk .nm{font-size:23px; font-weight:800; line-height:1.05; letter-spacing:-.02em} .tk .fr{margin:2px 0 14px; font-weight:500}
+.cifras{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin:6px 0 14px} .cifras b{display:block; font-size:27px; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.02em} .cifras span{font-size:14px}
+.ult li{display:flex; justify-content:space-between; padding:5px 0; border-top:1px solid #D8D1BC; font-variant-numeric:tabular-nums}
+.op{display:flex; gap:9px; align-items:center; min-height:44px; font-weight:600} .op input{width:20px; height:20px; accent-color:var(--tinta)}
+#honra{width:min(100vw,560px); height:min(100dvh,820px); background:var(--papel)} #honra[open]{display:flex; flex-direction:column}
+#honra h2{margin:0; padding:15px 52px 8px 14px; font-size:25px; line-height:1; letter-spacing:-.02em}
+#honra .post{margin:0; flex:none; padding-bottom:10px} #honra .post li{width:58px} #honra .post button{border:0; background:none; padding:0; text-align:center; opacity:.55} #honra .post button[aria-pressed=true]{opacity:1}
+#honra .post img{width:58px; height:58px} #honra .post button[aria-pressed=true] img{outline:3px solid var(--selo); outline-offset:2px} #honra .post b{font-size:11.5px}
+#honra iframe{flex:1; border:0; width:100%; background:#fff; min-height:0} #honra .boton{border-radius:0}
+
+@media (min-width:700px){
+  .arquivador{grid-template-columns:repeat(3,1fr); padding:12px; gap:10px} .caixon{min-height:128px; padding:12px} .caixon:last-child{min-height:76px}
+  .etiqueta{padding:8px 11px 10px} .etiqueta span{font-size:15px} .etiqueta b{font-size:22px} .tirador{width:92px; height:16px}
+  .fichar img{width:62px; height:62px} .post li,.post img,.post .sen{width:92px} .post img,.post .sen{height:92px} .post .ok{top:68px}
+}
+@media (hover:hover){ .caixon:hover{transform:translateY(2px)} .exp>a:hover .nm,.post a:hover b{text-decoration:underline; text-underline-offset:2px} }
+@media (prefers-reduced-motion:reduce){ .tk{animation:none} .caixon{transition:none} }
+</style>
+</head>
+<body>
+<div class="marco">
+  <header class="cab">
+    <div>
+      <h1><button type="button" id="siglas" aria-label="C.A.G.A.N.D.O. Que é isto?">C.A.G.A.N.D.O.</button></h1>
+      <p>Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas</p>
+    </div>
+    <button class="fichar" id="fichar" type="button"><img alt="" id="caca"><span id="reloxo">Fichar</span></button>
+  </header>
+  <div class="mostrador" role="search">
+    <div class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="Que necesitas?" aria-label="Buscar unha app" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="limpar" aria-label="Borrar a busca" hidden>×</button>
+    </div>
+    <button class="quenda" id="quenda" type="button">Colle<br>número</button>
+  </div>
+  <main id="vista"><p class="nada">Abrindo a oficina…</p></main>
+  <p class="firma">by ancho</p>
+</div>
+<dialog id="dlg" aria-label="Información"></dialog>
+<dialog id="ticket" aria-label="A túa quenda"></dialog>
+<dialog id="honra" aria-label="Cadro de honra"></dialog>
+
+<script src="/oficina-datos.js?v=1"></script>
+<script>
+const PROBA = /oficina/.test(location.pathname);   // na proba non se contan visitas nin clics
+const $ = s => document.querySelector(s);
+const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+const gardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dd = n => String(n).padStart(2, '0');
+const hoxe = () => { const d = new Date(); return `${d.getFullYear()}-${dd(d.getMonth()+1)}-${dd(d.getDate())}`; };
+const plano = s => s.toLowerCase().normalize('NFD').replace(/ñ/g,'ñ').replace(/[\u0300-\u036f\u00AD]/g,'');
+const K_VIS = 'cagando-visitas', K_MESA = 'cagando-mesa', K_CRONO = 'cagando-crono', K_HIST = 'cagando-historial', K_SON = 'cagando-son', K_RK = 'cagando-ranking-elixido';
+const SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+const rpc = (f, b) => fetch(SB+f, {method:'POST', keepalive:true, headers:{apikey:KEY, 'Content-Type':'application/json'}, body:JSON.stringify(b||{})}).then(r => r.ok ? r.text().then(t => t ? JSON.parse(t) : null) : null).catch(() => null);
+const I = {
+  xente:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="4.6" r="3.1"/><path d="M2 14.6c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6z"/></svg>',
+  tempo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.4V8l2.4 1.7"/></svg>',
+  tele:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.6" y="3" width="12.8" height="8.4" rx="1"/><path d="M5.5 14h5"/></svg>',
+  mobil:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4" width="5.4" height="9.6" rx="1"/><rect x="9.1" y="2" width="5.4" height="9.6" rx="1"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#B3231B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  chin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5h7l-1 6 3.5 3.5H6l3.5-3.5zM12 13v7.5"/></svg>'
+};
+let APPS = [], LOGOS = {}, CLICS = {}, porId = {};
+const vista = $('#vista'), q = $('#q');
+
+/* ---------- Datos: APPS e LOGOS saen de index.html ---------- */
+function anaco(s, ini, fin){ const i = s.indexOf(ini); if (i < 0) throw new Error(ini); const a = i + ini.length - 1; return new Function('return (' + s.slice(a, s.indexOf(fin, a) + 2) + ')')(); }
+async function cargar(){
+  const r = await fetch('/index.html', {cache:'no-cache'}); if (!r.ok) throw new Error(r.status);
+  const s = await r.text(), logos = anaco(s, 'const LOGOS = {', '\n};');
+  APPS = anaco(s, 'const APPS = [', '\n];').filter(a => !a.encamino).map(a => {
+    const id = a.nome.replace(/\u00AD/g,''), f = FICHAS[id] || {d:['arquivo'], f:a.desc || '', q:'', s:1, t:0, k:''};
+    const o = {...a, id, ...f, img:a.logo || logos[a.nome] || ''};
+    o.xogo = !o.d.includes('tecnica') || o.t > 0;
+    const deps = o.d.map(d => DEPARTAMENTOS.find(x => x.id === d)).filter(Boolean);
+    o.nomePlano = plano(id);
+    o.buscar = ' ' + plano([id, o.f, a.desc || '', o.k, deps.map(d => d.nome + ' ' + d.claro).join(' '), o.g ? 'grupo multixogador multijugador amigos amigas xente varios parella familia' : '', o.s && o.xogo ? 'so soa individual' : '',
+      o.diario ? 'diario reto dia hoxe diaria' : '', o.ranking ? 'ranking clasificacion marca' : '', o.e === 'tele' ? 'tele television' : '', o.t && o.t <= 3 ? 'rapido curto minuto' : '', o.d.includes('tecnica') ? 'ferramenta utilidade util traballo' : 'xogo'].join(' ')).replace(/[^a-zñ0-9&]+/g,' ') + ' ';
+    porId[id] = o; return o;
+  });
+  const m = s.match(/id="caca"[\s\S]*?<img src="([^"]+)"/); if (m) $('#caca').src = m[1];
+}
+const novo = a => { if (!a.novo || a.novo > hoxe()) return false; const v = ler(K_VIS, {})[a.nome]; return (Date.now() - new Date(a.novo)) < 14*864e5 && !(v && v >= a.novo); };
+const feito = a => a.diario && ler(K_VIS, {})[a.nome] === hoxe();
+const mesa = () => ler(K_MESA, []).filter(n => porId[n]);
+const popular = (x, y) => (CLICS[y.nome]||0) - (CLICS[x.nome]||0) || x.id.localeCompare(y.id, 'gl');
+document.addEventListener('click', e => { const a = e.target.closest('a[data-app]'); if (!a) return; const o = porId[a.dataset.app]; const v = ler(K_VIS, {}); v[o.nome] = hoxe(); gardar(K_VIS, v); if (!PROBA) rpc('cag_clic', {nome:o.nome}); }, true);
+
+/* ---------- Pezas ---------- */
+const img = a => a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" style="--cor:${esc(a.cor)}">` : `<span class="sen" style="--cor:${esc(a.cor)}"></span>`;
+const tempo = t => t === 1 ? '1 minuto' : t >= 30 ? 'media hora' : t + ' minutos';
+function expediente(a){
+  const dt = [];
+  if (feito(a)) dt.push('<span class="selo">Feito hoxe</span>'); else if (a.diario) dt.push('<span class="selo">Reto de hoxe</span>');
+  if (novo(a)) dt.push('<span class="selo">Novo</span>');
+  if (a.q) dt.push(`<span>${I.xente}${esc(a.q)}</span>`);
+  if (a.t) dt.push(`<span>${I.tempo}${tempo(a.t)}</span>`);
+  if (a.e === 'tele') dt.push(`<span>${I.tele}Tele e móbiles</span>`); if (a.e === 'mobiles') dt.push(`<span>${I.mobil}Varios móbiles</span>`);
+  const p = ler(K_MESA, []).includes(a.id);
+  return `<li class="exp"><a href="${esc(a.url)}" data-app="${esc(a.id)}">${img(a)}<span class="tx"><span class="nm">${esc(a.id)}</span><div class="fr">${esc(a.f)}</div>${dt.length ? `<div class="dt">${dt.join('')}</div>` : ''}</span></a>
+    <button class="chincheta" type="button" data-mesa="${esc(a.id)}" aria-pressed="${p}" aria-label="Deixar ${esc(a.id)} na miña mesa">${I.chin}</button></li>`;
+}
+const postit = a => `<li><a href="${esc(a.url)}" data-app="${esc(a.id)}">${img(a)}${feito(a) ? `<span class="ok">${I.ok}</span>` : ''}<b>${esc(a.id)}</b></a></li>`;
+const tira = (t, l, extra='') => l.length ? `<section class="tira"><h2>${t}<span>${extra}</span></h2><ul class="post">${l.map(postit).join('')}</ul></section>` : '';
+
+/* ---------- Vistas ---------- */
+const FILTROS = [['so','Só eu',a => a.s && a.xogo],['grupo','En grupo',a => a.g && a.xogo],['curto','Ata 3 minutos',a => a.t && a.t <= 3],['reto','Reto de hoxe',a => a.diario],['novo','Novo',novo]];
+let filtro = null;
+function lista(l, onde){
+  const uteis = FILTROS.filter(f => { const n = l.filter(f[2]).length; return n && n < l.length; });
+  if (filtro && !uteis.some(f => f[0] === filtro)) filtro = null;
+  const v = filtro ? l.filter(FILTROS.find(f => f[0] === filtro)[2]) : l;
+  return `${uteis.length > 1 || filtro ? `<div class="filtros" role="group" aria-label="Filtrar">${uteis.map(f => `<button type="button" data-filtro="${f[0]}" aria-pressed="${filtro === f[0]}">${f[1]}</button>`).join('')}</div>` : ''}<ul class="expedientes">${v.map(expediente).join('')}</ul>`;
+}
+function portada(){
+  const d = APPS.filter(a => a.diario), nd = d.filter(feito).length;
+  const nv = APPS.filter(a => a.novo && a.novo <= hoxe()).sort((a, b) => b.novo.localeCompare(a.novo)).slice(0, 10);
+  const pop = Object.keys(CLICS).length ? APPS.filter(a => CLICS[a.nome]).sort(popular).slice(0, 10) : [];
+  vista.innerHTML = `<nav class="arquivador" aria-label="Departamentos">${DEPARTAMENTOS.map(x => `<button class="caixon" type="button" data-dep="${x.id}"><span class="etiqueta"><b>${x.nome}</b><span>${x.claro}</span></span><i class="tirador" aria-hidden="true"></i></button>`).join('')}</nav>
+    ${tira('Na túa mesa', mesa().map(n => porId[n]))}
+    ${tira('Retos de hoxe', [...d].sort((a, b) => feito(a) - feito(b) || popular(a, b)), `${nd} de ${d.length} feitos`)}
+    ${tira('Últimas altas', nv)}
+    ${tira('O máis solicitado', pop)}
+    <div class="pe"><button type="button" id="ir-honra">Cadro de honra</button><button type="button" id="ir-fichaxes">Os teus fichaxes</button><a href="/stats.html">Estatísticas</a></div>`;
+}
+const VOLVER = '<button class="volver" type="button" data-volver><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>Todos os departamentos</button>';
+function depto(id){
+  const x = DEPARTAMENTOS.find(d => d.id === id); if (!x) return portada();
+  const l = APPS.filter(a => a.d.includes(id) || (id === 'diarios' && a.diario)).sort((a, b) => (id === 'diarios' ? feito(a) - feito(b) : 0) || (a.d[0] === id ? 0 : 1) - (b.d[0] === id ? 0 : 1) || popular(a, b));
+  vista.innerHTML = `<section class="depto">${VOLVER}<h2>${x.nome}</h2><p>${x.di}</p>${lista(l)}</section>`;
+}
+const BALEIRAS = new Set('a o as os un unha uns unhas de do da dos das en no na nos nas para por con e ou que quero algo xogo xogos app apps un una juego juegos quiero el la los las del al'.split(' '));
+function buscar(t){
+  let p = plano(t).split(/[^a-zñ0-9&]+/).filter(Boolean); const uteis = p.filter(w => !BALEIRAS.has(w)); if (uteis.length) p = uteis;
+  const pts = a => { let n = 0; for (const w of p){ if (a.nomePlano.startsWith(w)) n += 8; else if (a.nomePlano.includes(w)) n += 5; else if (a.buscar.includes(' ' + w)) n += 2; else if (w.length > 5 && a.buscar.includes(' ' + w.slice(0, -2))) n += 1; else return -1; } return n; };
+  let r = APPS.map(a => [pts(a), a]).filter(x => x[0] > 0), axeitado = true;
+  if (!r.length && p.length > 1){ axeitado = false; const todas = p; r = APPS.map(a => { let n = 0; for (const w of todas){ p = [w]; n += Math.max(0, pts(a)); } return [n, a]; }).filter(x => x[0] > 0); }
+  r = r.sort((x, y) => y[0] - x[0] || popular(x[1], y[1])).slice(0, axeitado ? 80 : 12).map(x => x[1]);
+  vista.innerHTML = r.length ? `<section class="depto">${axeitado ? '' : '<p>Non hai nada con todo iso xunto. Isto é o máis parecido:</p>'}${lista(r)}</section>` : `<p class="nada">Non atopamos ese expediente. Proba cunha soa palabra, como «ópera», «tele» ou «mapa», ou colle número.</p>`;
+}
+function pintar(){
+  const t = q.value.trim(); $('#limpar').hidden = !t;
+  if (t) return buscar(t);
+  const h = decodeURIComponent(location.hash.slice(1));
+  h && h !== 'inicio' ? depto(h) : portada();
+}
+let rTic = 0, scrollInicio = 0;
+q.addEventListener('input', () => { clearTimeout(rTic); filtro = null; rTic = setTimeout(pintar, 90); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); });
+$('#limpar').onclick = () => { q.value = ''; filtro = null; pintar(); q.focus(); };
+addEventListener('hashchange', () => { filtro = null; q.value = ''; pintar(); scrollTo(0, location.hash.slice(1) ? 0 : scrollInicio); });
+addEventListener('pageshow', e => { if (e.persisted && APPS.length) pintar(); });
+vista.addEventListener('click', e => {
+  const c = e.target.closest('[data-dep]'), f = e.target.closest('[data-filtro]'), m = e.target.closest('[data-mesa]');
+  if (c){ c.classList.add('abrindo'); scrollInicio = scrollY; setTimeout(() => { location.hash = c.dataset.dep; }, 110); }
+  else if (f){ const x = document.querySelector('.filtros').scrollLeft; filtro = filtro === f.dataset.filtro ? null : f.dataset.filtro; pintar(); const n = document.querySelector('.filtros'); if (n) n.scrollLeft = x; }
+  else if (m){ const n = m.dataset.mesa; let l = ler(K_MESA, []); const ten = l.includes(n); l = ten ? l.filter(x => x !== n) : [...l, n]; gardar(K_MESA, l); m.setAttribute('aria-pressed', !ten); }
+  else if (e.target.closest('[data-volver]')) location.hash = 'inicio';
+  else if (e.target.id === 'ir-honra') honra(); else if (e.target.id === 'ir-fichaxes') fichaxes();
+});
+
+/* ---------- Colle número: unha app ao chou ---------- */
+let ultimo = '';
+function ticket(){
+  const h = decodeURIComponent(location.hash.slice(1)), dep = DEPARTAMENTOS.find(d => d.id === h);
+  let l = APPS.filter(a => dep ? a.d.includes(h) : a.s && a.xogo && a.d[0] !== 'arquivo');
+  if (l.length > 1) l = l.filter(a => a.id !== ultimo);
+  const a = l[Math.random()*l.length | 0], x = DEPARTAMENTOS.find(d => d.id === a.d[0]); ultimo = a.id;
+  const d = $('#ticket');
+  d.innerHTML = `<div class="boca"></div><div class="sae"><div class="tk"><p class="vai">A túa quenda</p><div class="num">${String(1 + APPS.indexOf(a)).padStart(3, '0')}</div><p class="vai">Pasa por ${x.nome}</p>${img(a)}<div class="nm">${esc(a.id)}</div><p class="fr">${esc(a.f)}</p>
+    <a class="boton" href="${esc(a.url)}" data-app="${esc(a.id)}">Entrar</a><button class="boton claro" type="button" id="outro">Colle outro</button></div></div>`;
+  d.querySelector('#outro').onclick = ticket; if (!d.open) d.showModal(); d.querySelector('.boton').focus({preventScroll:true});
+}
+$('#quenda').onclick = () => { if (APPS.length) ticket(); };
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.pecha')) d.close(); }));
+const papel = h => { const d = $('#dlg'); d.innerHTML = `<div class="papel"><button class="pecha" type="button" aria-label="Pechar">×</button>${h}</div>`; if (!d.open) d.showModal(); return d; };
+$('#siglas').onclick = () => papel(`<h2>Quen somos</h2><ul class="siglas">${[['C','entro'],['A','vanzado'],['G','lobal de'],['A','bsurdas'],['N','ecesidades e'],['D','inámicas'],['O','ciosas']].map(x => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>
+  <p>Organismo dedicado a que ninguén perda o tempo sentado sen facer nada. Todo é gratis e non hai que instalar nada.</p><p>Se vés do baño, ficha ao entrar e ao saír.</p>`);
+
+/* ---------- Cadro de honra ---------- */
+function honra(){
+  const d = $('#honra'), l = APPS.filter(a => a.ranking).sort(popular); let el = ler(K_RK, null); if (!l.some(a => a.nome === el)) el = l[0].nome;
+  d.innerHTML = `<button class="pecha" type="button" aria-label="Pechar">×</button><h2>Cadro de honra</h2><ul class="post">${l.map(a => `<li><button type="button" data-n="${esc(a.nome)}">${img(a)}<b>${esc(a.id)}</b></button></li>`).join('')}</ul><iframe title="Ranking" referrerpolicy="no-referrer"></iframe><a class="boton" href="#"></a>`;
+  const pon = n => { const a = l.find(x => x.nome === n); d.querySelectorAll('[data-n]').forEach(b => { const s = b.dataset.n === n; b.setAttribute('aria-pressed', s); if (s) b.scrollIntoView({inline:'center', block:'nearest'}); });
+    d.querySelector('iframe').src = a.ranking; const x = d.querySelector('a.boton'); x.href = a.url; x.dataset.app = a.id; x.textContent = 'Xogar a ' + a.id; gardar(K_RK, n); };
+  d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => pon(b.dataset.n)); d.showModal(); pon(el);
+}
+$('#honra').addEventListener('close', () => { $('#honra').innerHTML = ''; });
+
+/* ---------- Fichar: o cronómetro de sempre (mesmos tempos gardados) ---------- */
+let crono = ler(K_CRONO, {}), tic = 0;
+const fmt = ms => { const t = Math.floor(ms/1000), h = Math.floor(t/3600), m = Math.floor(t/60)%60; return h ? `${h}:${dd(m)}:${dd(t%60)}` : `${m}:${dd(t%60)}`; };
+function amosar(){ const b = $('#fichar'), d = !!crono.inicio; b.classList.toggle('dentro', d); $('#reloxo').textContent = d ? fmt(Date.now() - crono.inicio) : 'Fichar'; b.setAttribute('aria-label', d ? 'Fichar a saída' : 'Fichar a entrada'); clearInterval(tic); if (d) tic = setInterval(() => { $('#reloxo').textContent = fmt(Date.now() - crono.inicio); }, 500); }
+$('#fichar').onclick = () => {
+  if (!crono.inicio){ crono = {inicio:Date.now()}; gardar(K_CRONO, crono); return amosar(); }
+  const ms = Date.now() - crono.inicio; crono = {}; gardar(K_CRONO, crono); amosar();
+  if (ms < 3000) return;
+  const h = ler(K_HIST, []); h.push({fin:Date.now(), ms}); gardar(K_HIST, h.slice(-300)); if (ler(K_SON, true)) cisterna(); fichaxes(ms);
+};
+function fichaxes(agora){
+  const h = ler(K_HIST, []), t = h.map(x => x.ms), sem = h.filter(x => x.fin > Date.now() - 7*864e5).length;
+  const data = z => { const d = new Date(z); return `${dd(d.getDate())}/${dd(d.getMonth()+1)}, ${dd(d.getHours())}:${dd(d.getMinutes())}`; };
+  const d = papel(`<h2>${agora ? `Saída rexistrada: ${fmt(agora)}` : 'Os teus fichaxes'}</h2>${h.length ? `<div class="cifras"><div><b>${fmt(Math.min(...t))}</b><span>A máis rápida</span></div><div><b>${fmt(Math.max(...t))}</b><span>A máis longa</span></div><div><b>${fmt(t.reduce((a, b) => a + b, 0)/t.length)}</b><span>Media</span></div><div><b>${sem}</b><span>Nos últimos 7 días</span></div></div>
+    <ul class="ult">${h.slice(-5).reverse().map(x => `<li><span>${data(x.fin)}</span><b>${fmt(x.ms)}</b></li>`).join('')}</ul>` : '<p>Aínda non fichaches nunca. Toca «Fichar» ao entrar e outra vez ao saír.</p>'}
+    <label class="op"><input type="checkbox" ${ler(K_SON, true) ? 'checked' : ''}> Son de cisterna ao saír</label>${h.length ? '<button class="boton claro" type="button" id="borrar">Borrar os meus fichaxes</button>' : ''}`);
+  d.querySelector('input').onchange = e => gardar(K_SON, e.target.checked);
+  const b = d.querySelector('#borrar'); if (b) b.onclick = () => { if (!b.dataset.ok){ b.dataset.ok = 1; b.textContent = 'Seguro? Toca outra vez para borralos'; return; } gardar(K_HIST, []); d.close(); };
+}
+let audio = null;
+function cisterna(){
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = audio, t0 = ctx.currentTime + 0.02, sr = ctx.sampleRate;
+    const ruido = seg => { const b = ctx.createBuffer(1, sr * seg, sr), d = b.getChannelData(0);
+      let last = 0; for (let i = 0; i < d.length; i++){ const w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = w*0.6 + last*3; } return b; };
+    const env = (g, pts) => { g.gain.setValueAtTime(0.0001, pts[0][0]); pts.forEach(([t,v]) => g.gain.linearRampToValueAtTime(v, t)); };
+    const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+
+    // 1. Panca: "clac" metálico e golpe seco
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(60, t0 + 0.08);
+    env(og, [[t0,0],[t0+0.005,0.5],[t0+0.09,0]]); o.connect(og).connect(master); o.start(t0); o.stop(t0 + 0.12);
+
+    // 2. Torrente de auga: ruído grave e potente que baixa
+    const dur = 3.2, s1 = ctx.createBufferSource(); s1.buffer = ruido(dur);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(600, t0+0.1); lp.frequency.linearRampToValueAtTime(2200, t0+0.5); lp.frequency.exponentialRampToValueAtTime(350, t0+dur);
+    const g1 = ctx.createGain(); env(g1, [[t0+0.08,0],[t0+0.35,0.9],[t0+1.4,0.75],[t0+2.6,0.25],[t0+dur,0]]);
+    s1.connect(lp).connect(g1).connect(master); s1.start(t0+0.08); s1.stop(t0+dur);
+
+    // 3. Remuíño: banda que oscila (auga xirando)
+    const s2 = ctx.createBufferSource(); s2.buffer = ruido(dur);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.5; bp.frequency.value = 500;
+    const lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.frequency.value = 3.5; lfoG.gain.value = 220;
+    lfo.connect(lfoG).connect(bp.frequency);
+    const g2 = ctx.createGain(); env(g2, [[t0+0.6,0],[t0+1.2,0.35],[t0+2.4,0.3],[t0+dur,0]]);
+    s2.connect(bp).connect(g2).connect(master); s2.start(t0+0.6); s2.stop(t0+dur); lfo.start(t0+0.6); lfo.stop(t0+dur);
+
+    // 4. Glu-glu final: burbullas
+    for (let i = 0; i < 9; i++){
+      const tb = t0 + 2.1 + i*0.13 + Math.random()*0.06, ob = ctx.createOscillator(), gb = ctx.createGain();
+      const f = 180 + Math.random()*160; ob.type = 'sine';
+      ob.frequency.setValueAtTime(f, tb); ob.frequency.exponentialRampToValueAtTime(f*1.8, tb+0.06);
+      env(gb, [[tb,0],[tb+0.01,0.22 - i*0.015],[tb+0.07,0]]);
+      ob.connect(gb).connect(master); ob.start(tb); ob.stop(tb+0.09);
+    }
+
+    // 5. Recheo da cisterna: siseo suave que se apaga
+    const s3 = ctx.createBufferSource(); s3.buffer = ruido(2.5);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500;
+    const g3 = ctx.createGain(); env(g3, [[t0+2.6,0],[t0+3.0,0.08],[t0+4.4,0.05],[t0+5.0,0]]);
+    s3.connect(hp).connect(g3).connect(master); s3.start(t0+2.6); s3.stop(t0+5.1);
+  } catch(e){}
+}
+amosar();
+
+cargar().then(() => { pintar(); rpc('cag_estatisticas').then(r => { if (r && r.clics){ for (const c of r.clics) CLICS[c.nome] = c.n; if (!q.value && !filtro && scrollY < 40 && !document.querySelector('dialog[open]')) pintar(); } }); })
+  .catch(e => { console.error(e); vista.innerHTML = '<p class="nada">Non se puideron cargar as apps. Comproba a conexión e volve abrir a páxina.</p>'; });
+</script>
+</body>
+</html>
