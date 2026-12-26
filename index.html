@@ -580,7 +580,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=7"></script><script src="/belen.js?v=7"></script>
+<script src="/belen-zonas.js?v=8"></script><script src="/belen.js?v=8"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1728,9 +1728,9 @@ const NADAL = {
   let ONDE = {};
   function cousas(){ const at = atopados(), ab = abertas(), on = k => { const q = ONDE[k] || [2900,2600]; return {x:q[0], y:q[1]}; };
     return [...noBelen().map(n => ({n, tipo:'n', aberto:at.has(n), pista:'Agarda no portal. Tócao e abre o agasallo!', ...on(n), sel:`[data-n="${n.replace(/"/g,'')}"]`, z:2.8})),
-      ...(negroListo() ? [] : [{n:TURBO, tipo:'negro', aberto:false, pista:'O agasallo negro ten un cadeado.', ...on('negro'), sel:'[data-ir="negro"]', z:3}]),
+      ...(negroListo() ? [] : [{n:TURBO, tipo:'negro', aberto:false, pista:'O agasallo negro ten un cadeado.', ...on('negro'), sel:'[data-ir="negro"]', z:9}]),
       ...arboreApps.map((n,k) => ({n, k, tipo:'a', aberto:at.has(n) || tocadoArb(k), ...on('a'+k), sel:`[data-a="${k}"]`, z:10})),
-      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:ab.has(k+1), ...on('c'+(k+1)), sel:`[data-c="${k+1}"]`, z:11}))]; }
+      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:true, ...on('c'+(k+1)), sel:`[data-c="${k+1}"]`, z:11}))]; }
   const diaReis = () => { const f = segMadrid()/86400; return Math.max(1, Math.min(12, hoxeN + (hoxeN < 12 ? f*.96 : 0))); };
   const $b = q => sec.querySelector(q);
   let BV = null, EL = null, CV = null, CX = null, CM = null, NOS = [], pend = 0, tCom = 0, voo = 0;   // vista, <svg>, vista xa debuxada, nodos
