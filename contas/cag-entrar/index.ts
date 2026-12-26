@@ -6,13 +6,20 @@ const URL_ = Deno.env.get('SUPABASE_URL')!, op = { auth: { persistSession: false
 const admin = createClient(URL_, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, op);
 const publico = () => createClient(URL_, Deno.env.get('SUPABASE_ANON_KEY')!, op);
 const CONTA = 'https://pmvbllviitutbnoqpnrs.supabase.co/functions/v1/cag-conta';
-const rpc = async (f: string, a: Record<string, unknown>) => { const { data, error } = await admin.rpc(f, a); if (error) throw error; return data; };
+const espera = (ms: number) => new Promise((f) => setTimeout(f, ms));
+// ás veces Supabase rexeita un instante a súa propia chave («JWT issued at future»): non chegou a executarse nada, así que se repite
+// deno-lint-ignore no-explicit-any
+async function bd(f: () => PromiseLike<{ data: any; error: any }>) {
+  for (let i = 0; ; i++) { const { data, error } = await f(); if (!error) return data; if (i < 3 && /issued at future/i.test(error.message || '')) { await espera(700 * (i + 1)); continue; } throw error; }
+}
+const rpc = (f: string, a: Record<string, unknown>) => bd(() => admin.rpc(f, a));
 
 async function sesion(email: string) {
   const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email });
   if (error) throw error;
   const v = await publico().auth.verifyOtp({ type: 'magiclink', token_hash: data.properties.hashed_token });
   if (v.error || !v.data.session) throw v.error || new Error('sesion');
+  await espera(1200); // que a sesión xa valla cando chegue á app
   return { access_token: v.data.session.access_token, refresh_token: v.data.session.refresh_token };
 }
 
@@ -43,11 +50,13 @@ Deno.serve(async (req) => {
     let d = await rpc('cag_destino', { p_conta: c.conta, p_app: app });
     if (!d) {
       const email = `c-${c.conta}@contas.cagar.vercel.app`;
-      const { data, error } = await admin.auth.admin.createUser({ email, email_confirm: true, password: crypto.randomUUID() + crypto.randomUUID().slice(0, 30), user_metadata: { nome: c.usuario } });
-      if (error) throw error;
-      const v = await rpc('cag_vincular', { p_conta: c.conta, p_app: '*', p_user: data.user.id });
+      const n = await admin.auth.admin.createUser({ email, email_confirm: true, password: crypto.randomUUID() + crypto.randomUUID().slice(0, 30), user_metadata: { nome: c.usuario } });
+      let id = n.data.user?.id;
+      // xa existía sen enlazar (un intento anterior quedou a medias): recupérase
+      if (n.error) { if (!/registered|exists/i.test(n.error.message)) throw n.error; const g = await admin.auth.admin.generateLink({ type: 'magiclink', email }); if (g.error) throw g.error; id = g.data.user.id; }
+      const v = await rpc('cag_vincular', { p_conta: c.conta, p_app: '*', p_user: id });
       if (v !== 'ok') throw new Error('vincular ' + v);
-      d = { id: data.user.id, email, antiga: false };
+      d = { id, email, antiga: false };
     }
     if (!d.antiga) {
       const { data, error } = await admin.auth.admin.getUserById(d.id);

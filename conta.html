@@ -35,7 +35,7 @@ const t=(k,o={})=>T[L][k].replace(/\{(\w)\}/g,(_,c)=>o[c]), te=c=>T[L].e[c]||T[L
 const post=async(u,b,tk)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(tk||KEY)},body:JSON.stringify(b)});let j=null;try{j=await r.json()}catch(_){}return{s:r.status,j}};
 const garda=s=>{S=s?{a:s.access_token,r:s.refresh_token,c:Date.now()+(s.expires_in||3600)*1000}:null;ls('cag-conta',S?JSON.stringify(S):null);if(!S)EU=null};
 async function token(){if(S&&S.c-Date.now()>60e3)return S.a;if(!S)return null;const {s,j}=await post(SB+'/auth/v1/token?grant_type=refresh_token',{refresh_token:S.r});if(s===200){garda(j);return S.a}if(s>=400&&s<500&&s!==429)garda(null);return null}
-async function rpc(f,a={}){const k=await token();if(!k)return S?{erro:'rede'}:{erro:'sesion'};const {s,j}=await post(SB+'/rest/v1/rpc/'+f,a,k);return s<300?j:{erro:'rede'}}
+async function rpc(f,a={}){const k=await token();if(!k)return S?{erro:'rede'}:{erro:'sesion'};for(let i=0;i<4;i++){const {s,j}=await post(SB+'/rest/v1/rpc/'+f,a,k);if(s<300)return j;if(s!==401)break;await new Promise(r=>setTimeout(r,800))}return{erro:'rede'}}
 const conta=b=>post(SB+'/functions/v1/cag-conta',b).then(x=>x.j||{erro:'rede'});
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 function pinta(h,ac={}){M.innerHTML=h;const e=M.querySelector('.err'),f=M.querySelector('form');

@@ -12,9 +12,16 @@ async function sesion(email: string) {
   const pub = createClient(URL_, Deno.env.get('SUPABASE_ANON_KEY')!, op);
   const v = await pub.auth.verifyOtp({ type: 'magiclink', token_hash: data.properties.hashed_token });
   if (v.error || !v.data.session) throw v.error || new Error('sesion');
+  await espera(1200); // que a sesión xa valla cando chegue á app
   return { access_token: v.data.session.access_token, refresh_token: v.data.session.refresh_token };
 }
-const rpc = async (f: string, a: Record<string, unknown>) => { const { data, error } = await admin.rpc(f, a); if (error) throw error; return data; };
+const espera = (ms: number) => new Promise((f) => setTimeout(f, ms));
+// ás veces Supabase rexeita un instante a súa propia chave («JWT issued at future»): non chegou a executarse nada, así que se repite
+// deno-lint-ignore no-explicit-any
+async function bd(f: () => PromiseLike<{ data: any; error: any }>) {
+  for (let i = 0; ; i++) { const { data, error } = await f(); if (!error) return data; if (i < 3 && /issued at future/i.test(error.message || '')) { await espera(700 * (i + 1)); continue; } throw error; }
+}
+const rpc = (f: string, a: Record<string, unknown>) => bd(() => admin.rpc(f, a));
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -27,14 +34,13 @@ Deno.serve(async (req) => {
       if (!/^[a-z0-9]+([_.-][a-z0-9]+)*$/.test(u) || u.length < 3 || u.length > 20) return r({ erro: 'formato' });
       if (p.length < 8 || p.length > 72) return r({ erro: 'curto' });
       if (!await rpc('cag_limite', { p_tipo: 'crear', p_quen: ip, p_max: 20, p_min: 60 })) return r({ erro: 'moitos' });
-      const { data: xa, error: e0 } = await admin.from('cag_contas').select('id').eq('usuario', u).maybeSingle();
-      if (e0) throw e0;
+      const xa = await bd(() => admin.from('cag_contas').select('id').eq('usuario', u).maybeSingle());
       if (xa) return r({ erro: 'ocupado' });
       const { data, error } = await admin.auth.admin.createUser({ email: u + DOM, password: p, email_confirm: true });
       if (error) { if (/registered|exists/i.test(error.message)) return r({ erro: 'ocupado' }); throw error; }
-      const { error: e1 } = await admin.from('cag_contas').insert({ id: data.user.id, usuario: u });
-      // só se desfai a conta que acabamos de crear nesta mesma chamada
-      if (e1) { await admin.auth.admin.deleteUser(data.user.id); return r({ erro: 'ocupado' }); }
+      // se falla, só se desfai a conta que acabamos de crear nesta mesma chamada
+      try { await bd(() => admin.from('cag_contas').insert({ id: data.user.id, usuario: u })); }
+      catch { await admin.auth.admin.deleteUser(data.user.id); return r({ erro: 'ocupado' }); }
       return r({ ok: true });
     }
     if (b.accion === 'recuperar') {
