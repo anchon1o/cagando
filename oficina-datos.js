@@ -75,6 +75,7 @@ const FICHAS = {
   "Harmonicreques":{d:["culturais"],f:"Practica harmonía xogando",q:"Só ti",s:1,t:5,k:"harmonia acordes musica conservatorio estudar"},
   "In bocca al lupo":{d:["culturais","longa"],f:"Sobrevive a unha función de Tosca",q:"Só ti",s:1,t:20,k:"opera tosca puccini teatro escena cantar"},
   "Invasons":{d:["culturais","diarios"],f:"Defende a casa a base de oído",q:"Só ti",s:1,t:5,k:"oido notas intervalos acordes musica zombis"},
+  "Musifraga":{d:["culturais","longa"],f:"Devólvelle a canción a unha fraga muda",q:"Só ti",s:1,t:15,k:"musica ritmo melodia harmonia intervalos animais aventura historia"},
   "Oído Fino":{d:["culturais"],f:"Adestra o oído con ditados",q:"Só ti",s:1,t:10,k:"ditado musical oido linguaxe musica clase"},
   "Opera Time":{d:["culturais","convivencia"],f:"Ordena as óperas polo ano de estrea",q:"1 a 8",s:1,g:1,t:10,k:"opera cartas historia anos musica"},
   "SATB":{d:["culturais","convivencia"],f:"Monta un coro e que non desafine",q:"1 ou máis",s:1,g:1,t:20,k:"coro cartas soprano contralto tenor baixo musica"},
