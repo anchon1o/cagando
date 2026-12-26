@@ -43,6 +43,19 @@ Deno.serve(async (req) => {
       catch { await admin.auth.admin.deleteUser(data.user.id); return r({ erro: 'ocupado' }); }
       return r({ ok: true });
     }
+    // contas que xa tiñan correo de verdade: entrar tamén co nome de usuario (o correo non sae nunca de aquí)
+    if (b.accion === 'entrar') {
+      const u = String(b.usuario || '').trim().toLowerCase().slice(0, 40);
+      if (!await rpc('cag_limite', { p_tipo: 'entrar-ip', p_quen: ip, p_max: 30, p_min: 15 }) || !await rpc('cag_limite', { p_tipo: 'entrar', p_quen: u, p_max: 8, p_min: 15 })) return r({ erro: 'moitos' });
+      const c = await bd(() => admin.from('cag_contas').select('id').eq('usuario', u).maybeSingle());
+      if (!c) return r({ erro: 'credenciais' });
+      const { data, error } = await admin.auth.admin.getUserById(c.id);
+      if (error) throw error;
+      const v = await createClient(URL_, Deno.env.get('SUPABASE_ANON_KEY')!, op).auth.signInWithPassword({ email: data.user.email!, password: String(b.contrasinal || '').slice(0, 100) });
+      if (v.error || !v.data.session) return r({ erro: /rate|many/i.test(v.error?.message || '') ? 'moitos' : 'credenciais' });
+      await espera(1200);
+      return r({ ok: true, access_token: v.data.session.access_token, refresh_token: v.data.session.refresh_token });
+    }
     if (b.accion === 'recuperar') {
       const u = String(b.usuario || '').trim().toLowerCase(), p = String(b.contrasinal || '');
       if (p.length < 8 || p.length > 72) return r({ erro: 'curto' });

@@ -69,7 +69,7 @@ const V={
  entrar(){pinta(`<h1>${t('entt')}</h1><p>${sub()}</p><form>${campo('u',t('usuc'),'text','username')}${campo('p',t('pwc'),'password','current-password')}<p class="err"></p><button class="b">${t('ent')}</button></form><button class="b s" data-a="n">${t('non')}</button>`,
   {form:async()=>{const u=v('u'),p=v('p').trim(),ch=p.toUpperCase().replace(/[^A-Z0-9]/g,'');
     if(!u.includes('@')&&/^[A-Z2-9]{4}-?[A-Z2-9]{4}-?[A-Z2-9]{4}$/i.test(p)&&ch.length===12&&(p.includes('-')||p===ch)){const r=await conta({accion:'recuperar',usuario:u,codigo:ch,contrasinal:azar()});if(r.ok){garda(r);const x=await rpc('cag_eu');if(x.erro)return x.erro;tenEu(x);return chave()}if(r.erro!=='recup')return r.erro}
-    const e=await entraCon(u,p);if(e)return e;await segue()},n:()=>ir(V.alta)})},
+    let e=await entraCon(u,p);if(e==='credenciais'&&!u.includes('@')){const r=await conta({accion:'entrar',usuario:u,contrasinal:p});if(r.ok){garda(r);e=null}else e=r.erro}if(e)return e;await segue()},n:()=>ir(V.alta)})},
  nome(){pinta(`<h1>${t('nom')}</h1><p>${t('nomt')}</p><form>${campo('u',t('usu'),'text','username',20)}<p class="err"></p><button class="b">${t('seg')}</button></form>`,
   {form:async()=>{const r=await rpc('cag_alta',{p_usuario:v('u')});if(r.erro)return r.erro;tenEu(r);ir(()=>V.foto(1))}})},
  foto(novo){const L2=FOTOS.filter(f=>HOXE>=f[2]).flatMap(([a,b])=>[...Array(b-a)].map((_,i)=>a+i)),fin=()=>novo?chave():(ir(V.conta),0);
