@@ -396,6 +396,7 @@ html.nad .nadal{display:block}
   html.bl-pax header{position:fixed;z-index:3;left:max(16px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));margin:0;pointer-events:none;transition:opacity .3s}html.bl-pax header button{pointer-events:auto}html.bl-pax:not(.bl-lonxe) header .marca,html.bl-pax:not(.bl-lonxe) header .siglas{opacity:0;pointer-events:none}html.bl-pax header .marca,html.bl-pax header .siglas{transition:opacity .3s}html.bl-pax .siglas{max-width:min(330px,calc(100vw - 110px))}
   .nadal .bl-bot{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.nadal .bl-bot button{width:46px;height:46px;border:3px solid #000;border-radius:14px;background:#FFF8E6;color:#111;font-weight:900;font-size:24px;line-height:1;padding:0 0 3px;box-shadow:3px 3px 0 #000}
   .nadal .bl-abaixo{position:absolute;z-index:2;left:max(12px,env(safe-area-inset-left));right:74px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none}.nadal .bl-abaixo>*{pointer-events:auto}.nadal .bl-col,.nadal .bl-aviso a,.nadal .bl-aviso button{display:inline-block;min-height:46px;border:3px solid #000;border-radius:14px;background:#F5D23A;color:#111;font:inherit;font-weight:800;font-size:16px;line-height:1.2;padding:10px 15px;box-shadow:3px 3px 0 #000;text-decoration:none;text-align:left}.nadal .bl-col b{margin-left:5px;font-weight:900}.nadal .bl-aviso a,.nadal .bl-aviso button{background:#2E1546;color:#fff}.nadal .bl-aviso b{color:#F5D23A}
+  .nadal .bl-dous{display:flex;gap:8px;flex-wrap:wrap}.nadal .bl-dous .bl-col{white-space:nowrap}.nadal .bl-plano{background:#FFF8E6;padding-left:10px;padding-right:11px}@media(max-width:400px){.nadal .bl-dous{gap:6px;margin-right:-10px;flex-wrap:nowrap}}@media(max-width:374px){.nadal .bl-plano i{display:none}}
   .nadal .bl-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
   .nadal .bl-fala{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;max-width:min(360px,92vw);pointer-events:none}.nadal .bl-fala[hidden]{display:none}.nadal .bl-fala .bs{display:flex;flex-direction:column;gap:9px;min-width:0;align-items:center}.nadal .bl-fala p{position:relative;margin:0;max-width:100%;background:#fff;color:#111;border:3px solid #000;border-radius:18px;padding:8px 13px;font-weight:800;font-size:16px;line-height:1.25;box-shadow:2px 3px 0 rgba(0,0,0,.45)}.nadal .bl-fala p.e{align-self:flex-start;margin-right:22px}.nadal .bl-fala p.d{align-self:flex-end;margin-left:22px}
   .nadal .bl-fala p.rabo:after{content:"";position:absolute;left:var(--px);margin-left:-8px;bottom:-12px;border:8px solid transparent;border-top:11px solid #000;border-bottom:0}.nadal .bl-fala.bx p.rabo:after{bottom:auto;top:-12px;border:8px solid transparent;border-bottom:11px solid #000;border-top:0}
@@ -580,7 +581,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=9"></script><script src="/belen.js?v=9b"></script>
+<script src="/belen-zonas.js?v=9"></script><script src="/belen.js?v=10"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1716,7 +1717,7 @@ const NADAL = {
   const HORAS = {'12-28':[0,15]}, horaDe = (k, i) => HORAS[k] ? HORAS[k][i] : i * 24 / NADAL.dias[k].length;
   const saiu = (k, i) => ordeDe(k) < hoxeN || (ordeDe(k) === hoxeN && segMadrid() >= horaDe(k,i)*3600);
   // ----- o Belén ocupa toda a páxina. Dentro está todo; en «Colección» está ordenado -----
-  const K_BL = 'cag-belen-' + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5)) + (/[?&]nadal=/.test(location.search) ? '-ensaio' : ''), K_OU = K_BL + '-ouro', K_OV = K_BL + '-ovellas', K_CH = K_BL + '-chiscos';
+  const K_BL = 'cag-belen-' + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5)) + (/[?&]nadal=/.test(location.search) ? '-ensaio' : ''), K_OU = K_BL + '-ouro', K_OV = K_BL + '-ovellas', K_CH = K_BL + '-chiscos', K_FI = K_BL + '-falan';
   const leSet = k => { try { return new Set(JSON.parse(localStorage.getItem(k)) || []); } catch(_){ return new Set(); } }, gSet = (k, v) => { const a = leSet(k); a.add(v); try { localStorage.setItem(k, JSON.stringify([...a])); } catch(_){} };
   const atopados = () => leSet(K_BL), apunta = n => gSet(K_BL, n);
   const tocadoArb = k => { try { return !!localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return false; } };
@@ -1786,7 +1787,7 @@ const NADAL = {
       const anda = n => { if (quenda !== eu) return; const u = Math.min(1, (n-t0)/D), e = u*u*(3-2*u), v = m.de.map((a,i) => a+(m.a[i]-a)*e); g.setAttribute('transform', `translate(${v[0].toFixed(1)} ${v[1].toFixed(1)}) scale(${v[2].toFixed(3)})`); if (u < 1) requestAnimationFrame(anda); else monta(); }; requestAnimationFrame(anda); }, 3800); }
   const conta = () => { const C = cousas(), f = C.filter(c => c.aberto).length, b = $b('.bl-col b'); if (b) b.textContent = `${f}/${C.length}`; };
   function belen(){ if (!EL){ document.documentElement.classList.add('bl-pax');
-      sec.innerHTML = `<div class="bl-fala" role="status" hidden></div><div class="bl-abaixo"><div class="bl-aviso" hidden></div><button type="button" class="bl-col">🎁 Colección <b></b></button></div>
+      sec.innerHTML = `<div class="bl-fala" role="status" hidden></div><div class="bl-abaixo"><div class="bl-aviso" hidden></div><div class="bl-dous"><button type="button" class="bl-col">🎁 Colección <b></b></button><button type="button" class="bl-col bl-plano" aria-label="Plano do FestiBel">🗺️<i style="font-style:normal"> Plano</i></button></div></div>
         <div class="bl-bot"><button type="button" data-z="1" aria-label="Achegar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div><dialog class="bl-folla" aria-label="Colección"></dialog>`;
       EL = document.createElementNS('http://www.w3.org/2000/svg','svg'); EL.setAttribute('class','bl'); EL.setAttribute('aria-label','Belén'); EL.setAttribute('preserveAspectRatio','xMidYMid slice'); CV = document.createElement('canvas'); CV.className = 'bl-cv'; CV.setAttribute('aria-hidden','true'); CX = CV.getContext('2d', {alpha:false}); sec.prepend(CV, EL);
       const ancho = innerWidth/innerHeight > 1.15; BV = {x: ancho ? BELEN.W/2 : 2900, y: innerWidth/innerHeight > 1.7 ? 2380 : ancho ? BELEN.H/2 : 2240, s: minS()*(ancho ? 1 : 1.3)}; limita(); xestos(); setTimeout(mide, 2500); }
@@ -1811,7 +1812,7 @@ const NADAL = {
     if (d.h){ gSet(K_CH, d.h); const E2 = [...(BELEN.CONV[d.h] || []), ...(BELEN.FRASES[d.h] || []).map(x => [[0, x]])]; nFrase[d.h] = nFrase[d.h] || 0; fala(E2[nFrase[d.h]++ % E2.length], t, 7000, limpa(BELEN.CHISCOS[d.h])); return; }
     if (d.v){ const i = d.v.indexOf(':'), est = d.v.slice(0,i), n = d.v.slice(i+1); if (est === 'chega'){ fala(['Xa chego, xa chego!','Queda moito para o portal? Isto pesa.','Non mires, que é sorpresa!'][Math.floor(Math.random()*3)], t); return; }
       const v = BELEN.VISITAS[n]; fala(v.sitio, t, 7500, n); return; }
-    if (d.f){ t.classList.remove('bota'); void t.getBoundingClientRect(); t.classList.add('bota'); fala(dixo(d.f), t); return; }
+    if (d.f){ gSet(K_FI, d.f); t.classList.remove('bota'); void t.getBoundingClientRect(); t.classList.add('bota'); fala(dixo(d.f), t); return; }
     if (d.ir === 'cofres'){ coleccion(); return; } if (d.ir === 'negro'){ abreNegro(); return; }
     const q = cousas().find(c => (d.n && c.tipo === 'n' && c.n.replace(/"/g,'') === d.n) || (d.a && c.tipo === 'a' && c.k === +d.a) || (d.c && c.tipo === 'c' && c.k === +d.c)); if (!q) return; if (q.tipo === 'n'){ abreVisita(t, q); return; } if (q.aberto) fala((app(q.n).desc || '').trim() || 'Xoga!', t, 7000, q.n); else abreAg(q); }
   // dedo gordo: se non se acerta de cheo, colle o agasallo ou figura máis próximos
@@ -1830,8 +1831,10 @@ const NADAL = {
     c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin);
     c.addEventListener('wheel', e => { if (e.target.closest('.bl-folla')) return; e.preventDefault(); cala(); const xt = Math.abs(e.deltaX) > Math.abs(e.deltaY); if (xt && !e.ctrlKey) BV.x += e.deltaX/BV.s; else { const wx = BV.x+(e.clientX-mw())/BV.s, wy = BV.y+(e.clientY-mh())/BV.s; BV.s = Math.max(minS(), Math.min(maxS(), BV.s*Math.exp(-e.deltaY*(e.ctrlKey ? .012 : .0022)))); BV.x = wx-(e.clientX-mw())/BV.s; BV.y = wy-(e.clientY-mh())/BV.s; } move(); }, {passive:false});
     c.addEventListener('gesturestart', e => e.preventDefault()); c.addEventListener('keydown', e => { const t = e.target.closest('.bl-t'); if (t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tocaBelen(t); } });
-    sec.querySelectorAll('.bl-bot button').forEach(b => b.onclick = () => vaiA(BV.x, BV.y, BV.s/minS()*(b.dataset.z > 0 ? 1.8 : 1/1.8))); $b('.bl-col').onclick = coleccion;
+    sec.querySelectorAll('.bl-bot button').forEach(b => b.onclick = () => vaiA(BV.x, BV.y, BV.s/minS()*(b.dataset.z > 0 ? 1.8 : 1/1.8))); $b('.bl-col').onclick = coleccion; $b('.bl-plano').onclick = plano;
     addEventListener('resize', () => { const z = BV.s; BV.s = Math.max(z, minS()); limita(); debuxa(); }); }
+  // ----- o plano do FestiBel: cada quen só ve nel o que xa foi atopando -----
+  let FB = null; function plano(){ cala(); const abre = () => FB({falan:leSet(K_FI), chiscos:leSet(K_CH), ouro:leSet(K_OU), ovellas:leSet(K_OV), visitas:ORDE.flatMap(k => NADAL.dias[k].map((n,i) => ({n, saiu:saiu(k,i), aberto:atopados().has(n)}))), limpa, app:n => { const a = app(n); return {url:a.encamino ? '' : a.url, desc:(a.desc||'').trim(), nome:a.nome}; }, logo, vai:(x,y,z) => vaiA(x, y, z)}); if (FB) return abre(); const s = document.createElement('script'); s.src = '/festibel.js?v=1'; s.onload = () => { FB = window.FESTIBEL; abre(); }; document.head.appendChild(s); }
   // ----- a colección: todo ordenado e todo accesible -----
   function coleccion(){ const D3 = $b('.bl-folla'), C = cousas(), ou = leSet(K_OU).size; cala();
     const cela = (c,i) => { const oc = !c.aberto && (c.tipo === 'n' || c.tipo === 'negro'); return oc ? `<button type="button" class="al non" data-i="${i}"><b>${c.tipo === 'negro' ? '🔒' : '?'}</b><i>${c.tipo === 'negro' ? 'Agasallo negro' : 'Buscar'}</i></button>` : `<a class="al ${c.aberto ? '' : 'nova'}" href="${app(c.n).url}" data-nome="${esc(app(c.n).nome)}" data-i="${i}" target="_blank" rel="noopener"><img src="${logo(c.n)}" alt=""><i>${esc(c.n)}</i></a>`; };
