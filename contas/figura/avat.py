@@ -33,3 +33,17 @@ for n,c in zip('alcalde burro can coella enterrador grimalda oca oso pantasma pr
 W=Image.new('RGB',(7*S,((len(N)+6)//7)*S))
 for i,m in enumerate(N): W.paste(m,(i%7*S,i//7*S))
 W.save('/home/claude/cagando/avatares.webp',quality=86,method=6);W.save('/tmp/avs.png');print(len(N),W.size)
+
+# ---- segunda quenda: máis personaxes dos xogos (as iconas da portada). Vai DESPOIS dos 35 primeiros ----
+import re,base64
+h=open('/home/claude/cagando/index.html',encoding='utf8').read()
+LG=dict((n.encode().decode('unicode_escape') if '\\u' in n else n,b) for n,b in re.findall(r'^\s*"([^"]+)": "data:image/(?:webp|png|jpeg);base64,([^"]+)"',h,re.M))
+def logo(n): k=[x for x in LG if x.replace('\xad','').startswith(n)][0]; return Image.open(io.BytesIO(base64.b64decode(LG[k])))
+R=A
+for f,(x,y,l) in [('*Xaque',(.44,.10,.55)),('*Xaque',(.02,.10,.46)),(R+'ferralla/icon-512.png',(.12,.10,.76)),(R+'pipas/pipas.png',(.12,.12,.76)),('*Calcet',(.17,.08,.80)),('*50 cuentos',(.06,.02,.88)),(R+'penaltito/icon-512.png',(.24,.24,.62)),('*Concellos',(.27,.30,.44)),('*Imperdible',(.13,.02,.86)),(R+'divisionimposible/icons/icon-512.png',(.06,.06,.88)),('*En b',(.26,.12,.62)),(R+'aviondepapel/icon-512.png',(.1,.08,.84)),('*Roles',(.06,.06,.88)),(R+'larpeiras/icon-512.png',(.48,.45,.52)),(R+'redflagsblackbombs/redflagsblackbombs.png',(.46,.34,.52)),('*Gachapaint',(.02,0,.98)),('*De quen',(.05,.05,.90)),('*Especula',(.14,.03,.84)),
+ ('*Futbolas',(.02,.05,.88)),('*Queixo',(.10,.04,.90)),('*Invasons',(.02,.20,.72)),('*Invasons',(.52,.18,.48)),('*Chis',(.10,.02,.88)),('*Epostracismo',(.40,.18,.60)),('*Mito',(.10,.02,.80)),('*Sinapse',(.02,0,.68)),('*Harmonicreques',(.14,.02,.74)),('*Libro',(.10,.04,.90))]:
+    im=(logo(f[1:]) if f[0]=='*' else Image.open(f)).convert('RGBA');w=im.size[0];b2=Image.new('RGBA',im.size,'#EBCF93');b2.alpha_composite(im);N.append(b2.crop((int(x*w),int(y*w),int((x+l)*w),int((y+l)*w))).resize((S,S),Image.LANCZOS).convert('RGB'))
+assert len(N)==63,len(N)
+W=Image.new('RGB',(7*S,9*S))
+for i,m in enumerate(N): W.paste(m,(i%7*S,i//7*S))
+W.save('/home/claude/cagando/avatares.webp',quality=84,method=6);W.save('/tmp/avs.png')
