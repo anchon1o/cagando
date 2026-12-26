@@ -580,7 +580,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=8"></script><script src="/belen.js?v=8"></script>
+<script src="/belen-zonas.js?v=9"></script><script src="/belen.js?v=9"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1737,12 +1737,16 @@ const NADAL = {
   const MARXE = 1.3, minS = () => Math.max(innerWidth/BELEN.W, sec.clientHeight/BELEN.H), maxS = () => Math.max(2.4, minS()*12);
   function limita(){ const w = sec.clientWidth, h = sec.clientHeight; BV.s = Math.max(minS(), Math.min(maxS(), BV.s)); BV.x = Math.max(w/2/BV.s, Math.min(BELEN.W-w/2/BV.s, BV.x)); BV.y = Math.max(h/2/BV.s, Math.min(BELEN.H-h/2/BV.s, BV.y)); }
   // ----- a paisaxe vai en mosaicos, coma un mapa: nun canvas do tamaño da pantalla só se pintan os que se ven -----
-  const PASO = 512, ESC = [0,.75,1.5,3,6], fora4 = (i,j) => j < 12 || j > 31 || (j > 27 && (i < 28 || i > 39)), T0 = new Image(), TES = new Map(), RUTA = `/belen/${BELEN_Z.ver}/`; let nT = 0;
+  const PASO = 512, ESC = [0,.75,1.5,3,6], fora4 = (i,j) => j < 12 || j > 31 || (j > 27 && (i < 28 || i > 39)), T0 = new Image(), TES = new Map(), RUTA = `/belen/${BELEN_Z.ver}/`; let nT = 0, ZA = 1;
+  /* cando non hai présa, vanse baixando os mosaicos de lonxe e os veciños do que se ve, para que ao moverse xa estean */
+  const PRE = new Set(), adianta = L => { const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return; L = L.filter(k => !PRE.has(k) && !TES.has(k)); L.forEach(k => PRE.add(k)); let n = 0; const un = () => { const k = L.shift(); if (!k) return; const im = new Image(); im.onload = im.onerror = un; im.src = RUTA+k+'.webp'; }; while (n++ < 3) un(); }, todosDe = z => { const m = PASO/ESC[z], L = []; for (let j = 0; j*m < BELEN.H; j++) for (let i = 0; i*m < BELEN.W; i++) L.push(z+'_'+i+'_'+j); return L; };
+  const vecinos = () => { const z = ZA, m = PASO/ESC[z], w = sec.clientWidth/BV.s/2, h = sec.clientHeight/BV.s/2, L = []; for (let j = Math.floor((BV.y-h)/m)-1; j <= Math.floor((BV.y+h)/m)+1; j++) for (let i = Math.floor((BV.x-w)/m)-1; i <= Math.floor((BV.x+w)/m)+1; i++) if (i >= 0 && j >= 0 && i*m < BELEN.W && j*m < BELEN.H && !(z === 4 && fora4(i,j))) L.push(z+'_'+i+'_'+j); adianta(L); };
+  setTimeout(() => adianta([...todosDe(1), ...todosDe(2)]), 2500); let tVec = 0;
   T0.onload = () => EL && pinta(); T0.src = RUTA + '0.webp';
   const tesela = (z,i,j,pide) => { const k = z+'_'+i+'_'+j; let t = TES.get(k); if (!t && pide){ t = {im:new Image(), ok:false}; TES.set(k, t); t.im.src = RUTA+k+'.webp'; (t.im.decode ? t.im.decode() : new Promise((a,b) => { t.im.onload = a; t.im.onerror = b; })).then(() => { t.ok = true; if (!pend) pend = requestAnimationFrame(() => { pend = 0; pinta(); }); }).catch(() => { TES.delete(k); }); } if (t) t.u = ++nT; return t && t.ok ? t.im : null; };
-  function pinta(pide = true, axiña){ if (!CV) return; const w = sec.clientWidth, h = sec.clientHeight, D = Math.min(devicePixelRatio || 1, 2.5), cw = Math.round(w*D), ch = Math.round(h*D); if (CV.width !== cw || CV.height !== ch){ CV.width = cw; CV.height = ch; }
+  function pinta(pide = true, axiña){ if (!CV) return; const w = sec.clientWidth, h = sec.clientHeight, D = Math.min(devicePixelRatio || 1, 2), cw = Math.round(w*D), ch = Math.round(h*D); if (CV.width !== cw || CV.height !== ch){ CV.width = cw; CV.height = ch; }
     const e = BV.s*D, x0 = BV.x-w/2/BV.s, y0 = BV.y-h/2/BV.s, x1 = x0+w/BV.s, y1 = y0+h/BV.s, px = v => Math.round((v-x0)*e), py = v => Math.round((v-y0)*e); CX.imageSmoothingQuality = axiña ? 'low' : 'high';
-    let z = 1; while (z < 4 && ESC[z] < e*.78) z++;
+    let z = 1; while (z < 4 && ESC[z] < e*.72) z++; ZA = z;
     const FONDO = () => { if (T0.complete && T0.naturalWidth) CX.drawImage(T0, px(0), py(0), px(BELEN.W)-px(0), py(BELEN.H)-py(0)); };
     const capa = (q, pedir) => { let falta = false; const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && fora4(i,j)){ falta = true; continue; } const im = tesela(q,i,j,pedir); if (!im){ falta = true; continue; } const a = px(i*m), b = py(j*m); CX.drawImage(im, a, b, px(i*m+im.naturalWidth/ESC[q])-a, py(j*m+im.naturalHeight/ESC[q])-b); } return falta; };
     const cheas = q => { const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && fora4(i,j)) return false; const t = TES.get(q+'_'+i+'_'+j); if (!t || !t.ok) return false; } return true; };
@@ -1753,7 +1757,7 @@ const NADAL = {
     Object.assign(EL.style, {width:w+'px', height:h+'px', left:(sec.clientWidth-w)/2+'px', top:(sec.clientHeight-h)/2+'px', transform:'none'}); EL.setAttribute('viewBox', `${x0} ${y0} ${vw} ${vh}`);
     const perto = CM.s*devicePixelRatio > .55 || CM.s > minS()*1.9;
     for (const q of NOS){ const v = q.fixo || (q.x < 0 || (q.x+q.r > x0 && q.x-q.r < x0+vw && q.y+q.r*.4 > y0 && q.y-q.r*1.5 < y0+vh)) && (!q.mi || perto); if (v !== q.v){ q.v = v; q.e.style.display = v ? '' : 'none'; } }
-    pinta(); EL.classList.remove('move'); document.documentElement.classList.toggle('bl-lonxe', BV.s < minS()*1.45); }
+    pinta(); clearTimeout(tVec); tVec = setTimeout(vecinos, 700); EL.classList.remove('move'); document.documentElement.classList.toggle('bl-lonxe', BV.s < minS()*1.45); }
   function agora(){ const k = BV.s/CM.s, tx = (CM.x-BV.x)*BV.s, ty = (CM.y-BV.y)*BV.s; pinta(k < 1.6 && k > .6, true); if (k > 3.4 || k < .3){ debuxa(); } EL.classList.add('move'); if (k <= 3.4 && k >= .3) EL.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; clearTimeout(tCom); tCom = setTimeout(debuxa, 150); }
   function move(){ limita(); if (!pend) pend = requestAnimationFrame(() => { pend = 0; agora(); }); }
   function vaiA(x, y, z, fin){ cala(); cancelAnimationFrame(voo); const a = {...BV}; Object.assign(BV, {x, y, s:minS()*z}); limita(); const b = {...BV}; Object.assign(BV, a); const t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900;
