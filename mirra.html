@@ -72,7 +72,7 @@ header .dereita{display:flex;align-items:center;gap:10px}
 .folla ol{list-style:none;counter-reset:n}
 .folla li{counter-increment:n;display:flex;align-items:baseline;gap:10px;padding:7px 2px;border-bottom:1px solid #3A2717;font-size:16px}
 .folla li::before{content:counter(n);width:22px;color:#9C8364;font-size:13px;text-align:right}
-.folla li:nth-child(1)::before{content:"🥇"} .folla li:nth-child(2)::before{content:"🥈"} .folla li:nth-child(3)::before{content:"🥉"}
+.folla li:nth-child(1)::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2048%2048%22%20class%3D%22ic%22%20aria-hidden%3D%22true%22%3E%3Cg%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M13%203H22L27%2018H18ZM35%203H26L21%2018H30Z%22%20fill%3D%22%234F8FD0%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2213%22%20fill%3D%22%23F5D23A%22/%3E%3Cpath%20d%3D%22M21%2029L25%2026V37%22%20fill%3D%22none%22%20stroke-width%3D%222.8%22/%3E%3C/g%3E%3C/svg%3E")} .folla li:nth-child(2)::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2048%2048%22%20class%3D%22ic%22%20aria-hidden%3D%22true%22%3E%3Cg%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M13%203H22L27%2018H18ZM35%203H26L21%2018H30Z%22%20fill%3D%22%234F8FD0%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2213%22%20fill%3D%22%23D5DAE0%22/%3E%3Cpath%20d%3D%22M20%2028Q24%2024%2027%2028Q28%2031%2020%2037H28%22%20fill%3D%22none%22%20stroke-width%3D%222.8%22/%3E%3C/g%3E%3C/svg%3E")} .folla li:nth-child(3)::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2048%2048%22%20class%3D%22ic%22%20aria-hidden%3D%22true%22%3E%3Cg%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M13%203H22L27%2018H18ZM35%203H26L21%2018H30Z%22%20fill%3D%22%234F8FD0%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2213%22%20fill%3D%22%23D08A4E%22/%3E%3Cpath%20d%3D%22M20%2027Q27%2024%2027%2029Q27%2031%2023%2031Q29%2032%2027%2036Q24%2039%2020%2036%22%20fill%3D%22none%22%20stroke-width%3D%222.8%22/%3E%3C/g%3E%3C/svg%3E")}
 .folla li b{flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .folla li span{font-variant-numeric:tabular-nums;color:#E9C987}
 .folla li.eu{color:#FFE3A6} .folla li.eu b{font-style:italic}
@@ -95,12 +95,12 @@ header .dereita{display:flex;align-items:center;gap:10px}
 <div class="app">
   <header>
     <a href="/" id="volver">← cagando</a>
-    <div class="dereita"><button class="trofeo" id="trofeo" type="button">🏆 <span id="lblRec"></span></button>
+    <div class="dereita"><button class="trofeo" id="trofeo" type="button"><svg viewBox="0 0 48 48" width="26" height="26" style="vertical-align:-6px" aria-hidden="true"><g stroke="#E9C77B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 10H5Q5 23 16 24M34 10H43Q43 23 32 24" fill="none"/><path d="M13 5H35V17Q35 30 24 30Q13 30 13 17Z" fill="#F5D23A"/><path d="M24 30V37M14 43Q14 37 24 37Q34 37 34 43Z" fill="#F5D23A"/></g></svg> <span id="lblRec"></span></button>
     <div class="ban" id="ban"><button type="button" id="banActual" aria-label="Idioma"></button><ul id="banLista"></ul></div></div>
   </header>
   <div class="cab"><h1>Mirra</h1><p class="sub" id="sub"></p></div>
   <div class="escena" id="escena"><canvas id="cv"></canvas></div>
-  <div class="lectura"><div class="gramos"><span id="cant">0</span><small>g</small><span class="cafeiño" id="cafeiño" hidden>☕</span></div><div class="lbl" id="lblMirra"></div></div>
+  <div class="lectura"><div class="gramos"><span id="cant">0</span><small>g</small><span class="cafeiño" id="cafeiño" hidden><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><g stroke="#E9C77B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M36 20H41Q46 21 44 27Q42 33 35 32" fill="none"/><path d="M7 17H37V29Q36 41 22 41Q8 41 7 29Z" fill="#fff"/><ellipse cx="22" cy="18" rx="15" ry="4" fill="#7A4526"/><path d="M16 10Q13 7 16 3M27 10Q24 7 27 3" fill="none" stroke-width="2.6"/></g></svg></span></div><div class="lbl" id="lblMirra"></div></div>
   <p class="dato" id="dato"></p>
   <div class="mandos">
     <button class="boton" id="menos" type="button" aria-label="Menos">−</button>
@@ -117,7 +117,7 @@ header .dereita{display:flex;align-items:center;gap:10px}
   <button class="pechar" type="button" data-pechar></button>
 </div></div>
 <div class="capa" id="capaPremio"><div class="folla premio">
-  <div class="cafe">☕</div><h2 id="prTit"></h2>
+  <div class="cafe"><svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true"><g stroke="#E9C77B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M36 20H41Q46 21 44 27Q42 33 35 32" fill="none"/><path d="M7 17H37V29Q36 41 22 41Q8 41 7 29Z" fill="#fff"/><ellipse cx="22" cy="18" rx="15" ry="4" fill="#7A4526"/><path d="M16 10Q13 7 16 3M27 10Q24 7 27 3" fill="none" stroke-width="2.6"/></g></svg></div><h2 id="prTit"></h2>
   <p id="prTxt"></p><div class="codigo" id="prCod"></div><p id="prPe" style="font-size:13px;color:#9C8364"></p>
   <button class="pechar" type="button" data-pechar></button>
 </div></div>
