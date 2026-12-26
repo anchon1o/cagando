@@ -581,7 +581,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=9"></script><script src="/belen.js?v=11"></script>
+<script src="/belen-zonas.js?v=10"></script><script src="/belen.js?v=12"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1796,7 +1796,8 @@ const NADAL = {
   function dia28(){ if (!atopados().has(TURBO)){ const t = EL.querySelector('[data-n="'+TURBO+'"]'), g = t && t.firstChild, no = NOS.find(o => t && o.e.contains(t)), eu = quenda;
       if (g){ const m = BELEN.marcha(TURBO, +t.dataset.q), P2 = [...BELEN.CHE.filter(p => p[0] > 1400 && p[0] < m.de[0]), [m.de[0], m.de[1]]], L = [0]; for (let i = 1; i < P2.length; i++) L.push(L[i-1]+Math.hypot(P2[i][0]-P2[i-1][0], P2[i][1]-P2[i-1][1])); const T = L[L.length-1], D = 9000, t0 = performance.now()+900, per = t.querySelector('.bl-per'); no.fixo = true; no.e.style.display = ''; per.classList.add('bl-anda');
         const f = n => { if (quenda !== eu || t.dataset.ido) return; const u = Math.max(0, Math.min(1, (n-t0)/D)), q = T*(1-(1-u)*(1-u)*.55-(1-u)*.45); let i = 1; while (i < P2.length-1 && q > L[i]) i++; const k = (q-L[i-1])/(L[i]-L[i-1]), y = P2[i-1][1]+(P2[i][1]-P2[i-1][1])*k; g.setAttribute('transform', `translate(${(P2[i-1][0]+(P2[i][0]-P2[i-1][0])*k).toFixed(1)} ${y.toFixed(1)}) scale(${(BELEN.sc(y)*1.06).toFixed(3)})`); if (u < 1) requestAnimationFrame(f); else { per.classList.remove('bl-anda'); no.fixo = false; if ($b('.bl-fala').hidden) fala('Fagan sitio, que tamén traio o meu.', t); } }; requestAnimationFrame(f); } }
-    const s = document.createElement('script'); s.src = '/herodes.js?v=1'; s.onload = () => { HER = HERODES({sec, vaiA, fala, monta, sc:BELEN.sc, son: () => window.sonPorta && sonPorta(true), nodos: () => NOS, vista: () => ({x:BV.x, y:BV.y, s:BV.s, w:sec.clientWidth, h:sec.clientHeight})}); setTimeout(() => monta(), 10500); }; document.head.appendChild(s); }
+    /* Herodes non sae ata o mediodía */
+    const her = () => { const s = document.createElement('script'); s.src = '/herodes.js?v=1'; s.onload = () => { HER = HERODES({sec, vaiA, fala, monta, sc:BELEN.sc, son: () => window.sonPorta && sonPorta(true), nodos: () => NOS, vista: () => ({x:BV.x, y:BV.y, s:BV.s, w:sec.clientWidth, h:sec.clientHeight})}); setTimeout(() => monta(), performance.now() < 15000 ? 10500 : 100); }; document.head.appendChild(s); }; const agarda = () => /[?&]nadal=/.test(location.search) || segMadrid() >= 43200 ? her() : setTimeout(agarda, 20000); agarda(); }
   // se o móbil vai xusto, fóra as animacións que máis custan
   function mide(){ let n = 0, a = performance.now(); const t0 = a; const f = t => { n++; if (n < 45) requestAnimationFrame(f); else if (!document.hidden && (t-t0)/n > 27) EL.classList.add('lite'); }; requestAnimationFrame(f); }
   function aviso(){ const a = $b('.bl-aviso'), B = app('Badaladas').url; let h = '';
@@ -1834,7 +1835,7 @@ const NADAL = {
     sec.querySelectorAll('.bl-bot button').forEach(b => b.onclick = () => vaiA(BV.x, BV.y, BV.s/minS()*(b.dataset.z > 0 ? 1.8 : 1/1.8))); $b('.bl-col').onclick = coleccion; $b('.bl-plano').onclick = plano;
     addEventListener('resize', () => { const z = BV.s; BV.s = Math.max(z, minS()); limita(); debuxa(); }); }
   // ----- o plano do FestiBel: cada quen só ve nel o que xa foi atopando -----
-  let FB = null; function plano(){ cala(); const abre = () => FB({falan:leSet(K_FI), chiscos:leSet(K_CH), ouro:leSet(K_OU), ovellas:leSet(K_OV), visitas:ORDE.flatMap(k => NADAL.dias[k].map((n,i) => ({n, saiu:saiu(k,i), aberto:atopados().has(n)}))), limpa, app:n => { const a = app(n); return {url:a.encamino ? '' : a.url, desc:(a.desc||'').trim(), nome:a.nome}; }, logo, vai:(x,y,z) => vaiA(x, y, z)}); if (FB) return abre(); const s = document.createElement('script'); s.src = '/festibel.js?v=1'; s.onload = () => { FB = window.FESTIBEL; abre(); }; document.head.appendChild(s); }
+  let FB = null; function plano(){ cala(); const abre = () => FB({falan:leSet(K_FI), chiscos:leSet(K_CH), ouro:leSet(K_OU), ovellas:leSet(K_OV), visitas:ORDE.flatMap(k => NADAL.dias[k].map((n,i) => ({n, saiu:saiu(k,i), aberto:atopados().has(n)}))), limpa, app:n => { const a = app(n); return {url:a.encamino ? '' : a.url, desc:(a.desc||'').trim(), nome:a.nome}; }, logo, vai:(x,y,z) => vaiA(x, y, z)}); if (FB) return abre(); const s = document.createElement('script'); s.src = '/festibel.js?v=2'; s.onload = () => { FB = window.FESTIBEL; abre(); }; document.head.appendChild(s); }
   // ----- a colección: todo ordenado e todo accesible -----
   function coleccion(){ const D3 = $b('.bl-folla'), C = cousas(), ou = leSet(K_OU).size; cala();
     const cela = (c,i) => { const oc = !c.aberto && (c.tipo === 'n' || c.tipo === 'negro'); return oc ? `<button type="button" class="al non" data-i="${i}"><b>${c.tipo === 'negro' ? '🔒' : '?'}</b><i>${c.tipo === 'negro' ? 'Agasallo negro' : 'Buscar'}</i></button>` : `<a class="al ${c.aberto ? '' : 'nova'}" href="${app(c.n).url}" data-nome="${esc(app(c.n).nome)}" data-i="${i}" target="_blank" rel="noopener"><img src="${logo(c.n)}" alt=""><i>${esc(c.n)}</i></a>`; };
