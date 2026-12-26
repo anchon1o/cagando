@@ -580,7 +580,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=5"></script><script src="/belen.js?v=5"></script>
+<script src="/belen-zonas.js?v=6"></script><script src="/belen.js?v=6"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1724,7 +1724,7 @@ const NADAL = {
   // quen trae cada agasallo: vén de camiño → agarda no portal ata que lle abres o agasallo → marcha ao seu sitio no Belén
   function visitas(){ const at = atopados(), agora = (hoxeN-1)*24 + segMadrid()/3600, V = [];
     ORDE.forEach(k => NADAL.dias[k].forEach((n,i) => { const h = (ordeDe(k)-1)*24 + horaDe(k,i), b = {n, icona:logo(n)};
-      if (h <= agora) V.push({...b, estado: at.has(n) ? 'sitio' : 'portal'}); else if (h-agora < 24 && n !== TURBO) V.push({...b, estado:'chega', u:Math.max(.03, 1-(h-agora)/24*.95)}); })); const hoxe = new Set(NADAL.dias[clave] || []); return [...V.filter(v => hoxe.has(v.n)), ...V.filter(v => !hoxe.has(v.n))]; }   // os de hoxe, diante; os que aínda agardan, en cola
+      if (h <= agora) V.push({...b, estado: at.has(n) ? 'sitio' : 'portal'}); else if (n !== TURBO) V.push({...b, h, estado:'chega'}); })); const fila = V.filter(v => v.estado === 'chega').sort((x,y) => x.h-y.h).slice(0,6); fila.forEach((v,i) => { v.orde = i; v.u = Math.max(0, 1-(v.h-agora)/24); }); for (let i = V.length-1; i >= 0; i--) if (V[i].estado === 'chega' && !fila.includes(V[i])) V.splice(i,1); /* os seis seguintes veñen de camiño, por orde */ const hoxe = new Set(NADAL.dias[clave] || []); return [...V.filter(v => hoxe.has(v.n)), ...V.filter(v => !hoxe.has(v.n))]; }   // os de hoxe, diante; os que aínda agardan, en cola
   let ONDE = {};
   function cousas(){ const at = atopados(), ab = abertas(), on = k => { const q = ONDE[k] || [2900,2600]; return {x:q[0], y:q[1]}; };
     return [...noBelen().map(n => ({n, tipo:'n', aberto:at.has(n), pista:'Agarda no portal. Tócao e abre o agasallo!', ...on(n), sel:`[data-n="${n.replace(/"/g,'')}"]`, z:2.8})),
