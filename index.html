@@ -400,7 +400,8 @@ html.nad .nadal{display:block}
   @media(prefers-reduced-motion:no-preference){.nadal .bl-fala.ve{animation:blfa .25s cubic-bezier(.3,1.6,.5,1)}@keyframes blfa{from{transform:scale(.6);opacity:0}}.bl-f.bota>*{animation:blbo .4s}@keyframes blbo{30%{translate:0 -12px}60%{translate:0 0}75%{translate:0 -4px}}.bl-folla[open]{animation:blfo .28s cubic-bezier(.2,.9,.3,1)}@keyframes blfo{from{transform:translateY(60px);opacity:0}}}
   .nadal .bl-folla{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(760px,100%);max-width:none;max-height:82dvh;border:3px solid #000;border-bottom:0;border-radius:22px 22px 0 0;padding:0;background:#FFF8E6;color:#111;cursor:auto;touch-action:pan-y}.nadal .bl-folla[open]{display:flex;flex-direction:column}.nadal .bl-folla::backdrop{background:rgba(10,14,40,.55)}
   .nadal .bl-cab{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 10px 18px;border-bottom:3px solid #000;background:#F5D23A;font-size:20px;font-weight:900}.nadal .bl-x{width:42px;height:42px;border:3px solid #000;border-radius:12px;background:#fff;color:#111;font-size:24px;font-weight:900;line-height:1;padding:0 0 3px}.nadal .bl-corpo{overflow-y:auto;overscroll-behavior:contain;padding:4px 18px calc(26px + env(safe-area-inset-bottom));touch-action:pan-y}
-  .nadal .bl-corpo h3{display:flex;justify-content:space-between;margin:20px 0 6px;color:#111;text-shadow:none;font-size:17px}.nadal .bl-corpo p{margin:0 0 10px;font-size:14px;color:#554}.nadal .album{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 10px}.nadal .al{display:block;width:100%;border:0;background:none;padding:0;color:#111;font:inherit;text-align:center;text-decoration:none;position:relative}.nadal .al img,.nadal .al b{display:grid;place-items:center;width:100%;aspect-ratio:1;border:3px solid #000;border-radius:15px;object-fit:cover;box-shadow:3px 3px 0 #000}.nadal .al.non b{background:#F0E4C4;border:3px dashed #9A7B2E;box-shadow:none;font-size:28px;font-weight:900;color:#9A7B2E}.nadal .al i{display:block;font-style:normal;font-weight:700;font-size:11.5px;line-height:1.2;margin-top:6px;overflow-wrap:anywhere}.nadal .al.nova:after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#E0312B;border:3px solid #000}.nadal #cofres,.nadal #cofres *{text-shadow:none}.nadal #cofres .axuda{margin-top:16px}.nadal #cofres :is(.axuda,b,i,span,small,p,h2,h3,strong,em){color:#111}
+  .nadal .bl-corpo h3{display:flex;justify-content:space-between;margin:20px 0 6px;color:#111;text-shadow:none;font-size:17px}.nadal .bl-busca>div{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:2px solid #E5D6B0}.nadal .bl-busca i{font-style:normal;font-size:28px}.nadal .bl-busca b,.nadal .bl-busca small{display:block;color:#111}.nadal .bl-busca small{font-size:13px;color:#554;line-height:1.3;margin:2px 0 6px}.nadal .bl-busca em{display:block;height:9px;border:2px solid #000;border-radius:6px;background:#fff;overflow:hidden}.nadal .bl-busca u{display:block;height:100%;background:#25A25A}.nadal .bl-fala a{display:flex;align-items:center;gap:9px;margin-top:9px;padding:6px 10px 6px 6px;border:3px solid #000;border-radius:12px;background:#F5D23A;color:#111;text-decoration:none;pointer-events:auto}.nadal .bl-fala a img{width:34px;height:34px;border-radius:8px;border:2px solid #000}
+  .nadal .bl-corpo p{margin:0 0 10px;font-size:14px;color:#554}.nadal .album{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 10px}.nadal .al{display:block;width:100%;border:0;background:none;padding:0;color:#111;font:inherit;text-align:center;text-decoration:none;position:relative}.nadal .al img,.nadal .al b{display:grid;place-items:center;width:100%;aspect-ratio:1;border:3px solid #000;border-radius:15px;object-fit:cover;box-shadow:3px 3px 0 #000}.nadal .al.non b{background:#F0E4C4;border:3px dashed #9A7B2E;box-shadow:none;font-size:28px;font-weight:900;color:#9A7B2E}.nadal .al i{display:block;font-style:normal;font-weight:700;font-size:11.5px;line-height:1.2;margin-top:6px;overflow-wrap:anywhere}.nadal .al.nova:after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#E0312B;border:3px solid #000}.nadal #cofres,.nadal #cofres *{text-shadow:none}.nadal #cofres .axuda{margin-top:16px}.nadal #cofres :is(.axuda,b,i,span,small,p,h2,h3,strong,em){color:#111}
 .nadal .novo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .nadal .novo + .novo{margin-top:10px;padding-top:10px;border-top:2px dashed #0003}
 .nadal .ico{width:64px;height:64px;border-radius:14px;border:3px solid #000;box-shadow:3px 3px 0 #000;object-fit:cover;background:#fff;flex:none}
@@ -576,7 +577,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen.js?v=3"></script>
+<script src="/belen.js?v=4"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1681,7 +1682,7 @@ const NADAL = {
     ['Xunta a primeira letra das tres respostas. Fáltalle unha máis, redonda coma un ovo. Quen deixou aquí este agasallo?', 'NOXO']];
   const [M0, D0] = window.NAD_D0 || [M, D], diaN = M0 === 12 ? D0 : 99, KN = 'cag-negro';
   const negroAberto = () => { try { return localStorage.getItem(KN) === '1'; } catch(_){ return false; } };
-  const nResoltos = () => diaN < 25 ? 0 : diaN > 28 ? 4 : diaN === 28 ? (negroAberto() ? 4 : 3) : diaN - 24;
+  const nResoltos = () => diaN < 25 ? 0 : diaN > 28 ? 4 : Math.min(3, diaN - 24);
   const negroVese = () => diaN < 24 || diaN > 28 ? false : diaN === 24 ? segMadrid() >= 82800 : true;   // o 24, dende as 23 h, coma na historia
   let fallosN = 0;
   const listaNegra = () => { const n = nResoltos(); return `<ol class="acert">${ACERTIXOS.map(([p,r],k) => k < n
@@ -1710,50 +1711,58 @@ const NADAL = {
   const horaDe = (k, i) => i * 24 / NADAL.dias[k].length;
   const saiu = (k, i) => ordeDe(k) < hoxeN || (ordeDe(k) === hoxeN && segMadrid() >= horaDe(k,i)*3600);
   // ----- o Belén ocupa toda a páxina. Dentro está todo; en «Colección» está ordenado -----
-  const K_BL = 'cag-belen-' + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5)), K_OU = K_BL + '-ouro';
+  const K_BL = 'cag-belen-' + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5)), K_OU = K_BL + '-ouro', K_OV = K_BL + '-ovellas', K_CH = K_BL + '-chiscos';
   const leSet = k => { try { return new Set(JSON.parse(localStorage.getItem(k)) || []); } catch(_){ return new Set(); } }, gSet = (k, v) => { const a = leSet(k); a.add(v); try { localStorage.setItem(k, JSON.stringify([...a])); } catch(_){} };
   const atopados = () => leSet(K_BL), apunta = n => gSet(K_BL, n);
   const tocadoArb = k => { try { return !!localStorage.getItem('cag-arb-'+(k+1)); } catch(_){ return false; } };
   const abrePorta = n => { const y = K_ADV + anoAdv; try { const e = Object.assign({abertas:[], trampas:[], chocolatinas:0, compartido:''}, JSON.parse(localStorage.getItem(y) || '{}')); if (!e.abertas.includes(n)) e.abertas.push(n); localStorage.setItem(y, JSON.stringify(e)); } catch(_){} };
   const TURBO = 'Turbozorra', noBelen = () => ORDE.flatMap(k => NADAL.dias[k].filter((n,i) => saiu(k,i) && n !== TURBO));
-  const negroListo = () => diaN > 28 || negroAberto();
-  function cousas(){ const at = atopados(), ab = abertas(), S2 = BELEN.SITIOS;
-    return [...noBelen().map(n => ({n, tipo:'n', aberto:at.has(n), pista:S2[n].pista, x:S2[n].x, y:S2[n].y-30, sel:`[data-n="${n.replace(/"/g,'')}"]`, z:3.4})),
-      {n:TURBO, tipo:'negro', aberto:negroListo(), pista:'O agasallo negro ten un cadeado. Está á beira do río.', x:1846, y:2130, sel:'[data-ir="negro"]', z:3},
-      ...arboreApps.map((n,k) => ({n, k, tipo:'a', aberto:at.has(n) || tocadoArb(k), x:1810, y:1590, sel:`[data-a="${k}"]`, z:3})),
-      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:ab.has(k+1), x:2330-276+(k%6)*92+46, y:722+Math.floor(k/6)*98+44, sel:`[data-c="${k+1}"]`, z:3.2}))]; }
+  const negroListo = () => diaN >= 28;   // o 28 vén Papá Noxo en persoa e ábreo el
+  // quen trae cada agasallo: vén de camiño → está no portal todo o seu día → queda a vivir no Belén
+  function visitas(){ const at = atopados(), agora = (hoxeN-1)*24 + segMadrid()/3600, V = [];
+    ORDE.forEach(k => NADAL.dias[k].forEach((n,i) => { const d = ordeDe(k), h = (d-1)*24 + horaDe(k,i), b = {n, i, icona:logo(n), aberto:at.has(n)};
+      if (h <= agora) V.push({...b, estado: d === hoxeN ? 'portal' : 'sitio'}); else if (h-agora < 24 && n !== TURBO) V.push({...b, estado:'chega', u:Math.max(.03, 1-(h-agora)/24*.95)}); })); return V; }
+  let ONDE = {};
+  function cousas(){ const at = atopados(), ab = abertas(), on = k => { const q = ONDE[k] || [2900,2600]; return {x:q[0], y:q[1]}; }, hoxe = new Set(clave && NADAL.dias[clave] || []);
+    return [...noBelen().map(n => ({n, tipo:'n', aberto:at.has(n), pista: hoxe.has(n) ? 'Acaba de chegar ao portal con este agasallo. Tócao!' : 'Aquí o tes, co seu agasallo.', ...on(n), sel:`[data-n="${n.replace(/"/g,'')}"]`, z: hoxe.has(n) ? 2.6 : 4})),
+      {n:TURBO, tipo:'negro', aberto:negroListo(), pista: negroListo() ? 'Deixouno Papá Noxo.' : 'O agasallo negro ten un cadeado.', ...on('negro'), sel:'[data-ir="negro"]', z:3},
+      ...arboreApps.map((n,k) => ({n, k, tipo:'a', aberto:at.has(n) || tocadoArb(k), ...on('a'+k), sel:`[data-a="${k}"]`, z:5})),
+      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:ab.has(k+1), ...on('c'+(k+1)), sel:`[data-c="${k+1}"]`, z:5}))]; }
   const diaReis = () => { const f = segMadrid()/86400; return Math.max(1, Math.min(12, hoxeN + (hoxeN < 12 ? f*.96 : 0))); };
   const $b = q => sec.querySelector(q);
-  let BV = null, EL = null, CM = null, NOS = [], tCom = 0, voo = 0;   // vista, <svg>, vista xa debuxada, nodos
-  const MARXE = 1.5, minS = () => Math.max(innerWidth/BELEN.W, sec.clientHeight/BELEN.H), maxS = () => Math.max(1.6, minS()*7);
+  let BV = null, EL = null, FO = null, CM = null, NOS = [], ANA = [], tCom = 0, voo = 0;   // vista, <svg>, vista xa debuxada, nodos
+  const MARXE = 1.5, minS = () => Math.max(innerWidth/BELEN.W, sec.clientHeight/BELEN.H), maxS = () => Math.max(2.2, minS()*11);
   function limita(){ const w = sec.clientWidth, h = sec.clientHeight; BV.s = Math.max(minS(), Math.min(maxS(), BV.s)); BV.x = Math.max(w/2/BV.s, Math.min(BELEN.W-w/2/BV.s, BV.x)); BV.y = Math.max(h/2/BV.s, Math.min(BELEN.H-h/2/BV.s, BV.y)); }
   // o que se move é o debuxo xa feito; ao parar (ou ao saír do que hai debuxado) vólvese debuxar nítido
   function debuxa(){ clearTimeout(tCom); tCom = 0; const w = sec.clientWidth*MARXE, h = sec.clientHeight*MARXE; CM = {x:BV.x, y:BV.y, s:BV.s}; const vw = w/CM.s, vh = h/CM.s, x0 = CM.x-vw/2, y0 = CM.y-vh/2;
-    Object.assign(EL.style, {width:w+'px', height:h+'px', left:(sec.clientWidth-w)/2+'px', top:(sec.clientHeight-h)/2+'px', transform:'none'}); EL.setAttribute('viewBox', `${x0} ${y0} ${vw} ${vh}`);
-    const perto = CM.s*devicePixelRatio > .62 || CM.s > minS()*1.7;
+    for (const e of [FO, EL]){ Object.assign(e.style, {width:w+'px', height:h+'px', left:(sec.clientWidth-w)/2+'px', top:(sec.clientHeight-h)/2+'px', transform:'none'}); e.setAttribute('viewBox', `${x0} ${y0} ${vw} ${vh}`); }
+    const perto = CM.s*devicePixelRatio > .62 || CM.s > minS()*1.9;
+    for (const q of ANA){ const v = q.x+q.r > x0 && q.x-q.r < x0+vw && q.y+90 > y0 && q.y-520 < y0+vh; if (v !== q.v){ q.v = v; q.e.style.display = v ? '' : 'none'; } }
     for (const q of NOS){ const v = (q.x < 0 || (q.x+q.r > x0 && q.x-q.r < x0+vw && q.y+q.r*.4 > y0 && q.y-q.r*1.5 < y0+vh)) && (!q.mi || perto); if (v !== q.v){ q.v = v; q.e.style.display = v ? '' : 'none'; } }
     EL.classList.remove('move'); document.documentElement.classList.toggle('bl-lonxe', BV.s < minS()*1.45); }
   function move(){ limita(); const k = BV.s/CM.s, tx = (CM.x-BV.x)*BV.s, ty = (CM.y-BV.y)*BV.s, w = sec.clientWidth, h = sec.clientHeight;
     const fóra = (Math.abs(tx) > (w*MARXE*k-w)/2 && w*MARXE*k/2-Math.abs(tx) < w/2) || (h*MARXE*k/2-Math.abs(ty) < h/2) || k > 2.6;
-    if (fóra){ debuxa(); EL.classList.add('move'); } else { EL.classList.add('move'); EL.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; } clearTimeout(tCom); tCom = setTimeout(debuxa, 170); }
+    if (fóra){ debuxa(); EL.classList.add('move'); } else { EL.classList.add('move'); EL.style.transform = FO.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; } clearTimeout(tCom); tCom = setTimeout(debuxa, 170); }
   function vaiA(x, y, z, fin){ cala(); cancelAnimationFrame(voo); const a = {...BV}; Object.assign(BV, {x, y, s:minS()*z}); limita(); const b = {...BV}; Object.assign(BV, a); const t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900;
     const paso = t => { const u = Math.min(1, (t-t0)/D), e = u*u*(3-2*u); BV.s = Math.exp(Math.log(a.s)+(Math.log(b.s)-Math.log(a.s))*e); const k = Math.abs(a.s-b.s) < 1e-6 ? e : (1/BV.s-1/a.s)/(1/b.s-1/a.s); BV.x = a.x+(b.x-a.x)*k; BV.y = a.y+(b.y-a.y)*k; move(); if (u < 1) voo = requestAnimationFrame(paso); else { debuxa(); fin && fin(); } }; voo = requestAnimationFrame(paso); }
   let tFala = 0; const cala = () => { const f = $b('.bl-fala'); if (f) f.hidden = true; };
-  function fala(txt, el, ms = 5200){ const f = $b('.bl-fala'), aw = sec.clientWidth, ah = sec.clientHeight, b = el ? el.getBoundingClientRect() : {left:aw/2, width:0, top:ah*.3, height:0}; f.textContent = txt; f.hidden = false; const w = f.offsetWidth, h = f.offsetHeight, cx = Math.max(20, Math.min(aw-20, b.left+b.width/2));
+  function fala(txt, el, ms = 5200, xogo){ const f = $b('.bl-fala'), aw = sec.clientWidth, ah = sec.clientHeight, b = el ? el.getBoundingClientRect() : {left:aw/2, width:0, top:ah*.3, height:0}; f.textContent = txt; f.hidden = false; if (xogo && !app(xogo).encamino){ const a = document.createElement('a'); a.href = app(xogo).url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.nome = app(xogo).nome; a.innerHTML = `<img src="${logo(xogo)}" alt=""><span>${esc(xogo)}</span>`; f.append(a); } const w = f.offsetWidth, h = f.offsetHeight, cx = Math.max(20, Math.min(aw-20, b.left+b.width/2));
     const x = Math.max(8, Math.min(aw-w-8, cx-w/2)); let y = b.top-h-12; const bx = y < 70; if (bx) y = Math.max(76, Math.min(ah-h-90, b.top+Math.min(b.height, ah*.4)+14));
     f.style.left = x+'px'; f.style.top = y+'px'; f.style.setProperty('--px', Math.max(18, Math.min(w-18, cx-x))+'px'); f.classList.toggle('bx', bx); f.classList.remove('ve'); void f.offsetWidth; f.classList.add('ve'); clearTimeout(tFala); tFala = setTimeout(cala, ms); }
   const nFrase = {}; function dixo(id){ const L2 = BELEN.FRASES[id]; if (!L2) return ''; if (nFrase[id] === undefined) nFrase[id] = Math.floor(Math.random()*L2.length); return L2[nFrase[id]++ % L2.length]; }
   // (re)constrúe a escena enteira co estado de agora
-  function monta(){ const C = cousas(), so = t => C.filter(c => c.tipo === t).map(c => ({n:c.n, icona:logo(c.n), aberto:c.aberto})), ou = leSet(K_OU);
-    const e = BELEN.escena({dia:hoxeN, diaR:diaReis(), agasallos:so('n'), arbore:so('a'), advento:so('c'), ouro:BELEN.OURO.map((_,i) => ou.has(i)), cofres:clave === '01-06', negro: negroListo() ? 'aberto' : 'pechado', iconaNegro:logo(TURBO)});
-    EL.innerHTML = `${e.defs}<g pointer-events="none">${e.fondo}</g><g id="bl-it">${e.itens.map(i => `<g>${i.c}</g>`).join('')}</g><g pointer-events="none">${e.diante}</g>`;
+  const N_OV = 7;
+  function monta(){ const V = visitas(), so = t => cousas().filter(c => c.tipo === t).map(c => ({n:c.n, icona:logo(c.n), aberto:c.aberto})), ou = leSet(K_OU), ov = leSet(K_OV);
+    const e = BELEN.escena({dia:hoxeN, diaR:diaReis(), visitas:V, arbore:so('a'), advento:so('c'), ouro:BELEN.OURO.map((_,i) => ou.has(i)), ovellas:[...Array(N_OV)].map((_,i) => ov.has(i)), cofres:clave === '01-06', negro: negroListo() ? '' : 'pechado', iconaNegro:logo(TURBO)});
+    if (!FO.firstChild){ FO.innerHTML = `${e.defs}${e.fondo}<g id="bl-an">${e.anacos.map(i => `<g>${i.c}</g>`).join('')}</g>${e.fondo2}`; const k = FO.querySelector('#bl-an').children; ANA = e.anacos.map((i,n) => ({x:i.x, y:i.y, r:i.r, e:k[n], v:true})); }
+    ONDE = e.onde; EL.innerHTML = `<g id="bl-it">${e.itens.map(i => `<g>${i.c}</g>`).join('')}</g><g pointer-events="none">${e.diante}</g>`;
     const k = EL.querySelector('#bl-it').children; NOS = e.itens.map((i,n) => ({x:i.x, y:i.y, r:i.r, mi:i.mi, e:k[n], v:true})); conta(); debuxa(); }
   const conta = () => { const C = cousas(), f = C.filter(c => c.aberto).length, b = $b('.bl-col b'); if (b) b.textContent = `${f}/${C.length}`; };
   function belen(){ if (!EL){ document.documentElement.classList.add('bl-pax');
       sec.innerHTML = `<div class="bl-fala" role="status" hidden></div><div class="bl-abaixo"><div class="bl-aviso" hidden></div><button type="button" class="bl-col">🎁 Colección <b></b></button></div>
         <div class="bl-bot"><button type="button" data-z="1" aria-label="Achegar">+</button><button type="button" data-z="-1" aria-label="Afastar">−</button></div><dialog class="bl-folla" aria-label="Colección"></dialog>`;
-      EL = document.createElementNS('http://www.w3.org/2000/svg','svg'); EL.setAttribute('class','bl'); EL.setAttribute('aria-label','Belén'); EL.setAttribute('preserveAspectRatio','xMidYMid slice'); sec.prepend(EL);
-      const ancho = innerWidth/innerHeight > 1.15; BV = {x: ancho ? BELEN.W/2 : 2330, y: ancho ? BELEN.H/2 : 1290, s: minS()*(ancho ? 1 : 1.12)}; limita(); xestos(); }
+      EL = document.createElementNS('http://www.w3.org/2000/svg','svg'); EL.setAttribute('class','bl'); EL.setAttribute('aria-label','Belén'); EL.setAttribute('preserveAspectRatio','xMidYMid slice'); FO = EL.cloneNode(false); FO.setAttribute('aria-hidden','true'); FO.style.pointerEvents = 'none'; sec.prepend(FO, EL);
+      const ancho = innerWidth/innerHeight > 1.15; BV = {x: ancho ? BELEN.W/2 : 2900, y: innerWidth/innerHeight > 1.7 ? 2380 : ancho ? BELEN.H/2 : 2240, s: minS()*(ancho ? 1 : 1.3)}; limita(); xestos(); }
     monta(); aviso(); }
   function aviso(){ const a = $b('.bl-aviso'), B = app('Badaladas').url; let h = '';
     if (clave === '12-31') h = `<a href="${B}" data-nome="Badaladas" target="_blank" rel="noopener">🍇 <b>Badaladas</b> Propósitos, uvas e brinde</a>`; else if (clave === '01-01') h = `<a href="${B}#brinde" data-nome="Badaladas" target="_blank" rel="noopener">🥂 <b>Feliz 2027!</b> Brinda con todo o mundo</a>`; else if (clave === '01-06') h = '<button type="button" data-cofres>👑 <b>Chegaron os Reis!</b> Abre os cofres</button>';
@@ -1763,12 +1772,17 @@ const NADAL = {
   function abreAg(q){ descobre(q); window.sonPorta && sonPorta(true); monta(); const g = EL.querySelector(q.sel); if (g){ g.classList.add('sae'); const de = (app(q.n).desc || '').trim(); fala(`${q.n}! ${de}${de && !/[.!?…]$/.test(de) ? '.' : ''} Toca outra vez para xogar.`, g, 6500); } }
   function tocaBelen(t){ const d = t.dataset;
     if (d.o !== undefined){ const i = +d.o; if (!leSet(K_OU).has(i)){ gSet(K_OU, i); window.sonPorta && sonPorta(true); monta(); } const n = leSet(K_OU).size; fala(n >= BELEN.OURO.length ? '💩 As doce cacas de ouro! Es unha lenda do váter.' : `💩 Caca de ouro! Levas ${n} de ${BELEN.OURO.length}.`, EL.querySelector(`[data-o="${i}"]`)); return; }
+    const bota = () => { t.classList.remove('bota'); void t.getBoundingClientRect(); t.classList.add('bota'); };
+    if (d.l !== undefined){ const i = +d.l; gSet(K_OV, i); window.sonPorta && sonPorta(true); const n = leSet(K_OV).size, f = BELEN.OV[i]; bota(); fala(n >= N_OV ? `🐑 ${f} E con esta, están todas! O pastor chora de alegría.` : `🐑 ${f} Levas ${n} de ${N_OV}.`, t, 6000); setTimeout(monta, 700); return; }
+    if (d.h){ gSet(K_CH, d.h); bota(); const fr = dixo(d.h); fala(fr, t, 8000, limpa(BELEN.CHISCOS[d.h])); return; }
+    if (d.v){ const i = d.v.indexOf(':'), est = d.v.slice(0,i), n = d.v.slice(i+1); bota(); if (est === 'chega'){ fala(['Xa chego, xa chego!','Queda moito para o portal? Isto pesa.','Non mires, que é sorpresa!'][Math.floor(Math.random()*3)], t); return; }
+      const v = BELEN.VISITAS[n]; fala(v[est], t, 7500, n === TURBO || atopados().has(n) ? n : null); return; }
     if (d.f){ t.classList.remove('bota'); void t.getBoundingClientRect(); t.classList.add('bota'); fala(dixo(d.f), t); return; }
     if (d.ir === 'cofres'){ coleccion(); return; } if (d.ir === 'negro'){ if (negroListo()) abreCousa(TURBO); else abreNegro(); return; }
     const q = cousas().find(c => (d.n && c.tipo === 'n' && c.n.replace(/"/g,'') === d.n) || (d.a && c.tipo === 'a' && c.k === +d.a) || (d.c && c.tipo === 'c' && c.k === +d.c)); if (!q) return; if (q.aberto) abreCousa(q.n); else abreAg(q); }
   // dedo gordo: se non se acerta de cheo, colle o agasallo ou figura máis próximos
-  function preto(x, y){ let m = null, md = 30; EL.querySelectorAll('.bl-ag,.bl-ou,.bl-po,[data-ir]').forEach(e => { const b = e.getBoundingClientRect(); if (!b.width) return; const dx = Math.max(b.left-x, 0, x-b.right), dy = Math.max(b.top-y, 0, y-b.bottom), q = Math.hypot(dx, dy); if (q < md && (q > 0 || b.width < 90)){ md = q; m = e; } }); return m; }
-  function xestos(){ const P = new Map(); let ini = null, moveu = 0, t0 = 0, vx = 0, vy = 0, ult = 0, duplo = 0; const c = sec, mw = () => sec.clientWidth/2, mh = () => sec.clientHeight/2, ui = e => e.target.closest('.bl-bot,.bl-abaixo,.bl-folla');
+  function preto(x, y, md = 30){ let m = null; EL.querySelectorAll('.bl-ag,.bl-ou,.bl-ov,.bl-po,[data-ir]').forEach(e => { const b = e.getBoundingClientRect(); if (!b.width) return; const dx = Math.max(b.left-x, 0, x-b.right), dy = Math.max(b.top-y, 0, y-b.bottom), q = Math.hypot(dx, dy); if (q < md && (q > 0 || b.width < 90)){ md = q; m = e; } }); return m; }
+  function xestos(){ const P = new Map(); let ini = null, moveu = 0, t0 = 0, vx = 0, vy = 0, ult = 0, duplo = 0; const c = sec, mw = () => sec.clientWidth/2, mh = () => sec.clientHeight/2, ui = e => e.target.closest('.bl-bot,.bl-abaixo,.bl-folla,.bl-fala a');
     const centro = () => { const v = [...P.values()]; return {x:v.reduce((a,q) => a+q.x,0)/v.length, y:v.reduce((a,q) => a+q.y,0)/v.length, d:v.length > 1 ? Math.hypot(v[0].x-v[1].x, v[0].y-v[1].y) : 0}; };
     c.addEventListener('pointerdown', e => { if (ui(e)) return; cancelAnimationFrame(voo); P.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (P.size === 1){ moveu = 0; t0 = performance.now(); } ini = centro(); vx = vy = 0; try { c.setPointerCapture(e.pointerId); } catch(_){} });
     c.addEventListener('pointermove', e => { if (!P.has(e.pointerId)) return; P.set(e.pointerId, {x:e.clientX, y:e.clientY}); const q = centro(), dx = q.x-ini.x, dy = q.y-ini.y; moveu += Math.abs(dx)+Math.abs(dy)+Math.abs(q.d-ini.d); if (moveu < 8) return; cala();
@@ -1776,7 +1790,7 @@ const NADAL = {
       else { BV.x -= dx/BV.s; BV.y -= dy/BV.s; const n = performance.now(), f = Math.max(8, n-ult); vx = vx*.6+dx/f*.4; vy = vy*.6+dy/f*.4; ult = n; }
       ini = q; move(); });
     const fin = e => { if (!P.delete(e.pointerId)) return; if (P.size){ ini = centro(); return; }
-      if (e.type === 'pointerup' && moveu < 8 && performance.now()-t0 < 600){ const el = document.elementFromPoint(e.clientX, e.clientY); let t = el && el.closest('.bl-t'); const p = (!t || t.classList.contains('bl-f')) && preto(e.clientX, e.clientY); if (p && (!t || BV.s < minS()*2.2)) t = p; const n = performance.now();
+      if (e.type === 'pointerup' && moveu < 8 && performance.now()-t0 < 600){ const el = document.elementFromPoint(e.clientX, e.clientY); let t = el && el.closest('.bl-t'); if (!t || t.classList.contains('bl-f')) t = preto(e.clientX, e.clientY, t ? 7 : 28) || t; const n = performance.now();
         if (t && EL.contains(t)){ duplo = 0; tocaBelen(t); } else { cala(); if (n-duplo < 340){ const z = BV.s/minS(); if (z > 2.6) vaiA(BV.x, BV.y, 1.05); else vaiA(BV.x+(e.clientX-mw())/BV.s, BV.y+(e.clientY-mh())/BV.s, z*2.4); duplo = 0; } else duplo = n; } return; }
       const roda = () => { if (P.size || Math.hypot(vx, vy) < .02) return; BV.x -= vx*16/BV.s; BV.y -= vy*16/BV.s; vx *= .94; vy *= .94; move(); voo = requestAnimationFrame(roda); }; if (performance.now()-ult < 60) roda(); };
     c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin);
@@ -1789,11 +1803,11 @@ const NADAL = {
     const cela = (c,i) => { const oc = !c.aberto && (c.tipo === 'n' || c.tipo === 'negro'); return oc ? `<button type="button" class="al non" data-i="${i}"><b>${c.tipo === 'negro' ? '🔒' : '?'}</b><i>${c.tipo === 'negro' ? 'Agasallo negro' : 'Buscar'}</i></button>` : `<a class="al ${c.aberto ? '' : 'nova'}" href="${app(c.n).url}" data-nome="${esc(app(c.n).nome)}" data-i="${i}" target="_blank" rel="noopener"><img src="${logo(c.n)}" alt=""><i>${esc(c.n)}</i></a>`; };
     const grupo = (t, d2, f) => { const L2 = C.map((c,i) => [c,i]).filter(([c]) => f(c)); return L2.length ? `<h3><span>${t}</span><span>${L2.filter(([c]) => c.aberto).length}/${L2.length}</span></h3>${d2 ? `<p>${d2}</p>` : ''}<div class="album">${L2.map(([c,i]) => cela(c,i)).join('')}</div>` : ''; };
     D3.innerHTML = `<div class="bl-cab"><b>A túa colección</b><button type="button" class="bl-x" aria-label="Pechar">×</button></div><div class="bl-corpo">${clave === '01-06' ? '<div id="cofres"></div>' : ''}
-      ${grupo('🌟 Agochados no Belén', 'Toca un «?» e lévote preto, cunha pista.', c => c.tipo === 'n' || c.tipo === 'negro')}${grupo('🎄 Ao pé da árbore', '', c => c.tipo === 'a')}${grupo('🏠 A casa do Advento', '', c => c.tipo === 'c')}
-      <h3><span>💩 Cacas de ouro</span><span>${ou}/${BELEN.OURO.length}</span></h3><p>${ou >= BELEN.OURO.length ? 'Atopáchelas todas. Que ollo!' : 'Son pequeniñas: achégate moito para velas.'}</p></div>`;
+      ${grupo('🎁 Os que van chegando', 'Cada visita trae un agasallo ao portal.', c => c.tipo === 'n' || c.tipo === 'negro')}${grupo('🎄 Ao pé da árbore, no bosque', '', c => c.tipo === 'a')}${grupo('🏠 O calendario do portal', '', c => c.tipo === 'c')}
+      <h3><span>🔍 Que buscar no Belén</span></h3><div class="bl-busca">${[['👀','Chiscos dos xogos',leSet(K_CH).size,Object.keys(BELEN.CHISCOS).length,'Cada xogo do calendario e da árbore ten alguén facendo das súas.'],['🐑','Ovellas perdidas',leSet(K_OV).size,N_OV,'O pastor xa non sabe onde mirar. Algunha andará polo ceo.'],['💩','Cacas de ouro',ou,BELEN.OURO.length,'Pequeniñas. Só se ven achegándose ben.']].map(([e,t,a,b,p]) => `<div><i>${e}</i><span><b>${t}</b><small>${a >= b ? 'Feito! Que ollo!' : p}</small><em><u style="width:${a/b*100}%"></u></em></span><strong>${a}/${b}</strong></div>`).join('')}</div></div>`;
     D3.querySelector('.bl-x').onclick = () => D3.close(); D3.onclick = e => { if (e.target === D3) D3.close(); };
     D3.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { const q = C[+b.dataset.i]; if (b.tagName === 'A'){ if (!q.aberto){ descobre(q); b.classList.remove('nova'); monta(); } return; }
-      D3.close(); const lado = q.tipo === 'n' ? (q.x > BELEN.W/2 ? -90 : 90) : 0; vaiA(q.x+lado, q.y-40, q.z, () => fala('🔍 '+q.pista, null, 7000)); }));
+      D3.close(); vaiA(q.x, q.y-40, q.z, () => fala('🔍 '+q.pista, null, 7000)); }));
     if (clave === '01-06') pintaReis(D3.querySelector('#cofres')); if (!D3.open) D3.showModal(); }
   // Papá Noel e Papá Noxo asoman de cando en vez
   setInterval(() => { if (!EL || document.hidden || EL.classList.contains('move') || EL.querySelector('.bl-ap.on') || Math.random() < .35) return; const L2 = [...EL.querySelectorAll('.bl-ap')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > 0 && b.left < innerWidth; }), e = L2[Math.floor(Math.random()*L2.length)]; if (!e) return; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 4200); }, 5000);
