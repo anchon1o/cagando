@@ -580,7 +580,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=6"></script><script src="/belen.js?v=61"></script>
+<script src="/belen-zonas.js?v=7"></script><script src="/belen.js?v=7"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1729,23 +1729,23 @@ const NADAL = {
   function cousas(){ const at = atopados(), ab = abertas(), on = k => { const q = ONDE[k] || [2900,2600]; return {x:q[0], y:q[1]}; };
     return [...noBelen().map(n => ({n, tipo:'n', aberto:at.has(n), pista:'Agarda no portal. Tócao e abre o agasallo!', ...on(n), sel:`[data-n="${n.replace(/"/g,'')}"]`, z:2.8})),
       ...(negroListo() ? [] : [{n:TURBO, tipo:'negro', aberto:false, pista:'O agasallo negro ten un cadeado.', ...on('negro'), sel:'[data-ir="negro"]', z:3}]),
-      ...arboreApps.map((n,k) => ({n, k, tipo:'a', aberto:at.has(n) || tocadoArb(k), ...on('a'+k), sel:`[data-a="${k}"]`, z:6})),
-      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:ab.has(k+1), ...on('c'+(k+1)), sel:`[data-c="${k+1}"]`, z:7}))]; }
+      ...arboreApps.map((n,k) => ({n, k, tipo:'a', aberto:at.has(n) || tocadoArb(k), ...on('a'+k), sel:`[data-a="${k}"]`, z:10})),
+      ...advento.map((n,k) => ({n, k:k+1, tipo:'c', aberto:ab.has(k+1), ...on('c'+(k+1)), sel:`[data-c="${k+1}"]`, z:11}))]; }
   const diaReis = () => { const f = segMadrid()/86400; return Math.max(1, Math.min(12, hoxeN + (hoxeN < 12 ? f*.96 : 0))); };
   const $b = q => sec.querySelector(q);
   let BV = null, EL = null, CV = null, CX = null, CM = null, NOS = [], pend = 0, tCom = 0, voo = 0;   // vista, <svg>, vista xa debuxada, nodos
   const MARXE = 1.3, minS = () => Math.max(innerWidth/BELEN.W, sec.clientHeight/BELEN.H), maxS = () => Math.max(2.4, minS()*12);
   function limita(){ const w = sec.clientWidth, h = sec.clientHeight; BV.s = Math.max(minS(), Math.min(maxS(), BV.s)); BV.x = Math.max(w/2/BV.s, Math.min(BELEN.W-w/2/BV.s, BV.x)); BV.y = Math.max(h/2/BV.s, Math.min(BELEN.H-h/2/BV.s, BV.y)); }
   // ----- a paisaxe vai en mosaicos, coma un mapa: nun canvas do tamaño da pantalla só se pintan os que se ven -----
-  const PASO = 512, ESC = [0,.75,1.5,3,6], BANDA = [12,27], T0 = new Image(), TES = new Map(), RUTA = `/belen/${BELEN_Z.ver}/`; let nT = 0;
+  const PASO = 512, ESC = [0,.75,1.5,3,6], fora4 = (i,j) => j < 12 || j > 31 || (j > 27 && (i < 28 || i > 39)), T0 = new Image(), TES = new Map(), RUTA = `/belen/${BELEN_Z.ver}/`; let nT = 0;
   T0.onload = () => EL && pinta(); T0.src = RUTA + '0.webp';
   const tesela = (z,i,j,pide) => { const k = z+'_'+i+'_'+j; let t = TES.get(k); if (!t && pide){ t = {im:new Image(), ok:false}; TES.set(k, t); t.im.src = RUTA+k+'.webp'; (t.im.decode ? t.im.decode() : new Promise((a,b) => { t.im.onload = a; t.im.onerror = b; })).then(() => { t.ok = true; if (!pend) pend = requestAnimationFrame(() => { pend = 0; pinta(); }); }).catch(() => { TES.delete(k); }); } if (t) t.u = ++nT; return t && t.ok ? t.im : null; };
   function pinta(pide = true, axiña){ if (!CV) return; const w = sec.clientWidth, h = sec.clientHeight, D = Math.min(devicePixelRatio || 1, 2.5), cw = Math.round(w*D), ch = Math.round(h*D); if (CV.width !== cw || CV.height !== ch){ CV.width = cw; CV.height = ch; }
     const e = BV.s*D, x0 = BV.x-w/2/BV.s, y0 = BV.y-h/2/BV.s, x1 = x0+w/BV.s, y1 = y0+h/BV.s, px = v => Math.round((v-x0)*e), py = v => Math.round((v-y0)*e); CX.imageSmoothingQuality = axiña ? 'low' : 'high';
     let z = 1; while (z < 4 && ESC[z] < e*.78) z++;
     const FONDO = () => { if (T0.complete && T0.naturalWidth) CX.drawImage(T0, px(0), py(0), px(BELEN.W)-px(0), py(BELEN.H)-py(0)); };
-    const capa = (q, pedir) => { let falta = false; const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && (j < BANDA[0] || j > BANDA[1])){ falta = true; continue; } const im = tesela(q,i,j,pedir); if (!im){ falta = true; continue; } const a = px(i*m), b = py(j*m); CX.drawImage(im, a, b, px(i*m+im.naturalWidth/ESC[q])-a, py(j*m+im.naturalHeight/ESC[q])-b); } return falta; };
-    const cheas = q => { const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && (j < BANDA[0] || j > BANDA[1])) return false; const t = TES.get(q+'_'+i+'_'+j); if (!t || !t.ok) return false; } return true; };
+    const capa = (q, pedir) => { let falta = false; const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && fora4(i,j)){ falta = true; continue; } const im = tesela(q,i,j,pedir); if (!im){ falta = true; continue; } const a = px(i*m), b = py(j*m); CX.drawImage(im, a, b, px(i*m+im.naturalWidth/ESC[q])-a, py(j*m+im.naturalHeight/ESC[q])-b); } return falta; };
+    const cheas = q => { const m = PASO/ESC[q]; for (let j = Math.max(0, Math.floor(y0/m)); j*m < Math.min(y1, BELEN.H); j++) for (let i = Math.max(0, Math.floor(x0/m)); i*m < Math.min(x1, BELEN.W); i++){ if (q === 4 && fora4(i,j)) return false; const t = TES.get(q+'_'+i+'_'+j); if (!t || !t.ok) return false; } return true; };
     if (!cheas(z)) FONDO(); if (!cheas(z)) for (let q = 1; q < z; q++) capa(q, pide && z === 4 && q === 3 && (y0 < 1024 || y1 > 2389)); capa(z, pide);
     if (TES.size > 100) [...TES].sort((a,b) => a[1].u-b[1].u).slice(0, TES.size-80).forEach(([k]) => TES.delete(k)); }
   // o vivo (figuras que cambian) vai nun <svg> por riba: móvese cun transform e redebúxase ao parar
@@ -1826,7 +1826,7 @@ const NADAL = {
     const cela = (c,i) => { const oc = !c.aberto && (c.tipo === 'n' || c.tipo === 'negro'); return oc ? `<button type="button" class="al non" data-i="${i}"><b>${c.tipo === 'negro' ? '🔒' : '?'}</b><i>${c.tipo === 'negro' ? 'Agasallo negro' : 'Buscar'}</i></button>` : `<a class="al ${c.aberto ? '' : 'nova'}" href="${app(c.n).url}" data-nome="${esc(app(c.n).nome)}" data-i="${i}" target="_blank" rel="noopener"><img src="${logo(c.n)}" alt=""><i>${esc(c.n)}</i></a>`; };
     const grupo = (t, d2, f) => { const L2 = C.map((c,i) => [c,i]).filter(([c]) => f(c)); return L2.length ? `<h3><span>${t}</span><span>${L2.filter(([c]) => c.aberto).length}/${L2.length}</span></h3>${d2 ? `<p>${d2}</p>` : ''}<div class="album">${L2.map(([c,i]) => cela(c,i)).join('')}</div>` : ''; };
     D3.innerHTML = `<div class="bl-cab"><b>A túa colección</b><button type="button" class="bl-x" aria-label="Pechar">×</button></div><div class="bl-corpo">${clave === '01-06' ? '<div id="cofres"></div>' : ''}
-      ${grupo('🎁 Os que van chegando', 'Tócaos no portal: abren o agasallo e marchan vivir ao Belén.', c => c.tipo === 'n' || c.tipo === 'negro')}${grupo('🎄 Ao pé da árbore, no bosque', '', c => c.tipo === 'a')}${grupo('🏠 A casa do Advento', '', c => c.tipo === 'c')}
+      ${grupo('🎁 Os que van chegando', 'Tócaos no portal: abren o agasallo e marchan vivir ao Belén.', c => c.tipo === 'n' || c.tipo === 'negro')}${grupo('🎄 Ao pé da árbore', 'No fondo do portal. Achégate ben!', c => c.tipo === 'a')}${grupo('🏠 A casa do Advento', 'Tamén no fondo do portal, ao outro lado da fiestra.', c => c.tipo === 'c')}
       <h3><span>🔍 Que buscar no Belén</span></h3><div class="bl-busca">${[['👀','Chiscos dos xogos',leSet(K_CH).size,Object.keys(BELEN.CHISCOS).length,'Cada xogo do calendario e da árbore ten alguén facendo das súas.'],['🐑','Ovellas perdidas',leSet(K_OV).size,N_OV,'O pastor xa non sabe onde mirar. Algunha andará polo ceo.'],['💩','Cacas de ouro',ou,BELEN.OURO.length,'Pequeniñas. Só se ven achegándose ben.']].map(([e,t,a,b,p]) => `<div><i>${e}</i><span><b>${t}</b><small>${a >= b ? 'Feito! Que ollo!' : p}</small><em><u style="width:${a/b*100}%"></u></em></span><strong>${a}/${b}</strong></div>`).join('')}</div></div>`;
     D3.querySelector('.bl-x').onclick = () => D3.close(); D3.onclick = e => { if (e.target === D3) D3.close(); };
     D3.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { const q = C[+b.dataset.i]; if (b.tagName === 'A'){ if (!q.aberto){ descobre(q); b.classList.remove('nova'); monta(); } return; }
