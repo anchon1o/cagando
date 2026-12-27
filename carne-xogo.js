@@ -8,7 +8,11 @@ if (window.__carne || window.top !== window) return; window.__carne = 1;
 var SB = 'https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_TV9NN3ZpxWjBNnOTqs9-lw_jgS5EZff', CASA = 'https://cagar.vercel.app';
 var APP = location.hostname.replace(/\.vercel\.app$/, '');
 // onde garda cada xogo o nome de quen xoga: [clave, letras como moito, 1 se vai en JSON]
-var NOMES = {'50cuentos':['contosNetName',14],acaramelados:['chis-name',16],badaladas:['bad_alcume',20,1],baralla:['mus-nome',18],moitobarullo:['barullo-name',16],chamuscon:['cham-name',16],concellosgz:['concellos:alias',20],converxencia:['cvx-alias',16],cubiletes:['cub-nome',16,2],divisionimposible:['dimp-nome',20,1],enbolas:['bol_who',16],especula:['pisito_alias',20,1],ferralla:['ferralla-alcume',16],futbolas:['futbolas_name',16],invasons:['zombinotas_name',20,1],laberintoff:['lbf_name',16],marcotrafico:['mt_alias',16],operatime:['opt_name',16],penaltito:['pt-name',16,1],comepipas:['pipas:name',16,1],queixo:['queixo-name',16,1],redflagsblackbombs:['rf_nome',16],satbchoir:['satb_name',16],tazos:['taz-nome',16],toupafc:['toupafc-nome',16],turbozorra:['tz-nome',12],xadrezcoalicions:['xc-nome',16],xaqueameta:['xaq_nome',16]};
+var NOMES = {'50cuentos':['contosNetName',14],acaramelados:['chis-name',16],badaladas:['bad_alcume',20,1],baralla:['mus-nome',18],moitobarullo:['barullo-name',16],chamuscon:['cham-name',16],concellosgz:['concellos:alias',20],converxencia:['cvx-alias',16],cubiletes:['cub-nome',16,2],divisionimposible:['dimp-nome',20,1],enbolas:['bol_who',16],especula:['pisito_alias',20,1],ferralla:['ferralla-alcume',16],futbolas:['futbolas_name',16],invasons:['zombinotas_name',20,1],laberintoff:['lbf_name',16],marcotrafico:['mt_alias',16],operatime:['opt_name',16],penaltito:['pt-name',16,1],comepipas:['pipas:name',16,1],queixo:['queixo-name',16,1],redflagsblackbombs:['rf_nome',16],satbchoir:['satb_name',16],tazos:['taz-nome',16],toupafc:['toupafc-nome',16],turbozorra:['tz-nome',12],xadrezcoalicions:['xc-nome',16],xaqueameta:['xaq_nome',16],inboccalupo:['aescena-tosca-v1',24,3]};
+// anacos dun gardado que non viaxan (o PIN da nube propia do xogo)
+var SEN = {inboccalupo:['aescena-tosca-v1','cloud']};
+// apps que xa gardan na súa nube cunha clave: no carné só viaxa a clave. A app define window.CARNE_LIBRO = {listo:promesa, le:()=>clave, abre:async clave=>ok, crea:async ()=>ok}
+var LIBRO = {folladnd:1};
 // claves que non viaxan: sesións, salas en liña abertas e cousas propias do móbil
 var FORA = /^(cag-|sb-|supabase|lswt-|firebase|_vercel)|-?(sala|room|token)$|satb_online|barullo-(id|dev)|mus-servidor|mt_mp$|cham-last/i;
 var TX = {
@@ -24,7 +28,9 @@ var rpc = function(f, a, viva){ return fetch(SB+f, {method:'POST', keepalive:!!v
 var hex = function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); };
 
 // ---------- a partida: todo o localStorage do xogo ----------
-var foto = function(){ var o = {}, k, i, K = []; for (i = 0; i < LS.length; i++) { k = LS.key(i); if (!FORA.test(k)) K.push(k); } K.sort().forEach(function(k){ o[k] = LS.getItem(k); }); return JSON.stringify(o); };
+var ANTES = []; try { ANTES = JSON.parse(LS.getItem('cag-antes')) || []; } catch(e){}
+var limpo = function(k, v){ var q = SEN[APP]; if (!q || q[0] !== k) return v; try { var o = JSON.parse(v); delete o[q[1]]; return JSON.stringify(o); } catch(e){ return v; } };
+var foto = function(){ if (LIBRO[APP]) return JSON.stringify({libro:window.CARNE_LIBRO ? CARNE_LIBRO.le() : '', antes:ANTES}); var o = {}, k, i, K = []; for (i = 0; i < LS.length; i++) { k = LS.key(i); if (!FORA.test(k)) K.push(k); } K.sort().forEach(function(k){ o[k] = limpo(k, LS.getItem(k)); }); return JSON.stringify(o); };
 var suma = function(s){ var h = 5381, i = s.length; while (i) h = (h*33) ^ s.charCodeAt(--i); return (h>>>0).toString(36)+'.'+s.length; };
 var pase = get('cag-pase'), eu = null; try { eu = JSON.parse(get('cag-quen')); } catch(e){}
 var est = {v:+get('cag-v')||0, h:get('cag-h')||'', ocupado:false, parado:false, aviso:''};
@@ -34,24 +40,31 @@ function aplica(datos, v){ // cambia a partida deste móbil pola do carné e vol
   for (i = 0; i < LS.length; i++) { k = LS.key(i); if (!FORA.test(k)) K.push(k); }
   K.forEach(function(k){ if (!(k in o)) LS.removeItem(k); });
   for (k in o) if (!FORA.test(k)) LS.setItem(k, o[k]);
+  ponNome(false);
   anota(v, suma(foto()));
   recarga();
 }
 function recarga(){ est.parado = true; try { Storage.prototype.setItem = Storage.prototype.removeItem = function(){}; } catch(e){} location.reload(); }
 function garda(viva){
   if (!pase || est.parado || est.ocupado || !eu) return Promise.resolve();
+  if (LIBRO[APP] && !(window.CARNE_LIBRO && CARNE_LIBRO.le())) return Promise.resolve();
   var s = foto(), h = suma(s); if (h === est.h) return Promise.resolve();
-  est.ocupado = true;
+  est.ocupado = true; set('cag-pend', h); // ata que o servidor confirme
   return rpc('cag_pase_garda', {p_pase:pase, p_app:APP, p_v:est.v, p_datos:s}, viva && s.length < 60000).then(function(r){
-    est.ocupado = false; if (r.ok) { anota(r.v, h); est.aviso = ''; } else if (r.erro === 'pase') sae(true); else if (r.erro === 'choque') est.choque = true; else if (r.erro === 'grande') { est.aviso = 'gr'; est.h = h; }
+    est.ocupado = false; if (r.ok) { anota(r.v, h); est.aviso = ''; if (get('cag-pend') === h) del('cag-pend'); } else if (r.erro === 'pase') sae(true); else if (r.erro === 'choque') est.choque = true; else if (r.erro === 'grande') { est.aviso = 'gr'; est.h = h; del('cag-pend'); }
   }, function(){ est.ocupado = false; est.aviso = 'nc'; });
 }
-function ponNome(forza){ var n = NOMES[APP]; if (!n || !eu) return false; if (!forza && get(n[0])) return false; var v = eu.usuario.slice(0, n[1]); if (n[2] === 2) { var a = get(n[0]); v = a && a[0] !== '"' ? v : JSON.stringify(v); } else if (n[2]) v = JSON.stringify(v); set(n[0], v); return true; }
+function ponNome(forza){ var n = NOMES[APP]; if (!n || !eu) return false; if (n[2] === 3) { try { var q = JSON.parse(get(n[0])) || {}, c = q.cloud || {}; if (c.name && (c.pin || !forza)) return false; q.cloud = {name:eu.usuario.slice(0, n[1]), pin:c.pin || ''}; return set(n[0], JSON.stringify(q)); } catch(e){ return false; } }
+  if (!forza && get(n[0])) return false; var v = eu.usuario.slice(0, n[1]); if (n[2] === 2) { var a = get(n[0]); v = a && a[0] !== '"' ? v : JSON.stringify(v); } else if (n[2]) v = JSON.stringify(v); set(n[0], v); return true; }
 function le(novo){ // ao arrancar, e ao entrar por primeira vez
   return rpc('cag_pase_le', {p_pase:pase, p_app:APP, p_v:novo ? -1 : est.v}).then(function(r){
     if (r.erro) { sae(true); return; }
     eu = {usuario:r.usuario, num:r.num}; set('cag-quen', JSON.stringify(eu)); pinta();
-    var meu = foto(), sucio = suma(meu) !== est.h;
+    if (LIBRO[APP]) return libro(r, novo);
+    // se o último gardado chegou pero non vimos a resposta (páxina pechada), é noso: non hai dúas partidas
+    var pend = get('cag-pend'); if (pend && r.datos && suma(r.datos) === pend) { del('cag-pend'); anota(r.v, pend); pend = null; }
+    // só hai algo que perder se quedou un gardado sen confirmar ou se xa se xogou desde que se abriu a páxina
+    var meu = foto(), sucio = !!pend || tocado && suma(meu) !== est.h;
     if (r.datos && r.v !== est.v || novo && r.datos) {
       if (r.datos === meu) { anota(r.v, suma(meu)); return; }
       var pouco = novo ? meu.length < 420 : !sucio;
@@ -62,7 +75,21 @@ function le(novo){ // ao arrancar, e ao entrar por primeira vez
     ponNome(false); return garda();
   });
 }
-function sae(so){ if (!so) rpc('cag_pase_fin', {p_pase:pase}, true).catch(function(){}); pase = null; eu = null; ['cag-pase','cag-quen','cag-v','cag-h'].forEach(del); est.v = 0; est.h = ''; pecha(); pinta(); }
+// libros con clave: nunca se escolle entre dous, xúntanse no do carné e as claves vellas quedan apuntadas
+function libro(r, novo){
+  if (!window.CARNE_LIBRO) return;
+  return Promise.resolve(CARNE_LIBRO.listo).then(function(){
+    var d = {}, meu = CARNE_LIBRO.le(), sucio = suma(foto()) !== est.h; try { d = JSON.parse(r.datos) || {}; } catch(e){}
+    ANTES = (d.antes || []).concat(ANTES).filter(function(x, i, a){ return x && a.indexOf(x) === i; });
+    var nota = function(k){ if (k && ANTES.indexOf(k) < 0) ANTES.push(k); set('cag-antes', JSON.stringify(ANTES)); };
+    var fin = function(){ est.v = r.v; set('cag-v', r.v); return garda().then(function(){ if (novo) abre(); }); };
+    if (d.libro && d.libro !== meu && (novo || !sucio || r.v !== est.v || !meu)) { nota(meu); est.ocupado = true; return CARNE_LIBRO.abre(d.libro).then(function(ok){ est.ocupado = false; if (ok) return fin(); est.aviso = 'nc'; }, function(){ est.ocupado = false; est.aviso = 'nc'; }); }
+    if (d.libro !== meu) nota(d.libro);
+    if (!meu) return CARNE_LIBRO.crea().then(function(ok){ if (ok) return fin(); est.aviso = 'nc'; });
+    return fin();
+  });
+}
+function sae(so){ if (!so) rpc('cag_pase_fin', {p_pase:pase}, true).catch(function(){}); pase = null; eu = null; ['cag-pase','cag-quen','cag-v','cag-h','cag-antes','cag-pend'].forEach(del); ANTES = []; est.v = 0; est.h = ''; pecha(); pinta(); }
 
 // ---------- entrar ----------
 function entra(){
@@ -75,7 +102,7 @@ function entra(){
 function volta(){
   var q = new URLSearchParams(location.hash.slice(1)), c = q.get('cag_codigo'), g = null; if (!c) return false;
   try { g = JSON.parse(get('cag-ida')); } catch(e){} del('cag-ida');
-  history.replaceState(null, '', location.pathname+location.search);
+  window.history.replaceState(null, '', location.pathname+location.search);
   if (!g || g.s !== q.get('cag_estado') || Date.now()-g.t > 36e5) return false;
   rpc('cag_pase_novo', {p_codigo:c, p_app:APP, p_verificador:g.v}).then(function(r){ if (!r.ok) throw new Error(r.erro); pase = r.pase; set('cag-pase', pase); return le(true); }).catch(function(){ if (!pase) abre('er'); });
   return true;

@@ -62,3 +62,5 @@ end $$;
 -- permisos: SÓ destas funcións novas
 revoke execute on function public.cag_destino(uuid,text), public.cag_correo(text,text), public.cag_de_app(uuid,text), public.cag_vincular(uuid,text,uuid), public.cag_perfil_app(uuid,text,text), public.cag_limite(text,text,int,int) from public, anon, authenticated;
 grant execute on function public.cag_destino(uuid,text), public.cag_correo(text,text), public.cag_de_app(uuid,text), public.cag_vincular(uuid,text,uuid), public.cag_perfil_app(uuid,text,text), public.cag_limite(text,text,int,int) to service_role;
+
+-- 28/12: cag_perfil_app crea tamén o perfil de Xōgun (sen permisos de administración) para quen entra por primeira vez
