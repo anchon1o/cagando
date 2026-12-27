@@ -150,6 +150,7 @@ dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none}
 }
 @media (hover:hover){ .caixon:hover{transform:translateY(2px)} .exp>a:hover .nm,.post a:hover b{text-decoration:underline; text-underline-offset:2px} }
 @media (prefers-reduced-motion:reduce){ .tk{animation:none} .caixon{transition:none} }
+.carne-tira{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:9px 12px;background:#FFFDF6;border-radius:4px;color:inherit;text-decoration:none}.carne-tira span{flex:none;width:74px;line-height:0;transform:rotate(-3deg)}.carne-tira img,.carne-tira svg{width:100%;height:auto;border-radius:4px;box-shadow:0 1px 4px #0005}.carne-tira b{font-size:18px;line-height:1.15}.carne-tira small{display:block;font-size:14px;font-weight:500;opacity:.75;margin-top:2px}
 </style>
 </head>
 <body>
@@ -172,6 +173,7 @@ dialog{border:0; padding:0; color:var(--tinta); max-width:none; max-height:none}
   </div></div>
 <div class="marco">
   <main id="vista"><p class="nada">Abrindo a oficina…</p></main>
+<script src="/carne-mini.js?v=1"></script>
   <p class="firma">by ancho</p>
 </div>
 <dialog id="dlg" aria-label="Información"></dialog>
@@ -272,7 +274,8 @@ function portada(){
   const nv = APPS.filter(a => a.novo && a.novo <= hoxe()).sort((a, b) => b.novo.localeCompare(a.novo)).slice(0, 10);
   const pop = Object.keys(CLICS).length ? APPS.filter(a => CLICS[a.nome]).sort(popular).slice(0, 10) : [];
   const val = APPS.filter(a => peso(a) >= 3.5).sort(mellor).slice(0, 10);
-  vista.innerHTML = `<nav class="arquivador" aria-label="Departamentos">${DEPARTAMENTOS.map(x => `<button class="caixon" type="button" data-dep="${x.id}"><span class="etiqueta"><b>${x.nome}</b><span>${x.claro}</span></span><i class="tirador" aria-hidden="true"></i></button>`).join('')}</nav>
+  const CM = carneMini();
+  vista.innerHTML = `<a class="carne-tira" href="/conta.html"><span>${CM.html}</span><b>${CM.ten ? 'O teu carné' : 'Fai o teu carné'}<small>${CM.ten ? CM.usuario+(CM.num ? ', n.º '+String(CM.num).padStart(3,'0') : '') : 'Só fai falta un nome'}</small></b></a><nav class="arquivador" aria-label="Departamentos">${DEPARTAMENTOS.map(x => `<button class="caixon" type="button" data-dep="${x.id}"><span class="etiqueta"><b>${x.nome}</b><span>${x.claro}</span></span><i class="tirador" aria-hidden="true"></i></button>`).join('')}</nav>
     ${tira('Na túa mesa', mesa().map(n => porId[n]))}
     ${tira('Retos de hoxe', [...d].sort((a, b) => feito(a) - feito(b) || popular(a, b)), `${nd} de ${d.length} feitos`)}
     ${tira('Últimas altas', nv)}
