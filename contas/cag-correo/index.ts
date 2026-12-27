@@ -5,7 +5,7 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const r = (c: unknown, s = 200) => new Response(JSON.stringify(c), { status: s, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const URL_ = Deno.env.get('SUPABASE_URL')!, op = { auth: { persistSession: false, autoRefreshToken: false } };
 const admin = createClient(URL_, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, op);
-const DE = 'cagandoapps@gmail.com';
+const DE = 'cagandoapps@gmail.com', IMX = 'https://cagar.vercel.app/correo/';
 const espera = (ms: number) => new Promise((f) => setTimeout(f, ms));
 // deno-lint-ignore no-explicit-any
 async function bd(f: () => PromiseLike<{ data: any; error: any }>) {
@@ -25,7 +25,11 @@ async function envia(a: string, para: string, l: string, usuario: string, c: str
   if (!clave) throw new Error('falta CAGANDO_CORREO');
   const m = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: DE, pass: clave }, connectionTimeout: 12000 });
   await m.sendMail({ from: { name: 'C.A.G.A.N.D.O.', address: DE }, to: a, subject: `${c} · ${t}`, text: `${p1} ${usuario}, ${p2}\n\n${c}\n\n${p3}\n\nC.A.G.A.N.D.O.\nhttps://cagar.vercel.app`,
-    html: `<div style="max-width:440px;margin:auto;font-family:Arial,sans-serif;color:#17231d;background:#d5ddd1"><div style="background:#1f4238;color:#fff;padding:16px 20px;border-bottom:4px solid #f5d23a;font-weight:bold;font-size:20px">C.A.G.A.N.D.O.</div><div style="padding:20px;font-size:16px;line-height:1.45">${p1} <b>${usuario}</b>, ${p2}<div style="background:#fffdf6;font-size:34px;font-weight:bold;letter-spacing:6px;text-align:center;padding:16px;margin:16px 0">${c}</div><span style="font-size:14px">${p3}</span></div></div>` });
+    html: `<div style="background:#d3ddd2;padding:20px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;border-collapse:collapse;font-family:'Bricolage Grotesque','Trebuchet MS',Arial,sans-serif;color:#141a17">
+<tr><td style="background:#1e4238;border-bottom:5px solid #f5d23a;padding:12px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:12px"><img src="${IMX}logo.png" width="64" height="64" alt="" style="display:block"></td><td style="color:#ffffff;font-size:27px;line-height:1;font-weight:bold;letter-spacing:-.5px">C.A.G.A.N.D.O.<div style="font-size:13px;line-height:1.25;font-weight:normal;letter-spacing:0;color:#d5e3da;padding-top:5px">Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas</div></td></tr></table></td></tr>
+<tr><td style="background:#fffdf6;padding:22px 20px 8px;font-size:17px;line-height:1.4"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font-size:17px;line-height:1.4;vertical-align:middle">${p1} <b>${usuario}</b>, ${p2}</td><td width="136" align="right" style="padding-left:10px"><img src="${IMX}selo.png" width="136" height="136" alt="" style="display:block"></td></tr></table></td></tr>
+<tr><td style="background:#fffdf6;padding:10px 20px 22px"><div style="background:#f5d23a;border:3px solid #141a17;border-radius:6px;font-size:40px;line-height:1;font-weight:bold;letter-spacing:9px;text-align:center;padding:20px 0 20px 9px">${c}</div><div style="font-size:15px;line-height:1.4;color:#55605a;padding-top:16px">${p3}</div></td></tr>
+<tr><td style="background:#ebcf93;border-top:2px dashed #b38f45;padding:12px 20px;font-size:14px;font-weight:bold"><a href="https://cagar.vercel.app" style="color:#141a17">cagar.vercel.app</a></td></tr></table></div>` });
 }
 
 Deno.serve(async (req) => {

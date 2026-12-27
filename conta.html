@@ -57,7 +57,7 @@ const Q=new URLSearchParams(location.search), M=document.getElementById('m'), es
 if(Q.get('cagando')==='1')ls('cag-proba','1');
 let L=T[ls('cag-lang')]?ls('cag-lang'):'gl', EU=null, APP=null, vista=null, FIG=location.hash==='#figura';
 const t=(k,o={})=>T[L][k].replace(/\{(\w)\}/g,(_,c)=>o[c]), te=c=>T[L].e[c]||T[L].e.rede, tenEu=e=>{EU=e;if(e&&e.usuario)ls('cag-eu',JSON.stringify({u:e.usuario,f:!!e.figura,n:e.num}))};
-const CORREO_ON=Q.get('correo')==='proba'; // pasar a true cando a función cag-correo estea lista
+const CORREO_ON=true;
 const correo=async(b,s)=>{const k=s?await token():null;if(s&&!k)return {erro:'rede'};const {j}=await post(SB+'/functions/v1/cag-correo',{...b,lingua:L},k||undefined);return j&&(j.ok||T[L].e[j.erro])?j:{erro:'rede'}};
 const conta=b=>post(SB+'/functions/v1/cag-conta',b).then(x=>x.j||{erro:'rede'}), hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''), azar=()=>hex(crypto.getRandomValues(new Uint8Array(24)));
 const avatar=(n,tag='span')=>`<${tag} class="av" style="background-position:${n%7/6*100}% ${Math.floor(n/7)/8*100}%"></${tag}>`;
