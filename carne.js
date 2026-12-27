@@ -31,7 +31,7 @@ async function fronte(E,t){
   return c}
 
 // logros: cada familia ocupa sempre un só oco e vai subindo de nivel
-const FAM=[['xogos',[5,10,25,50,75],'r','#2B4C8C',-6],['dias',[3,7,30,100,365],'h','#3A3A39',5],['convidados',[1,3,10,25],'o',R,-10]];
+const FAM=[['xogos',[5,10,25,50,75],'r','#2B4C8C',-6],['dias',[3,7,30,100,365],'h','#3A3A39',5],['convidados',[1,3,10,25],'o',R,-10],['retos',[5,25,100,300,1000],'h','#2B4C8C',-4],['primeiros',[1,3,10,30,100],'o','#8A4B12',8]],OCO=[0,1,2,4,5];
 const nivel=(v,N)=>N.filter(n=>v>=n).pop()||0,segue=(v,N)=>N.find(n=>v<n);
 const nadal=E=>{const [d,m,a]=(E.alta||'').split('/').map(Number);return a===2026&&m===12||a===2027&&m===1&&d<7?2026:0};
 function cuno(forma,cor,l1,l2,xiro,X,Y,sem){
@@ -48,8 +48,8 @@ async function reverso(E,t){
   const c=lenzo(),x=c.getContext('2d'),[b,QR]=await Promise.all([fixa('/tarxeta/reverso.webp?v=1'),script('/tarxeta/qr.js?v=1','qrcode'),letras()]);x.drawImage(b,0,0,W,H);
   pon(x,t('log'),60,108,66,800,T);
   const pos=i=>[60+165+(i%3)*345,150+160+(i/3|0)*325],oco=(i,s1,s2)=>{const [X,Y]=pos(i);x.strokeStyle='#1b1b1a44';x.lineWidth=6;x.setLineDash([16,18]);x.beginPath();x.arc(X,Y,132,0,7);x.stroke();x.setLineDash([]);if(s1){pon(x,s1,X,Y+4,60,800,'#1b1b1a88','center',200);pon(x,s2,X,Y+50,33,600,'#1b1b1a99','center',210)}};
-  FAM.forEach(([k,N,f,cor,g],i)=>{const v=E[k]||0,n=nivel(v,N);if(n){const [X,Y]=pos(i);x.globalCompositeOperation='multiply';x.drawImage(...cuno(f,cor,String(n),t(k+(n===1?'1':'')),g,X,Y,i+n));x.globalCompositeOperation='source-over'}else oco(i,String(N[0]),t(k+(N[0]===1?'1':'')))});
-  if(nadal(E)){const [X,Y]=pos(3);x.globalCompositeOperation='multiply';x.drawImage(...cuno('d','#2A6A4B','2026',t('nadal'),6,X,Y,9));x.globalCompositeOperation='source-over'}else oco(3);oco(4);oco(5);
+  FAM.forEach(([k,N,f,cor,g],q)=>{const i=OCO[q];const v=E[k]||0,n=nivel(v,N);if(n){const [X,Y]=pos(i);x.globalCompositeOperation='multiply';x.drawImage(...cuno(f,cor,String(n),t(k+(n===1?'1':'')),g,X,Y,i+n));x.globalCompositeOperation='source-over'}else oco(i,String(N[0]),t(k+(N[0]===1?'1':'')))});
+  if(nadal(E)){const [X,Y]=pos(3);x.globalCompositeOperation='multiply';x.drawImage(...cuno('d','#2A6A4B','2026',t('nadal'),6,X,Y,9));x.globalCompositeOperation='source-over'}else oco(3);
   // QR para convidar
   const q=QR(0,'M');q.addData('https://cagar.vercel.app/conta.html?de='+E.usuario);q.make();const n=q.getModuleCount(),QX=1176,QW=384,u=Math.floor((QW-48)/n),of=(QW-u*n)/2;x.fillStyle=P;x.beginPath();x.roundRect(QX,54,QW,QW,21);x.fill();x.fillStyle='#141A17';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(QX+of+j*u,54+of+i*u,u,u);
   t('qrt').split('\n').forEach((l,i)=>pon(x,l,QX+QW/2,498+i*48,41,600,T,'center',QW+20));
