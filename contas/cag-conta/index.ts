@@ -56,6 +56,19 @@ Deno.serve(async (req) => {
       await espera(1200);
       return r({ ok: true, access_token: v.data.session.access_token, refresh_token: v.data.session.refresh_token });
     }
+    // pór ou cambiar o contrasinal propio, coa sesión aberta
+    if (b.accion === 'contrasinal') {
+      const p = String(b.contrasinal || '');
+      if (p.length < 8 || p.length > 72) return r({ erro: 'curto' });
+      const g = await admin.auth.getUser((req.headers.get('authorization') || '').replace(/^Bearer /i, ''));
+      if (g.error || !g.data.user) return r({ erro: 'sesion' });
+      const u = g.data.user;
+      if (!await bd(() => admin.from('cag_contas').select('id').eq('id', u.id).maybeSingle())) return r({ erro: 'sesion' });
+      if (!await rpc('cag_limite', { p_tipo: 'contrasinal', p_quen: u.id, p_max: 10, p_min: 60 })) return r({ erro: 'moitos' });
+      const { error } = await admin.auth.admin.updateUserById(u.id, { password: p });
+      if (error) throw error;
+      return r({ ok: true, ...(await sesion(u.email!)) });
+    }
     if (b.accion === 'recuperar') {
       const u = String(b.usuario || '').trim().toLowerCase(), p = String(b.contrasinal || '');
       if (p.length < 8 || p.length > 72) return r({ erro: 'curto' });
