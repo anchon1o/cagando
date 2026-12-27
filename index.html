@@ -1790,7 +1790,7 @@ const NADAL = {
   const inHoxe = () => IN_D.indexOf(clave);
   function inItem(){ const i = inHoxe(); if (i < 0) return []; const [x,y] = IN_P[i], s = BELEN.sc(y)*.78, n = v => v.toFixed(1); return [{z:y+.2, x, y, r:230*s, mi:0, c:`<g class="bl-t bl-in" data-in="${i}" role="button" tabindex="0" aria-label="Alguén de amarelo"><image href="/nadal-pezas/in${i}.webp" x="${n(x-105*s)}" y="${n(y-236*s)}" width="${n(210*s)}" height="${n(250*s)}" pointer-events="none"/><rect x="${n(x-42*s)}" y="${n(y-185*s)}" width="${n(84*s)}" height="${n(190*s)}" fill="#000" fill-opacity="0"/></g>`}]; }
   // ----- as figuras da xente: cadaquén a súa, feita en conta.html#figura e pousada aquí -----
-  const FIG_ABERTO = false;   // true: vena todos. Mentres, só quen abra a web con ?cagando=1
+  const FIG_ABERTO = true;   // true: vena todos. Mentres, só quen abra a web con ?cagando=1
   let FG = null, POU = null; const lsg = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(_){ return null; } };
   try { if (/[?&]cagando=1/.test(location.search)) localStorage.setItem('cag-proba', '1'); } catch(_){}
   const figVe = (() => { try { return FIG_ABERTO || localStorage.getItem('cag-proba') === '1'; } catch(_){ return FIG_ABERTO; } })(), figEu = () => (lsg('cag-eu') || {}).u;

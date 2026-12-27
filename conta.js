@@ -4,7 +4,7 @@
          Cagando.visible('app')         hai que amosar o botón? */
 (function(){
   // apps co botón aberto a todo o mundo; as demais só o ven abrindo a app con ?cagando=1
-  var ABERTAS = [];
+  var ABERTAS = ['larpeiras','improapp','prevenidas'];
   var X = 'https://pmvbllviitutbnoqpnrs.supabase.co/functions/v1/cag-conta', C = 'https://ofupwqrzbtzykvnyocue.supabase.co/functions/v1/cag-entrar';
   var XOGOS = ['larpeiras','omeucaos','folladnd','matamiolos','especula'], K = 'cag-volta';
   var hex = function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); };
