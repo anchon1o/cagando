@@ -28,7 +28,7 @@ var rpc = function(f, a, viva){ return fetch(SB+f, {method:'POST', keepalive:!!v
 var hex = function(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); };
 
 // ---------- a partida: todo o localStorage do xogo ----------
-var ANTES = []; try { ANTES = JSON.parse(LS.getItem('cag-antes')) || []; } catch(e){}
+var xogou = false, ANTES = []; try { ANTES = JSON.parse(LS.getItem('cag-antes')) || []; } catch(e){}
 var limpo = function(k, v){ var q = SEN[APP]; if (!q || q[0] !== k) return v; try { var o = JSON.parse(v); delete o[q[1]]; return JSON.stringify(o); } catch(e){ return v; } };
 var foto = function(){ if (LIBRO[APP]) return JSON.stringify({libro:window.CARNE_LIBRO ? CARNE_LIBRO.le() : '', antes:ANTES}); var o = {}, k, i, K = []; for (i = 0; i < LS.length; i++) { k = LS.key(i); if (!FORA.test(k)) K.push(k); } K.sort().forEach(function(k){ o[k] = limpo(k, LS.getItem(k)); }); return JSON.stringify(o); };
 var suma = function(s){ var h = 5381, i = s.length; while (i) h = (h*33) ^ s.charCodeAt(--i); return (h>>>0).toString(36)+'.'+s.length; };
@@ -49,7 +49,7 @@ function garda(viva){
   if (!pase || est.parado || est.ocupado || !eu) return Promise.resolve();
   if (LIBRO[APP] && !(window.CARNE_LIBRO && CARNE_LIBRO.le())) return Promise.resolve();
   var s = foto(), h = suma(s); if (h === est.h) return Promise.resolve();
-  est.ocupado = true; set('cag-pend', h); // ata que o servidor confirme
+  est.ocupado = true; if (xogou) set('cag-pend', h); // ata que o servidor confirme; un reloxo que corre só non conta como partida
   return rpc('cag_pase_garda', {p_pase:pase, p_app:APP, p_v:est.v, p_datos:s}, viva && s.length < 60000).then(function(r){
     est.ocupado = false; if (r.ok) { anota(r.v, h); est.aviso = ''; if (get('cag-pend') === h) del('cag-pend'); } else if (r.erro === 'pase') sae(true); else if (r.erro === 'choque') est.choque = true; else if (r.erro === 'grande') { est.aviso = 'gr'; est.h = h; del('cag-pend'); }
   }, function(){ est.ocupado = false; est.aviso = 'nc'; });
@@ -64,7 +64,7 @@ function le(novo){ // ao arrancar, e ao entrar por primeira vez
     // se o último gardado chegou pero non vimos a resposta (páxina pechada), é noso: non hai dúas partidas
     var pend = get('cag-pend'); if (pend && r.datos && suma(r.datos) === pend) { del('cag-pend'); anota(r.v, pend); pend = null; }
     // só hai algo que perder se quedou un gardado sen confirmar ou se xa se xogou desde que se abriu a páxina
-    var meu = foto(), sucio = !!pend || tocado && suma(meu) !== est.h;
+    var meu = foto(), sucio = !!pend || xogou && suma(meu) !== est.h;
     if (r.datos && r.v !== est.v || novo && r.datos) {
       if (r.datos === meu) { anota(r.v, suma(meu)); return; }
       var pouco = novo ? meu.length < 420 : !sucio;
@@ -178,6 +178,7 @@ function enche(){
 function arranca(){
   document.body.appendChild(caixa); pinta();
   addEventListener('pointerdown', function(e){ if (e.target !== caixa) tocado = true; }, {capture:true, passive:true});
+  ['pointerdown','keydown'].forEach(function(n){ addEventListener(n, function(e){ if (e.target !== caixa) xogou = true; }, {capture:true, passive:true}); });
   addEventListener('resize', function(){ if (!chip.hidden) sitio(); });
   setTimeout(function(){ mira(); setInterval(mira, 600); setTimeout(function(){ INI = null; mira(); if (!chip.hidden) sitio(); }, 1500); }, 700);
   if (!volta() && pase) { le().catch(function(){ est.aviso = 'nc'; }); if (get('cag-benvida')) { del('cag-benvida'); abre(); } }
