@@ -1,0 +1,3 @@
+-- carné nos xogos: aplicado como migración cag_pases.
+-- Táboas cag_pases (pase por xogo e móbil, só o hash) e cag_gardados (partida: o localStorage do xogo, ata 400 kB, con número de versión).
+-- Funcións: cag_pase_novo(codigo, app, verificador), cag_pase_le(pase, app, v), cag_pase_garda(pase, app, v, datos), cag_pase_fin(pase). O cliente é /carne-xogo.js
