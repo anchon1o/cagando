@@ -1,0 +1,3 @@
+/* por onde se pode pisar: cadros de 20 */
+const MW=243,MB=Uint8Array.from(atob('__MASC__'),c=>c.charCodeAt(0)),livre=(x,y)=>{const i=Math.floor(x/20),j=Math.floor(y/20);if(i<0||j<0||i>=MW||j>=168)return false;const k=j*MW+i;return !!(MB[k>>3]&(128>>(k&7)))};
+const FRASES=['Veño só a mirar.','Hai papel?','Cinco minutiños e saio.','Ocupado!','Eu xa estaba aquí antes ca o boi.','Trouxen o que puiden.','Bo Nadal, persoal!','Quen é o último?','Perdinme buscando o baño.','A min mandoume o Centro.','Non me movo ata Reis.','Alguén viu unha ovella?','O do tambor podía parar.','Estou de servizo.','Isto non é o que parece.'];
