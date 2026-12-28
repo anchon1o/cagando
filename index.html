@@ -590,7 +590,7 @@ footer{margin-top:56px; font-size:14px; color:var(--suave); display:flex; gap:8p
 <dialog class="panel rankings" id="rankings" aria-labelledby="rk-titulo"></dialog>
 
 <script src="/salon.js?v=4"></script>
-<script src="/belen-zonas.js?v=11"></script><script src="/belen.js?v=13"></script>
+<script src="/belen-zonas.js?v=11"></script><script src="/belen.js?v=14"></script>
 <script>
 /* =========================================================
    EDITA AQUÍ OS TEUS PROXECTOS
@@ -1659,7 +1659,7 @@ const CHAVE_SB = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsI
 /* ---------- Clics en cada app (Supabase xogos: táboa cag_clics) ---------- */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-nome][href^="http"], li[data-nome] a[href^="http"]'); if (!a) return;
-  const nome = a.dataset.nome || a.closest('li[data-nome]').dataset.nome; if (!nome) return;
+  const nome = a.dataset.nome || a.closest('li[data-nome]').dataset.nome; if (!nome) return; marcarVisita(nome);
   try { fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_clic', {method:'POST', keepalive:true,
     headers:{'apikey':CHAVE_SB,'Authorization':'Bearer '+CHAVE_SB,'Content-Type':'application/json'}, body: JSON.stringify({nome})}); } catch(_){}
 }, true);
@@ -1855,7 +1855,7 @@ const NADAL = {
   function mide(){ let n = 0, a = performance.now(); const t0 = a; const f = t => { n++; if (n < 45) requestAnimationFrame(f); else if (!document.hidden && (t-t0)/n > 27) EL.classList.add('lite'); }; requestAnimationFrame(f); }
   function aviso(){ const a = $b('.bl-aviso'), B = app('Badaladas').url; let h = '';
     if (clave === '12-31') h = `<a href="${B}" data-nome="Badaladas" target="_blank" rel="noopener">${ICO("uvas")} <b>Badaladas</b> Propósitos, uvas e brinde</a>`; else if (clave === '01-01') h = `<a href="${B}#brinde" data-nome="Badaladas" target="_blank" rel="noopener">${ICO("copas")} <b>Feliz 2027!</b> Brinda con todo o mundo</a>`; else if (clave === '01-06') h = '<button type="button" data-cofres>'+ICO('coroa')+' <b>Chegaron os Reis!</b> Abre os cofres</button>';
-    if (FG && !POU && !(lsg('cag-eu') || {}).f) h += '<a href="/conta.html#figura">'+ICO('figura')+' <b>Pon a túa figura</b> no Belén</a>'; a.innerHTML = h; a.hidden = !h; const c = a.querySelector('[data-cofres]'); if (c) c.onclick = () => coleccion(); }
+    h += '<button type="button" data-bar>'+ICO('trofeo')+' <b>Os retos de hoxe</b></button>'; if (FG && !POU && !(lsg('cag-eu') || {}).f) h += '<a href="/conta.html#figura">'+ICO('figura')+' <b>Pon a túa figura</b> no Belén</a>'; a.innerHTML = h; a.hidden = !h; const c = a.querySelector('[data-cofres]'); if (c) c.onclick = () => coleccion(); const cb = a.querySelector('[data-bar]'); if (cb) cb.onclick = () => vaiA(1310, 2640, 3.6, () => setTimeout(bar, 350)); }
   function abreCousa(n){ const u = app(n).url; if (!u || app(n).encamino) return; const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.dataset.nome = app(n).nome; document.body.appendChild(a); a.click(); a.remove(); }
   function descobre(q){ if (q.tipo === 'a'){ if (!tocadoArb(q.k)){ try { localStorage.setItem('cag-arb-'+(q.k+1), '1'); } catch(_){} rpc('cag_arbore_toque', {p_n:q.k+1}); } } else if (q.tipo === 'c') abrePorta(q.k); else apunta(q.n); }
   function abreAg(q){ descobre(q); window.sonPorta && sonPorta(true); monta(); const g = EL.querySelector(q.sel); if (g){ g.classList.add('sae'); fala((app(q.n).desc || '').trim() || 'Xoga!', g, 7000, q.n); } }
@@ -1869,7 +1869,7 @@ const NADAL = {
     if (d.v){ const i = d.v.indexOf(':'), est = d.v.slice(0,i), n = d.v.slice(i+1); if (est === 'chega'){ fala(['Xa chego, xa chego!','Queda moito para o portal? Isto pesa.','Non mires, que é sorpresa!'][Math.floor(Math.random()*3)], t); return; }
       const v = BELEN.VISITAS[n]; fala(v.sitio, t, 7500, n); return; }
     if (d.f){ gSet(K_FI, d.f); t.classList.remove('bota'); void t.getBoundingClientRect(); t.classList.add('bota'); fala(dixo(d.f), t); return; }
-    if (d.ir === 'cofres'){ coleccion(); return; } if (d.ir === 'negro'){ abreNegro(); return; }
+    if (d.ir === 'cofres'){ coleccion(); return; } if (d.ir === 'negro'){ abreNegro(); return; } if (d.ir === 'bar'){ bar(); return; }
     const q = cousas().find(c => (d.n && c.tipo === 'n' && c.n.replace(/"/g,'') === d.n) || (d.a && c.tipo === 'a' && c.k === +d.a) || (d.c && c.tipo === 'c' && c.k === +d.c)); if (!q) return; if (q.tipo === 'n'){ abreVisita(t, q); return; } if (q.aberto) fala((app(q.n).desc || '').trim() || 'Xoga!', t, 7000, q.n); else abreAg(q); }
   // dedo gordo: se non se acerta de cheo, colle o agasallo ou figura máis próximos
   function preto(x, y, md = 30){ let m = null; EL.querySelectorAll('[data-n],[data-a],.bl-in,.bl-ou,.bl-ov,.bl-po,[data-ir],[data-he]').forEach(e => { const b = e.getBoundingClientRect(); if (!b.width) return; const dx = Math.max(b.left-x, 0, x-b.right), dy = Math.max(b.top-y, 0, y-b.bottom), q = Math.hypot(dx, dy); if (q < md && (q > 0 || b.width < 90)){ md = q; m = e; } }); return m; }
@@ -1889,6 +1889,9 @@ const NADAL = {
     c.addEventListener('gesturestart', e => e.preventDefault()); c.addEventListener('keydown', e => { const t = e.target.closest('.bl-t'); if (t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); tocaBelen(t); } });
     sec.querySelectorAll('.bl-bot button').forEach(b => b.onclick = () => vaiA(BV.x, BV.y, BV.s/minS()*(b.dataset.z > 0 ? 1.8 : 1/1.8))); $b('.bl-col').onclick = coleccion; $b('.bl-plano').onclick = plano;
     addEventListener('resize', () => { const z = BV.s; BV.s = Math.max(z, minS()); limita(); debuxa(); }); }
+  // ----- O Palleiro: retos do día e quen vai diante (bar.js) -----
+  function bar(){ cala(); const pecho = new Set([...ORDE.flatMap(k => NADAL.dias[k].filter((n,i) => !saiu(k,i))), ...reisEst().filter(q => !q.aberto).flatMap(q => q.apps)].map(n => app(n).nome));
+    const abre = () => BAR({apps: APPS.filter(a => a.diario && !a.encamino && a.url && !pecho.has(a.nome)).map(a => ({nome:a.nome, url:a.url})), logo: n => logo(limpa(n)), feitos: () => ler(K_VISITAS, {}), eu: figEu()}); if (window.BAR) return abre(); const e = document.createElement('script'); e.src = '/bar.js?v=1'; e.onload = abre; document.head.appendChild(e); }
   // ----- o plano do FestiBel: cada quen só ve nel o que xa foi atopando -----
   let FB = null; function plano(){ cala(); const abre = () => FB({falan:leSet(K_FI), chiscos:leSet(K_CH), ouro:leSet(K_OU), ovellas:leSet(K_OV), visitas:ORDE.flatMap(k => NADAL.dias[k].map((n,i) => ({n, dia:dataG(k), negro:n === TURBO && !negroListo(), saiu:saiu(k,i), aberto:atopados().has(n)}))), reis:reisEst().map(r => ({...r, ...reisOnde()})), cofre:c => cofreSvg(c), limpa, app:n => { const a = app(n); return {url:a.encamino ? '' : a.url, desc:(a.desc||'').trim(), nome:a.nome}; }, logo, vai:(x,y,z) => vaiA(x, y, z)}); if (FB) return abre(); const s = document.createElement('script'); s.src = '/festibel.js?v=4'; s.onload = () => { FB = window.FESTIBEL; abre(); }; document.head.appendChild(s); }
   // ----- a colección: todo ordenado e todo accesible -----
