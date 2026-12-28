@@ -48,7 +48,7 @@ html.he-on header,html.he-on header *{visibility:hidden!important}
   // paseo: vai á rúa máis próxima e percórrea dunha punta á outra
   sR=1;if(iR<0){let m=1e9;RUA.forEach((p,i)=>{const d=Math.hypot(p[0]-E.x,p[1]-E.y);if(d<m){m=d;iR=i}});dR=E.x<2500?1:-1}
   const p=RUA[iR],dx=p[0]-E.x,dy=p[1]-E.y,d=Math.hypot(dx,dy),q=95*esR(E.y)*dt/1000;if(d<=q){E.x=p[0];E.y=p[1];if(iR+dR<0||iR+dR>=RUA.length)dR=-dR;iR+=dR}else{E.x+=dx/d*q;E.y+=dy/d*q}
-  fase+=dt/150;const b=B.vista(),s=esR(E.y),ve=Math.abs(E.x-b.x)<b.w/b.s*.8+120*s&&Math.abs(E.y-b.y)<b.h/b.s*.8+220*s;if(ve||n-tP>600){tP=n;coloca(true,n)}}
+  fase+=dt/150;const b=B.vista(),s=esR(E.y),ve=Math.abs(E.x-b.x)<b.w/b.s*.8+120*s&&Math.abs(E.y-b.y)<b.h/b.s*.8+220*s;if(!B.movendo()&&(ve?n-tP>30:n-tP>600)){tP=n;coloca(true,n)}}
  requestAnimationFrame(anda);
  const di=(t,el,ms)=>{if(!el||el.dataset.he==='rei'){quieto=performance.now()+(ms||5200);sR&&coloca(false,performance.now());sR=0}B.fala(t,el||nodo('[data-he="rei"]'),ms||5200)};
  // guión con varias voces: [quen, texto, ms]
