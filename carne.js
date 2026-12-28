@@ -18,7 +18,7 @@ async function fronte(E,t){
   const FX=60,FY=240,FW=534,FH=666,m=18;x.fillStyle='#0002';x.beginPath();x.roundRect(FX,FY+9,FW,FH,15);x.fill();x.fillStyle=P;x.beginPath();x.roundRect(FX,FY,FW,FH,15);x.fill();
   const x0=FX+m,y0=FY+m,w=FW-2*m,h=FH-2*m;x.save();x.beginPath();x.rect(x0,y0,w,h);x.clip();
   if(E.baleiro){x.fillStyle='#C9CAC5';x.fillRect(x0,y0,w,h);pon(x,'?',x0+w/2,y0+h*.72,420,800,'#F3F1EA','center')}
-  else if(E.avatar!=null){const a=await fixa('/avatares.webp?v=2'),l=a.width/7,q=l*w/h;x.drawImage(a,E.avatar%7*l+(l-q)/2,Math.floor(E.avatar/7)*l,q,l,x0,y0,w,h)}
+  else if(E.avatar!=null){const a=await fixa('/avatares.webp?v=3'),l=a.width/7,q=l*w/h;x.drawImage(a,E.avatar%7*l+(l-q)/2,Math.floor(E.avatar/7)*l,q,l,x0,y0,w,h)}
   else{x.fillStyle=fondo(E.num);x.fillRect(x0,y0,w,h);if(E.cara){await figura();const i=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(retrato(E.cara,'width="1000" height="1000" '))),g=h*1.0;x.drawImage(i,x0+(w-g)/2,y0+h-g,g,g)}}
   x.restore();
   const L=660,D=1560;
