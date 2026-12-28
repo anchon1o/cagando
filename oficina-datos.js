@@ -67,6 +67,7 @@ const FICHAS = {
   "Tazos":{d:["convivencia"],f:"Debuxa, lanza e gaña tazos",q:"1 ou 2",s:1,g:1,t:5,k:"coleccion recreo patio debuxar noventa"},
   "Trangalladas":{d:["convivencia"],f:"Poñede a tele e facede o parvo",q:"2 a 8",g:1,t:15,e:"tele",k:"festa minixogos television amigos familia"},
   "Xadrez":{d:["convivencia"],f:"Alíate e traizoa nun xadrez de catro",q:"1 a 4",s:1,g:1,t:30,k:"xadrez schonberg taboleiro estratexia coalicions"},
+  "Achanta":{d:["convivencia","longa"],f:"Conquista o mapa antes que o resto",q:"1 a 6",s:1,g:1,t:20,k:"risk conquista mapa mundo guerra taboleiro estratexia imperio galicia pixel"},
   "Xaque á meta":{d:["convivencia","diarios"],f:"Corre coas pezas do xadrez",q:"1 ou máis",s:1,g:1,t:10,k:"xadrez carreira taboleiro circuito"},
 
   "Chis!":{d:["culturais","diarios","convivencia"],f:"Come caramelos no concerto sen facer ruído",q:"1 ou máis",s:1,g:1,t:5,k:"concerto orquestra musica sixilo auditorio"},
