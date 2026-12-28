@@ -1724,8 +1724,8 @@ const NADAL = {
   const filaArb = () => { rpc('cag_arbore_estado').then(r => { const c = document.getElementById('miniArb'); if (!c || !r || !r.length) return; const n = r.filter(e => e.aberto).length;
       c.innerHTML = n >= r.length ? filaMini(ICO('arbore')+' Agasallos de Nadal', arboreApps, n+'/'+n) : `<h3><span>${ICO("arbore")} Agasallos de Nadal</span><span><a href="#arbore" class="vercal">${n}/${r.length} · abrir máis ›</a></span></h3><div class="mini">${r.map((e,k) => e.aberto ? ligazon(arboreApps[k], `<img src="${logo(arboreApps[k])}" alt="${esc(arboreApps[k])}" title="${esc(arboreApps[k])}">`) : `<a href="#arbore" class="pechadiño" aria-label="Agasallo ${k+1}, pechado">${ICO("agasallo")}</a>`).join('')}</div>`; });
     return `<div id="miniArb"><h3><span>${ICO("arbore")} Agasallos de Nadal</span><span><a href="#arbore" class="vercal">ver a árbore ›</a></span></h3></div>`; };
-  // cada agasallo do día abre á súa hora: 2 → 0 e 12 h; 3 → 0, 8 e 16 h; 4 → 0, 6, 12 e 18 h (o 28, Futbolas ás 15 h)
-  const HORAS = {'12-28':[0,15]}, horaDe = (k, i) => HORAS[k] ? HORAS[k][i] : i * 24 / NADAL.dias[k].length;
+  // cada agasallo do día abre á súa hora: 2 → 0 e 12 h; 3 → 0, 8 e 16 h; 4 → 0, 6, 12 e 18 h
+  const HORAS = {'12-28':[0,12]}, horaDe = (k, i) => HORAS[k] ? HORAS[k][i] : i * 24 / NADAL.dias[k].length;
   const saiu = (k, i) => ordeDe(k) < hoxeN || (ordeDe(k) === hoxeN && segMadrid() >= horaDe(k,i)*3600);
   // ----- o Belén ocupa toda a páxina. Dentro está todo; en «Colección» está ordenado -----
   const K_BL = 'cag-belen-' + new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric'}).format(new Date(Date.now()-20*864e5)) + (/[?&]nadal=/.test(location.search) ? '-ensaio' : ''), K_OU = K_BL + '-ouro', K_OV = K_BL + '-ovellas', K_CH = K_BL + '-chiscos', K_FI = K_BL + '-falan';
