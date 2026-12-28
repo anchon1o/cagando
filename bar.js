@@ -1,4 +1,4 @@
-/* O PALLEIRO: o bar do Belén. No encerado, os retos do día e quen vai diante en cada xogo.
+/* O ESPELLISMO: o bar do deserto do Belén. No encerado, os retos do día e quen vai diante en cada xogo.
    BAR({apps, logo, abre, eu}) — apps: os xogos con reto diario que xa saíron. Os datos veñen de cag_taboa() (Supabase xogos). */
 (()=>{
 const J={atas:'Semaforitos',avp:'Avión de papel',chis:'Chis!',chv:'A chave',con:'Concellos',dimp:'División Imposible',eb:'En bólas!',epos:'Epostracismo',fer:'Ferralla',fut:'Futbolas',inv:'Invasons',lbf:'Laberintoff',pip:'Pipas!',pt:'Penaltito',qx:'Queixo Rodante',ruc:'Rucurrú!',toupa:'ToupaFC',xaq:'Xaque á meta',mm:'Matamiolos',cal:'Calcetín',imp:'Imperdible'};
@@ -38,7 +38,7 @@ window.BAR=S=>{
  function fila(a){const q=datos&&datos[a.j],h=q&&q.hoxe;let t=datos===null?'…':datos===false?'Sen conexión co encerado':!q?'Sen marcas aínda. Estréao!':h?`Hoxe manda <b>${E(q.top[0].n)}</b>`:`Hoxe, ninguén. O último: <b>${E(q.top[0].n)}</b>, ${dia(q.dia)}`;
   return `<div class="bar-f"><div class="bar-l"><img src="${S.logo(a.nome)}" alt=""><div><strong>${E(a.n)}</strong><span>${t}</span></div><a ${lig(a,1)}>Xogar</a></div>${h?`<ol>${q.top.map((p,i)=>`<li class="${eu&&p.n.toLowerCase()===eu?'eu':''}"><em>${i+1}</em><u>${E(p.n)}</u><s>${val(a.j,p.v)}</s></li>`).join('')}</ol>`:''}</div>`}
  function pinta(){const f=S.feitos()||{},c=D.querySelector('.bar-co'),y=c?c.scrollTop:0,nf=tres.filter(a=>f[a.nome]===hoxe).length;const L=R.slice().sort((a,b)=>(datos&&datos[b.j]?.hoxe?1:0)-(datos&&datos[a.j]?.hoxe?1:0)||(datos&&datos[b.j]?.dia||'').localeCompare(datos&&datos[a.j]?.dia||''));
-  D.innerHTML=`<div class="bar-cab"><h2 id="bar-t">O Palleiro<small>Bar con futbolín e encerado</small></h2><button type="button" class="bar-x" aria-label="Pechar">×</button></div><div class="bar-co">
+  D.innerHTML=`<div class="bar-cab"><h2 id="bar-t">O Espellismo<small>O bar do deserto. Se o ves, existe.</small></h2><button type="button" class="bar-x" aria-label="Pechar">×</button></div><div class="bar-co">
   <h3>Os retos de hoxe</h3><p>${nf===tres.length?'Xa pasaches polos tres. Mañá hai outros.':'Tres xogos, os mesmos para todo o mundo. Mañá, outros.'}</p>
   <div class="bar-tres">${tres.map(a=>{const x=f[a.nome]===hoxe;return `<a class="${x?'fe':''}" ${lig(a)}><img src="${S.logo(a.nome)}" alt=""><b>${E(a.n)}</b><i>${x?'Volver':'Xogar'}</i></a>`}).join('')}</div>
   <h3>${COPA} O encerado</h3><p>Quen vai diante hoxe en cada reto.</p>${L.map(fila).join('')}</div>`;D.querySelector('.bar-co').scrollTop=y}
