@@ -10,7 +10,9 @@
 <!-- Desde o 7/1/2027 a portada é a oficina (oficina.html). Para ver a de sempre: /?antiga · para adiantar a oficina: /?oficina -->
 <script>
 try{var u=new URLSearchParams(location.search),fo=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
-if(!u.has('antiga')&&!u.has('nadal')&&!u.has('advento')&&(u.has('oficina')||fo>='2027-01-07'))location.replace('/oficina.html'+location.hash)}catch(e){}
+if(!u.has('antiga')&&!u.has('nadal')&&!u.has('advento')&&(u.has('oficina')||fo>='2027-01-07'))location.replace('/oficina.html'+location.hash);
+/* Noitevella: do 31/12 ás 0 h ao 1/1 ás 6 h (hora de Madrid) a portada é a festa; o Belén segue en /?belen */
+var tn=Date.now();if(tn>=Date.parse('2026-12-31T00:00:00+01:00')&&tn<Date.parse('2027-01-01T06:00:00+01:00')&&!location.hash&&!['belen','antiga','nadal','advento','oficina'].some(function(k){return u.has(k)}))location.replace('/noitevella.html')}catch(e){}
 </script>
 <!-- Instalable (pantalla de inicio) -->
 <script>
@@ -46,14 +48,14 @@ coresAdvento(D)}catch(e){}
 <!-- Vista previa ao compartir (WhatsApp, Telegram...). Se o enderezo final non é cagar.vercel.app, cámbiao nestas tres liñas -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cagando">
-<meta property="og:title" content="C.A.G.A.N.D.O. · 8 agasallos debaixo da árbore">
+<meta property="og:title" content="Boas festas en C.A.G.A.N.D.O.">
 <meta property="og:description" content="Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas. Xogos para o móbil, gratis e sen instalar nada.">
 <meta property="og:url" content="https://cagar.vercel.app/">
-<meta property="og:image" content="https://cagar.vercel.app/og-nadal-3.jpg">
+<meta property="og:image" content="https://cagar.vercel.app/og-festas.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cagar.vercel.app/og-nadal-3.jpg">
+<meta name="twitter:image" content="https://cagar.vercel.app/og-festas.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1862,7 +1864,7 @@ const NADAL = {
   // se o móbil vai xusto, fóra as animacións que máis custan
   function mide(){ let n = 0, a = performance.now(); const t0 = a; const f = t => { n++; if (n < 45) requestAnimationFrame(f); else if (!document.hidden && (t-t0)/n > 27) EL.classList.add('lite'); }; requestAnimationFrame(f); }
   function aviso(){ const a = $b('.bl-aviso'), B = app('Badaladas').url; let h = '';
-    if (clave === '12-31') h = `<a href="${B}" data-nome="Badaladas" target="_blank" rel="noopener">${ICO("uvas")} <b>Badaladas</b> Propósitos, uvas e brinde</a>`; else if (clave === '01-01') h = `<a href="${B}#brinde" data-nome="Badaladas" target="_blank" rel="noopener">${ICO("copas")} <b>Feliz 2027!</b> Brinda con todo o mundo</a>`; else if (clave === '01-06') h = '<button type="button" data-cofres>'+ICO('coroa')+' <b>Chegaron os Reis!</b> Abre os cofres</button>';
+    if (clave === '12-31') h = `<a href="/noitevella.html">${ICO("uvas")} <b>Noitevella</b> Volver á festa</a>`; else if (clave === '01-01') h = `<a href="${B}#brinde" data-nome="Badaladas" target="_blank" rel="noopener">${ICO("copas")} <b>Feliz 2027!</b> Brinda con todo o mundo</a>`; else if (clave === '01-06') h = '<button type="button" data-cofres>'+ICO('coroa')+' <b>Chegaron os Reis!</b> Abre os cofres</button>';
     if (FG && !POU && !(lsg('cag-eu') || {}).f) h += '<a href="/conta.html#figura">'+ICO('figura')+' <b>Pon a túa figura</b> no Belén</a>'; a.innerHTML = h; a.hidden = !h; const c = a.querySelector('[data-cofres]'); if (c) c.onclick = () => coleccion(); }
   function abreCousa(n){ const u = app(n).url; if (!u || app(n).encamino) return; const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.dataset.nome = app(n).nome; document.body.appendChild(a); a.click(); a.remove(); }
   function descobre(q){ if (q.tipo === 'a'){ if (!tocadoArb(q.k)){ try { localStorage.setItem('cag-arb-'+(q.k+1), '1'); } catch(_){} rpc('cag_arbore_toque', {p_n:q.k+1}); } } else if (q.tipo === 'c') abrePorta(q.k); else apunta(q.n); }
