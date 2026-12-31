@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://cagar.vercel.app/xogos/og.jpg">
 <!-- Menú rápido dos catro xogos de grupo + o Belén. É a portada ata o 2/1/2027 ás 12 h (ver index.html);
      despois segue vivo en /xogos. As escenas son as do vídeo «Hai xogo para todos». -->
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/xogos/icona.png">
 <link rel="preload" href="/tarxeta/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bri;font-weight:800;src:url(/tarxeta/bricolage-800.woff2) format('woff2');font-display:swap}
@@ -23,7 +23,7 @@ a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulati
 button{border:0;background:none;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
 header{position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px}
-h1{font-weight:800;font-size:clamp(23px,6.900vw,34px);line-height:1;flex:1;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(20px,6.300vw,34px);line-height:1;flex:1;letter-spacing:-.01em}
 .mc{width:46px;display:block;padding:6px 0;line-height:0}.mc img,.mc svg{width:100%;height:auto;display:block;border-radius:3px}
 .ban{position:relative}.ban>button{width:44px;height:44px;display:grid;place-items:center}.ban svg{width:27px;height:18px;display:block;border-radius:3px}
 .ban div{position:absolute;right:0;top:44px;background:#17102f;border-radius:12px;display:none;padding:5px;box-shadow:0 8px 24px #0008}.ban.on div{display:block}
@@ -39,6 +39,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-templat
 .bel img{width:128px;height:78px;object-fit:cover;flex:none}
 .bel b{display:block;font-weight:800;font-size:22px;line-height:1}.bel small{display:block;font-size:14px;line-height:1.15;margin-top:3px}
 .bel svg{width:11px;flex:none;margin-left:auto}
+@media(max-height:600px){.x{padding-top:9px}.x b{font-size:18px}.x small{font-size:12.500px;margin-top:3px}.x img{max-height:58%}.bel,.bel img{min-height:0;height:68px}}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ let L='gl';try{L=localStorage.getItem('cag-lingua')||'gl'}catch(_){} if(!T[L])L=
 const $=q=>document.querySelector(q);
 function pinta(){const t=T[L];document.documentElement.lang=L;$('#tit').textContent=t.t;
 $('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${Object.keys(NOMES).filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
-$('#m').innerHTML=J.map(([k,n,u,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" href="https://${u}.vercel.app" data-nome="${n}" target="_blank" rel="noopener"><b>${n}</b><small>${t[k]}</small><img src="/xogos/${k}.webp?v=1" alt=""></a>`).join('');
+$('#m').innerHTML=J.map(([k,n,u,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" href="https://${u}.vercel.app" data-nome="${n}" target="_blank" rel="noopener"><b>${n}</b><small>${t[k]}</small><img src="/xogos/${k}.webp?v=2" alt=""></a>`).join('');
 $('#bel').innerHTML=`<img src="/noitevella/belen.webp" alt=""><span><b>${t.b}</b><small>${t.bt}</small></span><svg viewBox="0 0 11 20" aria-hidden="true"><path d="M1.500 1.500L9.500 10L1.500 18.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 $('#ban').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('cag-lingua',L)}catch(_){}$('#ban').classList.remove('on');pinta()}else $('#ban').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('#ban'))$('#ban').classList.remove('on')});
