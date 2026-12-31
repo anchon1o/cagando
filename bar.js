@@ -1,9 +1,9 @@
 /* O ESPELLISMO: o bar do deserto do Belén. No encerado, os retos do día e quen vai diante en cada xogo.
    BAR({apps, logo, abre, eu}) — apps: os xogos con reto diario que xa saíron. Os datos veñen de cag_taboa() (Supabase xogos). */
 (()=>{
-const J={atas:'Semaforitos',avp:'Avión de papel',chis:'Chis!',chv:'A chave',con:'Concellos',dimp:'División Imposible',eb:'En bólas!',epos:'Epostracismo',fer:'Ferralla',fut:'Futbolas',inv:'Invasons',lbf:'Laberintoff',pip:'Pipas!',pt:'Penaltito',qx:'Queixo Rodante',ruc:'Rucurrú!',toupa:'ToupaFC',xaq:'Xaque á meta',mm:'Matamiolos',cal:'Calcetín',imp:'Imperdible'};
+const J={atas:'Semaforitos',avp:'Avión de papel',chis:'Chis!',chv:'A chave',con:'Concellos',dimp:'División Imposible',eb:'En bólas!',epos:'Epostracismo',fer:'Ferralla',fut:'Futbolas',inv:'Invasons',lbf:'Laberintoff',pip:'Pipas!',pt:'Penaltito',qx:'Queixo Rodante',ruc:'Rucurrú!',toupa:'ToupaFC',xaq:'Xaque á meta',mm:'Matamiolos',mgf:'Minigolfo',cal:'Calcetín',imp:'Imperdible'};
 const seg=v=>v>=60?Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0'):v.toFixed(1).replace('.',',')+' s';
-const VAL={eb:seg,lbf:v=>seg(v/1000),epos:v=>v+' botes',avp:()=>'',qx:()=>'',mm:()=>'',xaq:()=>''},val=(j,v)=>VAL[j]?VAL[j](v):Math.round(v)+' p.';
+const VAL={eb:seg,lbf:v=>seg(v/1000),epos:v=>v+' botes',mgf:v=>v+' golpes',avp:()=>'',qx:()=>'',mm:()=>'',xaq:()=>''},val=(j,v)=>VAL[j]?VAL[j](v):Math.round(v)+' p.';
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),lim=s=>s.replace(/\u00AD/g,'');
 const KEY='sb_publishable_TV9NN3ZpxWjBNnOTqs9-lw_jgS5EZff',URL_='https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_taboa';
 const COPA='<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#111" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 10H5Q5 23 16 24M34 10H43Q43 23 32 24" fill="none"/><path d="M13 5H35V17Q35 30 24 30Q13 30 13 17Z" fill="#F5D23A"/><path d="M24 30V37M14 43Q14 37 24 37Q34 37 34 43Z" fill="#F5D23A"/></g></svg>';
