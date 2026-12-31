@@ -69,6 +69,7 @@ const FICHAS = {
   "Xadrez":{d:["convivencia"],f:"Alíate e traizoa nun xadrez de catro",q:"1 a 4",s:1,g:1,t:30,k:"xadrez schonberg taboleiro estratexia coalicions"},
   "Achanta":{d:["convivencia","longa"],f:"Conquista o mapa antes que o resto",q:"1 a 6",s:1,g:1,t:20,k:"risk conquista mapa mundo guerra taboleiro estratexia imperio galicia pixel"},
   "Foi o mordomo":{d:["convivencia"],f:"Descubride quen foi, onde e con que",q:"4 a 20",g:1,t:40,e:"tele",k:"misterio crime asasino cluedo deducion festa amigos casa rol mobiles contaxio sabotaxe supervivencia"},
+  "Minigolfo":{d:["diarios","convivencia"],f:"Mete a bóla antes de que fuxa o burato",q:"1 a 4",s:1,g:1,t:15,k:"golf minigolf burato bola pixel putt reto diario ranking estratexia"},
   "Xaque á meta":{d:["convivencia","diarios"],f:"Corre coas pezas do xadrez",q:"1 ou máis",s:1,g:1,t:10,k:"xadrez carreira taboleiro circuito"},
 
   "Chis!":{d:["culturais","diarios","convivencia"],f:"Come caramelos no concerto sen facer ruído",q:"1 ou máis",s:1,g:1,t:5,k:"concerto orquestra musica sixilo auditorio"},
