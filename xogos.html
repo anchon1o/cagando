@@ -54,10 +54,10 @@ const BANDEIRAS={
  eu:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="2.6"/></svg>'};
 const NOMES={gl:'Galego',es:'Castellano',ca:'Català',eu:'Euskara'};
 const T={
-gl:{t:'Hai xogo para todos',tr:'Minixogos na tele, co móbil de mando',dq:'Retos na tele para coñecervos mellor',ba:'Os móbiles na mesa, sen tele',mo:'Un crime e pistas pola casa',b:'O Belén',bt:'Os Reis xa veñen, e o resto dos xogos está alí'},
-es:{t:'Hay juego para todos',tr:'Minijuegos en la tele, con el móvil de mando',dq:'Retos en la tele para conoceros mejor',ba:'Los móviles en la mesa, sin tele',mo:'Un crimen y pistas por la casa',b:'El Belén',bt:'Los Reyes ya vienen, y el resto de los juegos está allí'},
-ca:{t:'Hi ha joc per a tothom',tr:'Minijocs a la tele, amb el mòbil de comandament',dq:'Reptes a la tele per conèixer-vos millor',ba:'Els mòbils a taula, sense tele',mo:'Un crim i pistes per la casa',b:'El pessebre',bt:'Els Reis ja venen, i la resta de jocs és allà'},
-eu:{t:'Denontzako jokoak',tr:'Minijokoak telebistan, mugikorra aginte',dq:'Erronkak telebistan, elkar hobeto ezagutzeko',ba:'Mugikorrak mahaian, telebistarik gabe',mo:'Krimen bat eta arrastoak etxean',b:'Jaiotza',bt:'Erregeak badatoz, eta gainerako jokoak han daude'}};
+gl:{t:'Hai xogo para todos',tr:'Minixogos na tele, co móbil de mando',dq:'Retos na tele para coñecervos mellor',ba:'Os móbiles na mesa, sen tele',mo:'Un crime e pistas pola casa',b:'O Belén',bt:'Os Reis e todos os demais xogos'},
+es:{t:'Hay juego para todos',tr:'Minijuegos en la tele, con el móvil de mando',dq:'Retos en la tele para conoceros mejor',ba:'Los móviles en la mesa, sin tele',mo:'Un crimen y pistas por la casa',b:'El Belén',bt:'Los Reyes y todos los demás juegos'},
+ca:{t:'Hi ha joc per a tothom',tr:'Minijocs a la tele, amb el mòbil de comandament',dq:'Reptes a la tele per conèixer-vos millor',ba:'Els mòbils a taula, sense tele',mo:'Un crim i pistes per la casa',b:'El pessebre',bt:'Els Reis i tots els altres jocs'},
+eu:{t:'Denontzako jokoak',tr:'Minijokoak telebistan, mugikorra aginte',dq:'Erronkak telebistan, elkar hobeto ezagutzeko',ba:'Mugikorrak mahaian, telebistarik gabe',mo:'Krimen bat eta arrastoak etxean',b:'Jaiotza',bt:'Erregeak eta gainerako joko guztiak'}};
 const J=[['tr','Trangalladas','trangalladas','#edb953',1],['dq','De quen vés sendo','dequenvessendo','#3a2f6e'],['ba','Barullo','moitobarullo','#4a6fb0'],['mo','Foi o mordomo','foiomordomo','#1f4a45']];
 let L='gl';try{L=localStorage.getItem('cag-lingua')||'gl'}catch(_){} if(!T[L])L='gl';
 const $=q=>document.querySelector(q);
