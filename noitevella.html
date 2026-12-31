@@ -10,7 +10,7 @@
 <!-- Portada especial de Noitevella. Vese do 31/12 ás 0 h ao 1/1 ás 6 h; fóra diso manda ao Belén.
      Para ensaiala: /noitevella.html?ver=31 (o 31, á hora de verdade) e ?ver=ano (dez segundos antes das badaladas) -->
 <script>
-var S0=Date.parse('2026-12-31T00:00:00+01:00'),ANO=Date.parse('2027-01-01T00:00:00+01:00'),FIN=Date.parse('2027-01-01T06:00:00+01:00'),
+var S0=Date.parse('2026-12-31T00:00:00+01:00'),ANO=Date.parse('2027-01-01T00:00:00+01:00'),FIN=Date.parse('2027-01-01T00:00:00+01:00'),
 VER=new URLSearchParams(location.search).get('ver'),DESF=VER==='ano'?ANO-1e4-Date.now():VER?Math.floor((S0-Date.now())/864e5+1)*864e5:0,agora=function(){return Date.now()+DESF};
 if(!VER&&(agora()<S0||agora()>=FIN))location.replace('/');
 </script>

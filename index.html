@@ -11,8 +11,8 @@
 <script>
 try{var u=new URLSearchParams(location.search),fo=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 if(!u.has('antiga')&&!u.has('nadal')&&!u.has('advento')&&(u.has('oficina')||fo>='2027-01-07'))location.replace('/oficina.html'+location.hash);
-/* Noitevella: do 31/12 ás 0 h ao 1/1 ás 6 h (hora de Madrid) a portada é a festa; o Belén segue en /?belen */
-var tn=Date.now();if(tn>=Date.parse('2026-12-31T00:00:00+01:00')&&tn<Date.parse('2027-01-01T06:00:00+01:00')&&!location.hash&&!['belen','antiga','nadal','advento','oficina'].some(function(k){return u.has(k)}))location.replace('/noitevella.html')}catch(e){}
+/* Menú rápido dos catro xogos de grupo (xogos.html): é a portada ata o 2/1/2027 ás 12 h de Madrid; o Belén segue en /?belen. Con #calquera-cousa ou eses parámetros non salta */
+if(Date.now()<Date.parse('2027-01-02T12:00:00+01:00')&&!location.hash&&!['belen','antiga','nadal','advento','oficina'].some(function(k){return u.has(k)}))location.replace('/xogos.html')}catch(e){}
 </script>
 <!-- Instalable (pantalla de inicio) -->
 <script>

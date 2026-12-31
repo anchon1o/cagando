@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xogos para a casa · Cagando</title>
+<meta name="description" content="Trangalladas, De quen vés sendo, Barullo e Foi o mordomo: catro xogos para moita xente, cos móbiles.">
+<meta name="theme-color" content="#241a45">
+<meta property="og:title" content="Hai xogo para todos">
+<meta property="og:description" content="Catro xogos para moita xente, cos vosos móbiles.">
+<meta property="og:image" content="https://cagar.vercel.app/xogos/og.jpg">
+<!-- Menú rápido dos catro xogos de grupo + o Belén. É a portada ata o 2/1/2027 ás 12 h (ver index.html);
+     despois segue vivo en /xogos. As escenas son as do vídeo «Hai xogo para todos». -->
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/tarxeta/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bri;font-weight:800;src:url(/tarxeta/bricolage-800.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Bri;font-weight:600;src:url(/tarxeta/bricolage-600.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#241a45}
+body{font-family:Bri,system-ui,sans-serif;font-weight:600;color:#fff;background:#241a45;height:100vh;height:100dvh;min-height:540px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+header{position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px}
+h1{font-weight:800;font-size:clamp(23px,6.900vw,34px);line-height:1;flex:1;letter-spacing:-.01em}
+.mc{width:46px;display:block;padding:6px 0;line-height:0}.mc img,.mc svg{width:100%;height:auto;display:block;border-radius:3px}
+.ban{position:relative}.ban>button{width:44px;height:44px;display:grid;place-items:center}.ban svg{width:27px;height:18px;display:block;border-radius:3px}
+.ban div{position:absolute;right:0;top:44px;background:#17102f;border-radius:12px;display:none;padding:5px;box-shadow:0 8px 24px #0008}.ban.on div{display:block}
+.ban div button{display:flex;align-items:center;gap:10px;padding:11px 16px 11px 10px;width:100%;font-size:16px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px}
+.x{position:relative;overflow:hidden;border-radius:20px;background:var(--c);padding:12px 12px 0;display:block;transition:transform .12s}
+.x:active,.bel:active{transform:scale(.97)}
+.x b{position:relative;z-index:1;display:block;font-weight:800;font-size:clamp(18px,5.500vw,29px);line-height:.98;letter-spacing:-.01em}
+.x small{position:relative;z-index:1;display:block;font-size:clamp(12.500px,3.600vw,17px);line-height:1.14;margin-top:4px}
+.x img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:66%;object-fit:cover;object-position:50% 0}
+.x.osc{color:#241a45}
+.bel{display:flex;align-items:center;gap:12px;background:#17683f;border-radius:20px;overflow:hidden;min-height:78px;padding-right:14px;transition:transform .12s}
+.bel img{width:128px;height:78px;object-fit:cover;flex:none}
+.bel b{display:block;font-weight:800;font-size:22px;line-height:1}.bel small{display:block;font-size:14px;line-height:1.15;margin-top:3px}
+.bel svg{width:11px;flex:none;margin-left:auto}
+</style>
+</head>
+<body>
+<header><h1 id="tit"></h1><a class="mc" href="/conta.html" data-carne aria-label="O teu carné"></a><div class="ban" id="ban"></div></header>
+<main id="m"></main>
+<a class="bel" id="bel" href="/?belen"></a>
+<script>
+const BANDEIRAS={
+ gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0 L5 0 L30 16.7 L30 20 L25 20 L0 3.3Z" fill="#0b8fd6"/></svg>',
+ es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+ ca:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fcdd09"/><g fill="#da121a"><rect y="2.2" width="30" height="2.2"/><rect y="6.7" width="30" height="2.2"/><rect y="11.1" width="30" height="2.2"/><rect y="15.6" width="30" height="2.2"/></g></svg>',
+ eu:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="2.6"/></svg>'};
+const NOMES={gl:'Galego',es:'Castellano',ca:'Català',eu:'Euskara'};
+const T={
+gl:{t:'Hai xogo para todos',tr:'Minixogos na tele, co móbil de mando',dq:'Retos na tele para coñecervos mellor',ba:'Os móbiles na mesa, sen tele',mo:'Un crime e pistas pola casa',b:'O Belén',bt:'Os Reis xa veñen, e o resto dos xogos está alí'},
+es:{t:'Hay juego para todos',tr:'Minijuegos en la tele, con el móvil de mando',dq:'Retos en la tele para conoceros mejor',ba:'Los móviles en la mesa, sin tele',mo:'Un crimen y pistas por la casa',b:'El Belén',bt:'Los Reyes ya vienen, y el resto de los juegos está allí'},
+ca:{t:'Hi ha joc per a tothom',tr:'Minijocs a la tele, amb el mòbil de comandament',dq:'Reptes a la tele per conèixer-vos millor',ba:'Els mòbils a taula, sense tele',mo:'Un crim i pistes per la casa',b:'El pessebre',bt:'Els Reis ja venen, i la resta de jocs és allà'},
+eu:{t:'Denontzako jokoak',tr:'Minijokoak telebistan, mugikorra aginte',dq:'Erronkak telebistan, elkar hobeto ezagutzeko',ba:'Mugikorrak mahaian, telebistarik gabe',mo:'Krimen bat eta arrastoak etxean',b:'Jaiotza',bt:'Erregeak badatoz, eta gainerako jokoak han daude'}};
+const J=[['tr','Trangalladas','trangalladas','#edb953',1],['dq','De quen vés sendo','dequenvessendo','#3a2f6e'],['ba','Barullo','moitobarullo','#4a6fb0'],['mo','Foi o mordomo','foiomordomo','#1f4a45']];
+let L='gl';try{L=localStorage.getItem('cag-lingua')||'gl'}catch(_){} if(!T[L])L='gl';
+const $=q=>document.querySelector(q);
+function pinta(){const t=T[L];document.documentElement.lang=L;$('#tit').textContent=t.t;
+$('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${Object.keys(NOMES).filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
+$('#m').innerHTML=J.map(([k,n,u,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" href="https://${u}.vercel.app" data-nome="${n}" target="_blank" rel="noopener"><b>${n}</b><small>${t[k]}</small><img src="/xogos/${k}.webp?v=1" alt=""></a>`).join('');
+$('#bel').innerHTML=`<img src="/noitevella/belen.webp" alt=""><span><b>${t.b}</b><small>${t.bt}</small></span><svg viewBox="0 0 11 20" aria-hidden="true"><path d="M1.500 1.500L9.500 10L1.500 18.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+$('#ban').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('cag-lingua',L)}catch(_){}$('#ban').classList.remove('on');pinta()}else $('#ban').classList.toggle('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('#ban'))$('#ban').classList.remove('on')});
+pinta();
+// contas: a visita do día e os xogos abertos, coma na portada de sempre
+{const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo',rpc=(f,b)=>fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/'+f,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});
+{const k='cagando-visita-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());let v=0;try{v=localStorage.getItem(k)==='1'}catch(_){}if(!v)rpc('cag_visita',{sumar:true}).then(r=>{if(r.ok)try{localStorage.setItem(k,'1')}catch(_){}}).catch(()=>{})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-nome]');if(!a)return;const n=a.dataset.nome,h=new Date(),d=x=>String(x).padStart(2,'0');try{const o=JSON.parse(localStorage.getItem('cagando-visitas')||'{}');o[n]=`${h.getFullYear()}-${d(h.getMonth()+1)}-${d(h.getDate())}`;localStorage.setItem('cagando-visitas',JSON.stringify(o))}catch(_){}rpc('cag_clic',{nome:n}).catch(()=>{})},true)}
+</script>
+<script src="/carne-mini.js?v=1"></script>
+</body>
+</html>
