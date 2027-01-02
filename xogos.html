@@ -3,49 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xogos para a casa · Cagando</title>
-<meta name="description" content="Trangalladas, De quen vés sendo, Barullo e Foi o mordomo: catro xogos para moita xente, cos móbiles.">
+<title>Cagando</title>
+<meta name="description" content="Xogos e ferramentas gratis, ordenados: o reto de hoxe, un minuto, con calma, con xente, música e escena, e cousas útiles.">
 <meta name="theme-color" content="#241a45">
-<meta property="og:title" content="Hai xogo para todos">
-<meta property="og:description" content="Catro xogos para moita xente, cos vosos móbiles.">
+<meta property="og:title" content="Cagando: hai xogo para todos">
+<meta property="og:description" content="Xogos e ferramentas gratis, no móbil e sen instalar nada.">
 <meta property="og:image" content="https://cagar.vercel.app/xogos/og.jpg">
-<!-- Menú rápido dos catro xogos de grupo + o Belén. É a portada ata o 2/1/2027 ás 12 h (ver index.html);
-     despois segue vivo en /xogos. As escenas son as do vídeo «Hai xogo para todos». -->
+<!-- PORTADA ORDENADA de Cagando (dende o 2/1/2027; ver o salto en index.html). Enderezo fixo: /xogos
+     - As apps, enderezos, iconas, retos e rankings lense de APPS e LOGOS en index.html; os apartados e as frases, de oficina-datos.js (galego) e xogos/frases.js (es, ca, eu).
+     - O que aínda non saíu no calendario (ADVENTO e NADAL en index.html) NON se amosa, para non dar pistas. Probas: ?ver=2027-01-06T12:00 finxe a data.
+     - As escenas dos apartados son xogos/a-*.webp. -->
 <link rel="icon" href="/xogos/icona.png">
+<link rel="apple-touch-icon" href="/xogos/icona.png">
 <link rel="preload" href="/tarxeta/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bri;font-weight:800;src:url(/tarxeta/bricolage-800.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Bri;font-weight:600;src:url(/tarxeta/bricolage-600.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:#241a45}
-body{font-family:Bri,system-ui,sans-serif;font-weight:600;color:#fff;background:#241a45;height:100vh;height:100dvh;min-height:540px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
-a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
-button{border:0;background:none;cursor:pointer;padding:0}
+html{background:#241a45;-webkit-text-size-adjust:100%}
+body{font-family:Bri,system-ui,sans-serif;font-weight:600;color:#fff;background:#241a45;min-height:100vh;min-height:100dvh;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+body.casa{height:100vh;height:100dvh;min-height:540px}
+a,button,input{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0;text-align:left}
 :focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+[hidden]{display:none!important}
 header{position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px}
-h1{font-weight:800;font-size:clamp(20px,6.300vw,34px);line-height:1;flex:1;letter-spacing:-.01em}
+h1{font-weight:800;font-size:33px;line-height:1;flex:1;letter-spacing:-.02em}h1 a{display:inline-block;padding:4px 0}
 .mc{width:46px;display:block;padding:6px 0;line-height:0}.mc img,.mc svg{width:100%;height:auto;display:block;border-radius:3px}
 .ban{position:relative}.ban>button{width:44px;height:44px;display:grid;place-items:center}.ban svg{width:27px;height:18px;display:block;border-radius:3px}
-.ban div{position:absolute;right:0;top:44px;background:#17102f;border-radius:12px;display:none;padding:5px;box-shadow:0 8px 24px #0008}.ban.on div{display:block}
+.ban div{position:absolute;right:0;top:44px;background:#120b28;border-radius:12px;display:none;padding:5px}.ban.on div{display:block}
 .ban div button{display:flex;align-items:center;gap:10px;padding:11px 16px 11px 10px;width:100%;font-size:16px}
-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px}
-.x{position:relative;overflow:hidden;border-radius:20px;background:var(--c);padding:12px 12px 0;display:block;transition:transform .12s}
-.x:active,.bel:active{transform:scale(.97)}
-.x b{position:relative;z-index:1;display:block;font-weight:800;font-size:clamp(18px,5.500vw,29px);line-height:.98;letter-spacing:-.01em}
-.x small{position:relative;z-index:1;display:block;font-size:clamp(12.500px,3.600vw,17px);line-height:1.14;margin-top:4px}
-.x img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:66%;object-fit:cover;object-position:50% 0}
+.busca{display:flex;gap:8px}
+.busca label{flex:1;position:relative;display:block}
+.busca label svg{position:absolute;left:13px;top:12px;width:20px;height:20px;pointer-events:none;color:#6a5f8c}
+.busca input{width:100%;height:44px;border:0;border-radius:22px;background:#fff;color:#241a45;padding:0 40px 0 42px;font-size:17px;outline-offset:2px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#6a5f8c;opacity:1}.busca input::-webkit-search-cancel-button{display:none}
+#limpar{position:absolute;right:2px;top:2px;width:40px;height:40px;display:grid;place-items:center;color:#241a45}#limpar svg{position:static;width:16px;height:16px;color:inherit}
+.todo{background:#ffcf4a;color:#241a45;border-radius:22px;height:44px;padding:0 17px;font-weight:800;font-size:17px;white-space:nowrap;display:flex;align-items:center}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.aps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:9px}
+.ap{overflow:hidden;border-radius:18px;background:var(--c);display:flex;flex-direction:column;min-height:0;transition:transform .12s}
+.ap img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 0;display:block}
+.ap span{padding:6px 11px 8px;display:block}
+.ap b{display:block;font-weight:800;font-size:clamp(17px,4.900vw,25px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+.ap small{display:block;font-size:clamp(12.500px,3.500vw,16px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap.osc{color:#241a45}.ap:active,.bel:active,.x:active,.li>a:active{transform:scale(.98)}
+.bel{display:flex;align-items:center;gap:12px;background:#17683f;border-radius:18px;overflow:hidden;height:66px;flex:none;padding-right:14px;transition:transform .12s}
+.bel img{width:116px;height:66px;object-fit:cover;flex:none}.bel span{min-width:0}
+.bel b{display:block;font-weight:800;font-size:20px;line-height:1}.bel small{display:block;font-size:13.500px;line-height:1.15;margin-top:3px}
+.bel svg{width:10px;flex:none;margin-left:auto}
+/* dentro dun apartado */
+.cab{position:relative;display:flex;align-items:stretch;overflow:hidden;border-radius:18px;background:var(--c);min-height:104px;margin-bottom:10px}
+.cab.osc{color:#241a45}
+.cab .tx{flex:1;padding:12px 4px 12px 52px;align-self:center}.cab h2{font-weight:800;font-size:clamp(23px,6.600vw,32px);line-height:1;letter-spacing:-.015em}.cab p{font-size:15px;line-height:1.2;margin-top:5px}
+.cab img{width:40%;max-width:210px;object-fit:cover;object-position:50% 0;min-height:104px;align-self:stretch;height:auto;position:relative}
+.cab .im{width:40%;max-width:210px;flex:none;position:relative}.cab .im img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.volve{position:absolute;left:4px;top:0;bottom:0;width:46px;display:grid;place-items:center;z-index:1}.volve svg{width:13px}
+.cab.sen .tx{padding-right:16px}
+.catro{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.x{position:relative;overflow:hidden;border-radius:16px;background:var(--c);display:flex;flex-direction:column;transition:transform .12s}
+.x img{width:100%;height:clamp(84px,25vw,170px);object-fit:cover;object-position:50% 15%;display:block;order:-1}
+.x span{padding:7px 10px 9px}.x b{display:block;font-weight:800;font-size:clamp(16.500px,4.600vw,23px);line-height:1}.x small{display:block;font-size:13px;line-height:1.15;margin-top:3px}
 .x.osc{color:#241a45}
-.bel{display:flex;align-items:center;gap:12px;background:#17683f;border-radius:20px;overflow:hidden;min-height:78px;padding-right:14px;transition:transform .12s}
-.bel img{width:128px;height:78px;object-fit:cover;flex:none}
-.bel b{display:block;font-weight:800;font-size:22px;line-height:1}.bel small{display:block;font-size:14px;line-height:1.15;margin-top:3px}
-.bel svg{width:11px;flex:none;margin-left:auto}
-@media(max-height:600px){.x{padding-top:9px}.x b{font-size:18px}.x small{font-size:12.500px;margin-top:3px}.x img{max-height:58%}.bel,.bel img{min-height:0;height:68px}}
+ul{list-style:none;padding:0;display:grid;gap:7px}
+@media(min-width:620px){ul{grid-template-columns:1fr 1fr}}
+.li>a{display:flex;align-items:center;gap:12px;background:#33275c;border-radius:16px;padding:9px 12px 9px 9px;min-height:78px;height:100%;transition:transform .12s}
+.li img{width:60px;height:60px;border-radius:14px;object-fit:contain;background:var(--c);flex:none}
+.li .tx{min-width:0;flex:1}.li b{display:block;font-weight:800;font-size:18.500px;line-height:1.05}
+.li .fr{display:block;font-size:14.500px;line-height:1.18;margin-top:2px;color:#e6e0f5}
+.li .dt{display:flex;flex-wrap:wrap;gap:2px 11px;font-size:13px;color:#bdb2dd;margin-top:3px;line-height:1.2}.li .dt span{display:inline-flex;align-items:center;gap:4px}.li .dt svg{width:13px;height:13px}
+.li i{font-style:normal;background:#ffcf4a;color:#241a45;border-radius:9px;font-size:12.500px;padding:1px 7px 2px;margin-left:7px;vertical-align:2px;white-space:nowrap;display:inline-block;font-weight:600}.li i.ok{background:#3fae6f;color:#06240f}
+.nota{padding:14px 6px 4px;font-size:15px;line-height:1.3;color:#d6cdef;text-align:center}
+.copa{display:flex;align-items:center;justify-content:center;gap:9px;background:#ffcf4a;color:#241a45;width:100%;min-height:48px;border-radius:24px;font-weight:800;font-size:17px;margin-bottom:10px}.copa svg{width:20px;height:20px}
+.letra{grid-column:1/-1;font-weight:800;font-size:20px;color:#ffcf4a;padding:8px 4px 0;line-height:1}
+dialog{border:0;padding:0;background:#33275c;color:#fff;border-radius:20px;width:min(560px,calc(100vw - 20px));height:min(760px,calc(100dvh - 30px));margin:auto;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(10,5,25,.7)}
+.rc{display:flex;align-items:center;padding:8px 8px 6px 16px;font-weight:800;font-size:22px}.rc button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center}.rc svg{width:18px}
+.rs{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none;flex:none}.rs::-webkit-scrollbar{display:none}
+.rs button{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;opacity:.55;background:var(--c)}.rs button[aria-pressed=true]{opacity:1;outline:3px solid #ffcf4a;outline-offset:1px}.rs img{width:100%;height:100%;object-fit:contain;display:block}
+dialog iframe{flex:1;border:0;background:#fff;width:100%}.ir{background:#ffcf4a;color:#241a45;font-weight:800;font-size:18px;text-align:center;padding:13px}
+@media(max-height:600px){.bel,.bel img{height:54px}.ap span{padding:4px 10px 6px}.ap b{font-size:16.500px}.bel b{font-size:18px}.bel small{font-size:12.500px;margin-top:2px}.bel img{width:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<header><h1 id="tit"></h1><a class="mc" href="/conta.html" data-carne aria-label="O teu carné"></a><div class="ban" id="ban"></div></header>
+<body class="casa">
+<header><h1><a href="#">cagando</a></h1><a class="mc" href="/conta.html" data-carne aria-label="O teu carné"></a><div class="ban" id="ban"></div></header>
+<div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="limpar" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></label><a class="todo" id="todo" href="#todo"></a></div>
 <main id="m"></main>
 <a class="bel" id="bel" href="/?belen"></a>
+<dialog id="rk"></dialog>
+<script src="/oficina-datos.js?v=5"></script>
+<script src="/xogos/frases.js?v=1"></script>
 <script>
 const BANDEIRAS={
  gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0 L5 0 L30 16.7 L30 20 L25 20 L0 3.3Z" fill="#0b8fd6"/></svg>',
@@ -54,20 +101,77 @@ const BANDEIRAS={
  eu:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="2.6"/></svg>'};
 const NOMES={gl:'Galego',es:'Castellano',ca:'Català',eu:'Euskara'};
 const T={
-gl:{t:'Hai xogo para todos',tr:'Minixogos na tele, co móbil de mando',dq:'Retos na tele para coñecervos mellor',ba:'Os móbiles na mesa, sen tele',mo:'Un crime e pistas pola casa',b:'O Belén',bt:'Os Reis e todos os demais xogos'},
-es:{t:'Hay juego para todos',tr:'Minijuegos en la tele, con el móvil de mando',dq:'Retos en la tele para conoceros mejor',ba:'Los móviles en la mesa, sin tele',mo:'Un crimen y pistas por la casa',b:'El Belén',bt:'Los Reyes y todos los demás juegos'},
-ca:{t:'Hi ha joc per a tothom',tr:'Minijocs a la tele, amb el mòbil de comandament',dq:'Reptes a la tele per conèixer-vos millor',ba:'Els mòbils a taula, sense tele',mo:'Un crim i pistes per la casa',b:'El pessebre',bt:'Els Reis i tots els altres jocs'},
-eu:{t:'Denontzako jokoak',tr:'Minijokoak telebistan, mugikorra aginte',dq:'Erronkak telebistan, elkar hobeto ezagutzeko',ba:'Mugikorrak mahaian, telebistarik gabe',mo:'Krimen bat eta arrastoak etxean',b:'Jaiotza',bt:'Erregeak eta gainerako joko guztiak'}};
-const J=[['tr','Trangalladas','trangalladas','#edb953',1],['dq','De quen vés sendo','dequenvessendo','#3a2f6e'],['ba','Barullo','moitobarullo','#4a6fb0'],['mo','Foi o mordomo','foiomordomo','#1f4a45']];
+gl:{q:'Que buscas?',todo:'A–Z',tt:'Todo, da A ao Z',ts:n=>`${n} xogos e ferramentas`,limpar:'Borrar',volver:'Volver',
+ reto:['Reto de hoxe','Un por día','Cada día un novo, igual para todo o mundo'],rapido:['Un minuto e listo','Partidas curtas','Partidas curtas, dende o primeiro toque'],calma:['Con calma','Para botar un anaco','Historias, carreiras e niveis'],xente:['Con xente','Na casa ou en liña','Na tele, na mesa ou cada quen no seu móbil'],musica:['Música e escena','Ópera, oído e impro','Ópera, coro, oído, instrumentos'],ferramentas:['Ferramentas','Cousas útiles','Serven para algo, que tamén fai falta'],
+ b:'O Belén',bt:'Os Reis veñen de camiño',br:'Os Reis xa chegaron!',feitos:(a,b)=>`${a} de ${b} feitos`,novo:'Novo',ok:'Feito hoxe',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele e móbiles',mob:'Varios móbiles',rk:'Ver os rankings',rkt:'Rankings',xogar:'Xogar a ',mais:'Ata Reis van chegando máis.',nada:'Non hai nada con iso. Proba cunha soa palabra, como «mapa», «tele» ou «ópera».',carga:'Cargando…',erro:'Non se puido cargar a lista. Comproba a conexión e toca aquí para probar outra vez.',
+ tr:'Minixogos na tele',dq:'Retos para coñecervos',ba:'Os móbiles na mesa',mo:'Un crime na casa'},
+es:{q:'¿Qué buscas?',todo:'A–Z',tt:'Todo, de la A a la Z',ts:n=>`${n} juegos y herramientas`,limpar:'Borrar',volver:'Volver',
+ reto:['Reto de hoy','Uno por día','Cada día uno nuevo, igual para todo el mundo'],rapido:['Un minuto y listo','Partidas cortas','Partidas cortas, desde el primer toque'],calma:['Con calma','Para echar un rato','Historias, carreras y niveles'],xente:['Con gente','En casa o en línea','En la tele, en la mesa o cada cual en su móvil'],musica:['Música y escena','Ópera, oído e impro','Ópera, coro, oído, instrumentos'],ferramentas:['Herramientas','Cosas útiles','Sirven para algo, que también hace falta'],
+ b:'El Belén',bt:'Los Reyes vienen de camino',br:'¡Los Reyes ya han llegado!',feitos:(a,b)=>`${a} de ${b} hechos`,novo:'Nuevo',ok:'Hecho hoy',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele y móviles',mob:'Varios móviles',rk:'Ver los rankings',rkt:'Rankings',xogar:'Jugar a ',mais:'Hasta Reyes van llegando más.',nada:'No hay nada con eso. Prueba con una sola palabra, como «mapa», «tele» u «ópera».',carga:'Cargando…',erro:'No se ha podido cargar la lista. Comprueba la conexión y toca aquí para probar otra vez.',
+ tr:'Minijuegos en la tele',dq:'Retos para conoceros',ba:'Los móviles en la mesa',mo:'Un crimen en casa'},
+ca:{q:'Què busques?',todo:'A–Z',tt:'Tot, de la A a la Z',ts:n=>`${n} jocs i eines`,limpar:'Esborrar',volver:'Tornar',
+ reto:["Repte d'avui",'Un per dia','Cada dia un de nou, igual per a tothom'],rapido:['Un minut i llest','Partides curtes','Partides curtes, des del primer toc'],calma:['Amb calma','Per passar una estona','Històries, carreres i nivells'],xente:['Amb gent','A casa o en línia','A la tele, a taula o cadascú al seu mòbil'],musica:['Música i escena','Òpera, oïda i impro','Òpera, cor, oïda, instruments'],ferramentas:['Eines','Coses útils','Serveixen per a alguna cosa'],
+ b:'El pessebre',bt:'Els Reis són de camí',br:'Els Reis ja han arribat!',feitos:(a,b)=>`${a} de ${b} fets`,novo:'Nou',ok:'Fet avui',min:t=>t===1?'1 minut':t>=30?'mitja hora':t+' minuts',tele:'Tele i mòbils',mob:'Diversos mòbils',rk:'Veure els rànquings',rkt:'Rànquings',xogar:'Jugar a ',mais:"Fins a Reis n'aniran arribant més.",nada:'No hi ha res amb això. Prova amb una sola paraula, com «mapa», «tele» o «òpera».',carga:'Carregant…',erro:"No s'ha pogut carregar la llista. Comprova la connexió i toca aquí per tornar-ho a provar.",
+ tr:'Minijocs a la tele',dq:'Reptes per conèixer-vos',ba:'Els mòbils a taula',mo:'Un crim a casa'},
+eu:{q:'Zer bilatzen duzu?',todo:'A–Z',tt:'Dena, Atik Zra',ts:n=>`${n} joko eta tresna`,limpar:'Ezabatu',volver:'Itzuli',
+ reto:['Gaurko erronka','Bat egunean','Egunero berri bat, denontzat bera'],rapido:['Minutu batean','Partida laburrak','Partida laburrak, lehen ukitutik'],calma:['Lasai','Tarte bat pasatzeko','Istorioak, lasterketak eta mailak'],xente:['Jendearekin','Etxean edo sarean','Telebistan, mahaian edo nork bere mugikorrean'],musica:['Musika','Opera eta inpro','Opera, abesbatza, belarria, instrumentuak'],ferramentas:['Tresnak','Gauza erabilgarriak','Zerbaitetarako balio dute'],
+ b:'Jaiotza',bt:'Erregeak bidean datoz',br:'Erregeak iritsi dira!',feitos:(a,b)=>`${b}tik ${a} eginda`,novo:'Berria',ok:'Gaur eginda',min:t=>t===1?'minutu 1':t>=30?'ordu erdi':t+' minutu',tele:'Telebista eta mugikorrak',mob:'Hainbat mugikor',rk:'Ikusi sailkapenak',rkt:'Sailkapenak',xogar:'Jokatu: ',mais:'Errege egunera arte gehiago iritsiko dira.',nada:'Ez dago horrelakorik. Saiatu hitz bakar batekin: «mapa», «tele» edo «opera».',carga:'Kargatzen…',erro:'Ezin izan da zerrenda kargatu. Egiaztatu konexioa eta ukitu hemen berriro saiatzeko.',
+ tr:'Minijokoak telebistan',dq:'Elkar ezagutzeko',ba:'Mugikorrak mahaian',mo:'Krimen bat etxean'}};
+const QN={'1 ou máis':['1 o más','1 o més','1 edo gehiago'],'Só ti':['Solo tú','Només tu','Zu bakarrik'],'1 ou 2':['1 o 2','1 o 2','1 edo 2'],'1 a 6':['1 a 6','1 a 6','1-6'],'1 a 4':['1 a 4','1 a 4','1-4'],'1 a 8':['1 a 8','1 a 8','1-8'],'3 a 12':['3 a 12','3 a 12','3-12'],'2 a 16':['2 a 16','2 a 16','2-16'],'4 a 20':['4 a 20','4 a 20','4-20'],'Ata 20':['Hasta 20','Fins a 20','20 arte'],'En grupo':['En grupo','En grup','Taldean'],'2, por quendas':['2, por turnos','2, per torns','2, txandaka'],'En comunidade':['En comunidad','En comunitat','Komunitatean'],'En equipo':['En equipo','En equip','Taldean']};
+// apartado: [id, cor, texto escuro?, que apps entran]
+const AP=[['reto','#edb953',1,a=>a.diario||a.d.includes('diarios')],['rapido','#5b86c9',0,a=>a.d.includes('urxencias')||(a.t&&a.t<=3&&a.d[0]!=='arquivo')],['calma','#1f5a50',0,a=>a.d.includes('longa')],['xente','#43367f',0,a=>a.d.includes('convivencia')||(a.g&&a.d[0]==='culturais'&&a.t>=10)],['musica','#8a2f42',0,a=>a.d.includes('culturais')||/teatro|impro/.test(a.k)],['ferramentas','#2f8f86',0,a=>a.d.includes('tecnica')]];
+const CATRO=[['tr','Trangalladas','#edb953',1],['dq','De quen vés sendo','#3a2f6e'],['ba','Barullo','#4a6fb0'],['mo','Foi o mordomo','#1f4a45']];
+const I={xente:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="4.600" r="3.100"/><path d="M2 14.600c0-3.400 2.600-5.600 6-5.600s6 2.200 6 5.600z"/></svg>',tempo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.200"/><path d="M8 4.400V8l2.400 1.700"/></svg>',tele:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.600" y="3" width="12.800" height="8.400" rx="1"/><path d="M5.500 14h5"/></svg>',copa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12v2h4v4a5 5 0 0 1-5 5 6 6 0 0 1-3.500 2.700V18H17v4H7v-4h3.500v-2.300A6 6 0 0 1 7 13a5 5 0 0 1-5-5V4h4zM4 6v2a3 3 0 0 0 2 2.800V6zm16 0h-2v4.800A3 3 0 0 0 20 8z"/></svg>',
+ frecha:'<svg viewBox="0 0 11 20" aria-hidden="true"><path d="M1.500 1.500L9.500 10L1.500 18.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',atras:'<svg viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2L2 11l9 9"/></svg>',x:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'};
+const VER=new URLSearchParams(location.search).get('ver'),DESF=VER?Date.parse(VER+(VER.length>10?':00+01:00':'T12:00:00+01:00'))-Date.now():0,agora=()=>Date.now()+DESF;
 let L='gl';try{L=localStorage.getItem('cag-lingua')||'gl'}catch(_){} if(!T[L])L='gl';
-const $=q=>document.querySelector(q);
-function pinta(){const t=T[L];document.documentElement.lang=L;$('#tit').textContent=t.t;
-$('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${Object.keys(NOMES).filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
-$('#m').innerHTML=J.map(([k,n,u,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" href="https://${u}.vercel.app" data-nome="${n}" target="_blank" rel="noopener"><b>${n}</b><small>${t[k]}</small><img src="/xogos/${k}.webp?v=2" alt=""></a>`).join('');
-$('#bel').innerHTML=`<img src="/noitevella/belen.webp" alt=""><span><b>${t.b}</b><small>${t.bt}</small></span><svg viewBox="0 0 11 20" aria-hidden="true"><path d="M1.500 1.500L9.500 10L1.500 18.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},
+plano=s=>s.toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ').replace(/[\u0300-\u036f\u00AD]/g,''),hoxe=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date(agora()));
+let APPS=null,ERRO=false,CLICS={},por={};
+/* ---------- datos: APPS, LOGOS e calendario saen de index.html ---------- */
+function anaco(s,ini,fin){const i=s.indexOf(ini);if(i<0)throw Error(ini);const a=i+ini.length-1;return Function('return ('+s.slice(a,s.indexOf(fin,a)+fin.length-1)+')')()}
+async function cargar(){ERRO=false;try{const r=await fetch('/index.html',{cache:'no-cache'});if(!r.ok)throw Error(r.status);const s=await r.text(),logos=anaco(s,'const LOGOS = {','\n};'),adv=anaco(s,'const ADVENTO = [','];'),nad=anaco(s,'const NADAL = {','\n};'),lim=n=>n.replace(/\u00AD/g,''),sae={};
+ adv.forEach((n,i)=>sae[lim(n)]=Date.parse(`2026-12-${String(i+1).padStart(2,'0')}T00:00:00+01:00`));nad.arbore.forEach(([n])=>sae[n]=Date.parse('2026-12-25T00:00:00+01:00'));
+ for(const k in nad.dias)nad.dias[k].forEach((n,i,l)=>sae[n]=Date.parse(`${k[0]==='1'?2026:2027}-${k}T00:00:00+01:00`)+i*864e5/l.length);
+ nad.reis.forEach(c=>c[4].forEach(n=>sae[n]=Date.parse('2027-01-06T00:00:00+01:00')));
+ const t=agora();APPS=anaco(s,'const APPS = [','\n];').filter(a=>!a.encamino).map(a=>{const id=lim(a.nome),f=FICHAS[id]||{d:['arquivo'],f:a.desc||'',q:'',t:0,k:''};return{...a,id,...f,img:a.logo||logos[a.nome]||'',sae:sae[id]??Date.parse('2027-01-07T00:00:00+01:00')}}).filter(a=>a.sae<=t);
+ por={};for(const a of APPS){por[a.id]=a;a.pl=plano(a.id);a.bus=' '+plano([a.id,a.f,a.desc||'',a.k,...(window.FRASES[a.id]||[]),a.diario?'diario reto hoxe hoy avui gaur':'',a.g?'grupo amigos familia multixogador multijugador xente gente':'',a.ranking?'ranking':'',a.e==='tele'?'tele television':''].join(' ')).replace(/[^a-zñ0-9&]+/g,' ')+' '}
+ pinta();fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_estatisticas',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.clics){for(const c of r.clics)CLICS[c.nome]=c.n;if(scrollY<30&&!$('#q').value)pinta()}}).catch(()=>{})
+}catch(e){ERRO=true;pinta()}}
+const clave=a=>a.pl.replace(/^[^a-zñ0-9]+/,''),az=(x,y)=>clave(x).localeCompare(clave(y),'gl',{numeric:true}),pop=(x,y)=>(CLICS[y.nome]||0)-(CLICS[x.nome]||0)||az(x,y),feito=a=>a.diario&&(ler('cagando-visitas',{})[a.nome]===hoxe()),novo=a=>agora()-a.sae<2.5*864e5,li=Object.keys(NOMES);
+const ligaz=a=>`href="${esc(a.url)}" data-nome="${esc(a.nome)}" target="_blank" rel="noopener"`;
+function fila(a,t){const k=li.indexOf(L)-1,fr=L==='gl'?a.f:(window.FRASES[a.id]||[])[k]||a.f,q=L==='gl'?a.q:(QN[a.q]||[])[k]||a.q,dt=[];if(q)dt.push(`<span>${I.xente}${esc(q)}</span>`);if(a.t)dt.push(`<span>${I.tempo}${t.min(a.t)}</span>`);if(a.e)dt.push(`<span>${I.tele}${a.e==='tele'?t.tele:t.mob}</span>`);
+ return`<li class="li"><a ${ligaz(a)} style="--c:${esc(a.cor)}"><img src="${esc(a.img)}" alt="" loading="lazy"><span class="tx"><b>${esc(a.id)}${feito(a)?`<i class="ok">${t.ok}</i>`:novo(a)?`<i>${t.novo}</i>`:''}</b><span class="fr">${esc(fr)}</span>${dt.length?`<span class="dt">${dt.join('')}</span>`:''}</span></a></li>`}
+const espera=t=>ERRO?`<button type="button" class="nota" data-outra style="width:100%">${t.erro}</button>`:`<p class="nota" role="status">${t.carga}</p>`;
+function buscar(txt,t){if(!APPS)return espera(t);const B=new Set('a o as os un unha de do da e y i en no na con para que el la los las xogo juego joc app'.split(' '));let p=plano(txt).split(/[^a-zñ0-9&]+/).filter(Boolean);const u=p.filter(w=>!B.has(w));if(u.length)p=u;
+ const pt=a=>{let n=0;for(const w of p){if(clave(a).startsWith(w))n+=8;else if(a.pl.includes(w))n+=5;else if(a.bus.includes(' '+w))n+=2;else return 0}return n},r=APPS.map(a=>[pt(a),a]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]||pop(x[1],y[1]));
+ return r.length?`<ul>${r.map(x=>fila(x[1],t)).join('')}</ul>`:`<p class="nota">${t.nada}</p>`}
+function casa(t){return`<nav class="aps">${AP.map(([id,c,o,f])=>{let s=t[id][1];if(id==='reto'&&APPS){const d=APPS.filter(f),n=d.filter(feito).length;if(n)s=t.feitos(n,d.length)}return`<a class="ap${o?' osc':''}" style="--c:${c}" href="#${id}"><img src="/xogos/a-${id}.webp?v=1" alt=""><span><b>${t[id][0]}</b><small>${s}</small></span></a>`}).join('')}</nav>`}
+const volve=t=>`<a class="volve" href="#" aria-label="${t.volver}">${I.atras}</a>`;
+function apartado(id,t){const A=AP.find(x=>x[0]===id);
+ if(!A){let l='',ant='';if(APPS)for(const a of[...APPS].sort(az)){let c=clave(a)[0].toUpperCase();if(/\d/.test(c))c='0–9';if(c!==ant)l+=`<li class="letra">${ant=c}</li>`;l+=fila(a,t)}
+  return`<div class="cab sen osc" style="--c:#ffcf4a;min-height:72px">${volve(t)}<div class="tx"><h2>${t.tt}</h2>${APPS?`<p>${t.ts(APPS.length)}</p>`:''}</div></div>${APPS?`<ul>${l}</ul>`:espera(t)}`}
+ const cab=`<div class="cab${A[2]?' osc':''}" style="--c:${A[1]}">${volve(t)}<div class="tx"><h2>${t[id][0]}</h2><p>${t[id][2]}</p></div><div class="im"><img src="/xogos/a-${id}.webp?v=1" alt=""></div></div>`;
+ if(!APPS)return cab+espera(t);let l=APPS.filter(A[3]).sort(pop),ex='';
+ if(id==='reto'){l.sort((a,b)=>feito(a)-feito(b));ex=`<button type="button" class="copa" id="verrk">${I.copa}${t.rk}</button>`}
+ if(id==='xente'){const q=CATRO.filter(c=>por[c[1]]);ex=`<div class="catro">${q.map(([k,n,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" ${ligaz(por[n])}><span><b>${n}</b><small>${t[k]}</small></span><img src="/xogos/${k}.webp?v=2" alt=""></a>`).join('')}</div>`;l=l.filter(a=>!q.some(c=>c[1]===a.id))}
+ return cab+ex+`<ul>${l.map(a=>fila(a,t)).join('')}</ul>${agora()<Date.parse('2027-01-06T00:00:00+01:00')?`<p class="nota">${t.mais}</p>`:''}`}
+function pinta(){const t=T[L],q=$('#q'),v=q.value.trim(),h=location.hash.slice(1),en=!v&&!h;document.documentElement.lang=L;document.body.classList.toggle('casa',en);q.placeholder=t.q;q.setAttribute('aria-label',t.q);$('#limpar').hidden=!v;$('#limpar').setAttribute('aria-label',t.limpar);$('#todo').textContent=t.todo;$('#todo').setAttribute('aria-label',t.tt);$('#todo').hidden=!v&&h==='todo';
+$('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${li.filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
+$('#m').innerHTML=v?buscar(v,t):h?apartado(h,t):casa(t);
+$('#bel').innerHTML=`<img src="/noitevella/belen.webp" alt=""><span><b>${t.b}</b><small>${agora()<Date.parse('2027-01-06T00:00:00+01:00')?t.bt:t.br}</small></span>${I.frecha}`;$('#bel').hidden=!en&&!!v}
+function rankings(){const t=T[L],d=$('#rk'),l=APPS.filter(a=>a.ranking).sort(pop);if(!l.length)return;let el=ler('cagando-ranking-elixido',null);if(!l.some(a=>a.nome===el))el=l[0].nome;
+ d.innerHTML=`<div class="rc">${t.rkt}<button type="button" aria-label="${t.volver}">${I.x}</button></div><div class="rs">${l.map(a=>`<button type="button" data-n="${esc(a.nome)}" aria-label="${esc(a.id)}" style="--c:${esc(a.cor)}"><img src="${esc(a.img)}" alt=""></button>`).join('')}</div><iframe title="${t.rkt}" referrerpolicy="no-referrer"></iframe><a class="ir" target="_blank" rel="noopener"></a>`;
+ const pon=n=>{const a=l.find(x=>x.nome===n);d.querySelectorAll('[data-n]').forEach(b=>{const s=b.dataset.n===n;b.setAttribute('aria-pressed',s);if(s)b.scrollIntoView({inline:'center',block:'nearest'})});d.querySelector('iframe').src=a.ranking;const x=d.querySelector('.ir');x.href=a.url;x.dataset.nome=a.nome;x.textContent=t.xogar+a.id;try{localStorage.setItem('cagando-ranking-elixido',JSON.stringify(n))}catch(_){}};
+ d.onclick=e=>{const b=e.target.closest('[data-n]');if(b&&b.tagName==='BUTTON')pon(b.dataset.n);else if(e.target===d||e.target.closest('.rc button'))d.close()};d.onclose=()=>d.innerHTML='';d.showModal();pon(el)}
 $('#ban').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('cag-lingua',L)}catch(_){}$('#ban').classList.remove('on');pinta()}else $('#ban').classList.toggle('on')};
-document.addEventListener('click',e=>{if(!e.target.closest('#ban'))$('#ban').classList.remove('on')});
-pinta();
+document.addEventListener('click',e=>{if(!e.target.closest('#ban'))$('#ban').classList.remove('on');if(e.target.closest('#verrk'))rankings();if(e.target.closest('[data-outra]')){ERRO=false;pinta();cargar()}
+ const v=e.target.closest('a[href="#"]');if(v){e.preventDefault();$('#q').value='';if(location.hash){if(DENTRO)history.back();else{history.pushState(null,'',location.pathname+location.search);pinta();scrollTo(0,0)}}else{pinta();scrollTo(0,0)}}});
+let DENTRO=0,tq=0;addEventListener('popstate',()=>{if(!location.hash){$('#q').value='';pinta()}});addEventListener('hashchange',e=>{DENTRO=location.hash&&!new URL(e.oldURL).hash?1:0;$('#q').value='';pinta();scrollTo(0,0)});
+$('#q').oninput=()=>{clearTimeout(tq);tq=setTimeout(pinta,80)};$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};$('#limpar').onclick=()=>{$('#q').value='';pinta();$('#q').focus()};
+addEventListener('pageshow',e=>{if(e.persisted)pinta()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&APPS&&!$('#rk').open){const y=scrollY;pinta();scrollTo(0,y)}});
+const CHAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
+pinta();cargar();
 // contas: a visita do día e os xogos abertos, coma na portada de sempre
 {const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo',rpc=(f,b)=>fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/'+f,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});
 {const k='cagando-visita-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());let v=0;try{v=localStorage.getItem(k)==='1'}catch(_){}if(!v)rpc('cag_visita',{sumar:true}).then(r=>{if(r.ok)try{localStorage.setItem(k,'1')}catch(_){}}).catch(()=>{})}
