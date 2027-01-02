@@ -5,111 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cagando</title>
 <meta name="description" content="Xogos e ferramentas gratis, ordenados: o reto de hoxe, un minuto, con calma, con xente, música e escena, e cousas útiles.">
-<meta name="theme-color" content="#241a45">
+<meta name="theme-color" content="#bfd3c2">
 <meta property="og:title" content="Cagando: hai xogo para todos">
 <meta property="og:description" content="Xogos e ferramentas gratis, no móbil e sen instalar nada.">
 <meta property="og:image" content="https://cagar.vercel.app/xogos/og.jpg">
-<!-- PORTADA ORDENADA de Cagando (dende o 2/1/2027; ver o salto en index.html). Enderezo fixo: /xogos
-     - As apps, enderezos, iconas, retos e rankings lense de APPS e LOGOS en index.html; os apartados e as frases, de oficina-datos.js (galego) e xogos/frases.js (es, ca, eu).
-     - O que aínda non saíu no calendario (ADVENTO e NADAL en index.html) NON se amosa, para non dar pistas. Probas: ?ver=2027-01-06T12:00 finxe a data.
-     - As escenas dos apartados son xogos/a-*.webp. -->
+<!-- PORTADA de Cagando (dende o 2/1/2027; ver o salto en index.html). Enderezo fixo: /xogos. Dous sitios e nada máis:
+     1) OS DÍAS (#dia-1 … #dia-6): un caixón por día, con frechas. Os caixóns son renders 3D propios: xogos/d<N>-0.webp (pechado) e -1 (aberto).
+     2) O CENTRO (#centro): todo o que saíu, cada app nun só andel, con buscador e filtros. Dende o 7/1 é o que se abre de entrada.
+     - Apps, enderezos, iconas e rankings lense de index.html; textos das fichas, de oficina-datos.js e xogos/frases.js.
+     - O que aínda non saíu NON se nomea. Probas: ?ver=2027-01-06T12:00 finxe a data. -->
 <link rel="icon" href="/xogos/icona.png">
 <link rel="apple-touch-icon" href="/xogos/icona.png">
 <link rel="preload" href="/tarxeta/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bri;font-weight:800;src:url(/tarxeta/bricolage-800.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Bri;font-weight:600;src:url(/tarxeta/bricolage-600.woff2) format('woff2');font-display:swap}
+:root{--ac:#bfd3c2;--ac2:#a9c0ae;--ti:#10261d;--me:#3b574a;--ve:#1d5140;--ro:#c8281e;--pa:#f4efe1;--la:#b8862f}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:#241a45;-webkit-text-size-adjust:100%}
-body{font-family:Bri,system-ui,sans-serif;font-weight:600;color:#fff;background:#241a45;min-height:100vh;min-height:100dvh;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(6px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
-body.casa{height:100vh;height:100dvh;min-height:540px}
+html{background:var(--ac);-webkit-text-size-adjust:100%}
+body{font-family:Bri,system-ui,sans-serif;font-weight:600;color:var(--ti);background:var(--ac);min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(58px + env(safe-area-inset-bottom))}
+body.dias{height:100vh;height:100dvh;min-height:500px;display:flex;flex-direction:column;overflow-x:hidden}
 a,button,input{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
 button{border:0;background:none;cursor:pointer;padding:0;text-align:left}
-:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+:focus-visible{outline:3px solid var(--ro);outline-offset:2px}
 [hidden]{display:none!important}
-header{position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 2px}
-h1{font-weight:800;font-size:33px;line-height:1;flex:1;letter-spacing:-.02em}h1 a{display:inline-block;padding:4px 0}
+header{display:flex;align-items:center;gap:8px;height:48px;padding:0 10px 0 14px;max-width:900px;width:100%;margin:0 auto;position:relative;z-index:6;flex:none}
+h1{font-weight:800;font-size:30px;line-height:1;flex:1;letter-spacing:-.02em}
 .mc{width:46px;display:block;padding:6px 0;line-height:0}.mc img,.mc svg{width:100%;height:auto;display:block;border-radius:3px}
 .ban{position:relative}.ban>button{width:44px;height:44px;display:grid;place-items:center}.ban svg{width:27px;height:18px;display:block;border-radius:3px}
-.ban div{position:absolute;right:0;top:44px;background:#120b28;border-radius:12px;display:none;padding:5px}.ban.on div{display:block}
+.ban div{position:absolute;right:0;top:44px;background:var(--ti);color:#fff;border-radius:8px;display:none;padding:5px}.ban.on div{display:block}
 .ban div button{display:flex;align-items:center;gap:10px;padding:11px 16px 11px 10px;width:100%;font-size:16px}
-.busca{display:flex;gap:8px}
-.busca label{flex:1;position:relative;display:block}
-.busca label svg{position:absolute;left:13px;top:12px;width:20px;height:20px;pointer-events:none;color:#6a5f8c}
-.busca input{width:100%;height:44px;border:0;border-radius:22px;background:#fff;color:#241a45;padding:0 40px 0 42px;font-size:17px;outline-offset:2px;-webkit-appearance:none;appearance:none}
-.busca input::placeholder{color:#6a5f8c;opacity:1}.busca input::-webkit-search-cancel-button{display:none}
-#limpar{position:absolute;right:2px;top:2px;width:40px;height:40px;display:grid;place-items:center;color:#241a45}#limpar svg{position:static;width:16px;height:16px;color:inherit}
-.todo{background:#ffcf4a;color:#241a45;border-radius:22px;height:44px;padding:0 17px;font-weight:800;font-size:17px;white-space:nowrap;display:flex;align-items:center}
-main{flex:1;min-height:0;display:flex;flex-direction:column}
-.aps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:9px}
-.ap{overflow:hidden;border-radius:18px;background:var(--c);display:flex;flex-direction:column;min-height:0;transition:transform .12s}
-.ap img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 0;display:block}
-.ap span{padding:6px 11px 8px;display:block}
-.ap b{display:block;font-weight:800;font-size:clamp(17px,4.900vw,25px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
-.ap small{display:block;font-size:clamp(12.500px,3.500vw,16px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ap.osc{color:#241a45}.ap:active,.bel:active,.x:active,.li>a:active{transform:scale(.98)}
-.bel{display:flex;align-items:center;gap:12px;background:#17683f;border-radius:18px;overflow:hidden;height:66px;flex:none;padding-right:14px;transition:transform .12s}
-.bel img{width:116px;height:66px;object-fit:cover;flex:none}.bel span{min-width:0}
-.bel b{display:block;font-weight:800;font-size:20px;line-height:1}.bel small{display:block;font-size:13.500px;line-height:1.15;margin-top:3px}
-.bel svg{width:10px;flex:none;margin-left:auto}
-/* dentro dun apartado */
-.cab{position:relative;display:flex;align-items:stretch;overflow:hidden;border-radius:18px;background:var(--c);min-height:104px;margin-bottom:10px}
-.cab.osc{color:#241a45}
-.cab .tx{flex:1;padding:12px 4px 12px 52px;align-self:center}.cab h2{font-weight:800;font-size:clamp(23px,6.600vw,32px);line-height:1;letter-spacing:-.015em}.cab p{font-size:15px;line-height:1.2;margin-top:5px}
-.cab img{width:40%;max-width:210px;object-fit:cover;object-position:50% 0;min-height:104px;align-self:stretch;height:auto;position:relative}
-.cab .im{width:40%;max-width:210px;flex:none;position:relative}.cab .im img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.volve{position:absolute;left:4px;top:0;bottom:0;width:46px;display:grid;place-items:center;z-index:1}.volve svg{width:13px}
-.cab.sen .tx{padding-right:16px}
-.catro{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
-.x{position:relative;overflow:hidden;border-radius:16px;background:var(--c);display:flex;flex-direction:column;transition:transform .12s}
-.x img{width:100%;height:clamp(84px,25vw,170px);object-fit:cover;object-position:50% 15%;display:block;order:-1}
-.x span{padding:7px 10px 9px}.x b{display:block;font-weight:800;font-size:clamp(16.500px,4.600vw,23px);line-height:1}.x small{display:block;font-size:13px;line-height:1.15;margin-top:3px}
-.x.osc{color:#241a45}
-ul{list-style:none;padding:0;display:grid;gap:7px}
-@media(min-width:620px){ul{grid-template-columns:1fr 1fr}}
-.li>a{display:flex;align-items:center;gap:12px;background:#33275c;border-radius:16px;padding:9px 12px 9px 9px;min-height:78px;height:100%;transition:transform .12s}
-.li img{width:60px;height:60px;border-radius:14px;object-fit:contain;background:var(--c);flex:none}
-.li .tx{min-width:0;flex:1}.li b{display:block;font-weight:800;font-size:18.500px;line-height:1.05}
-.li .fr{display:block;font-size:14.500px;line-height:1.18;margin-top:2px;color:#e6e0f5}
-.li .dt{display:flex;flex-wrap:wrap;gap:2px 11px;font-size:13px;color:#bdb2dd;margin-top:3px;line-height:1.2}.li .dt span{display:inline-flex;align-items:center;gap:4px}.li .dt svg{width:13px;height:13px}
-.li i{font-style:normal;background:#ffcf4a;color:#241a45;border-radius:9px;font-size:12.500px;padding:1px 7px 2px;margin-left:7px;vertical-align:2px;white-space:nowrap;display:inline-block;font-weight:600}.li i.ok{background:#3fae6f;color:#06240f}
-.nota{padding:14px 6px 4px;font-size:15px;line-height:1.3;color:#d6cdef;text-align:center}
-.copa{display:flex;align-items:center;justify-content:center;gap:9px;background:#ffcf4a;color:#241a45;width:100%;min-height:48px;border-radius:24px;font-weight:800;font-size:17px;margin-bottom:10px}.copa svg{width:20px;height:20px}
-.letra{grid-column:1/-1;font-weight:800;font-size:20px;color:#ffcf4a;padding:8px 4px 0;line-height:1}
-dialog{border:0;padding:0;background:#33275c;color:#fff;border-radius:20px;width:min(560px,calc(100vw - 20px));height:min(760px,calc(100dvh - 30px));margin:auto;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(10,5,25,.7)}
+/* ---- os días: un caixón por día ---- */
+.pd{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;width:min(100%,560px);margin:0 auto;flex:none;padding:0 4px}
+.pd p{font-size:16px;line-height:1.1}.pd h2{font-weight:800;font-size:clamp(34px,10.500vw,50px);line-height:.95;letter-spacing:-.03em}
+.fl{width:48px;height:48px;border-radius:50%;background:var(--ve);color:#fff;display:grid;place-items:center;margin:auto}.fl svg{width:14px;height:24px}.fl:active{background:var(--ti)}.fl[disabled]{visibility:hidden}
+.cx{flex:1;min-height:0;display:grid;place-items:center;padding:6px 0;touch-action:pan-y}
+.ca{position:relative;aspect-ratio:1000/1164;width:min(calc(100vw - 18px),560px,var(--w,100vw));container-type:inline-size;filter:drop-shadow(0 5px 6px #10261d55)}
+.ca>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.ca.ent{animation:ent .28s cubic-bezier(.2,.8,.3,1)}@keyframes ent{from{transform:translateX(var(--d));opacity:.2}}
+.ob{position:absolute;display:block}.ob:active{background:#fff3;border-radius:10px}
+.et{position:absolute;left:var(--x);top:var(--y);width:var(--a);height:10.100%;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;text-align:center;color:#1b1710;pointer-events:none;white-space:nowrap}
+.et b{font-weight:800;font-size:5cqw;line-height:1.02;letter-spacing:-.01em}.et.lg b{font-size:4.500cqw}.et small{font-size:max(11.500px,3.250cqw);line-height:1.1;color:#4a4232}
+.rn{position:absolute;top:88.600%;width:28%;text-align:center;color:#fff;transform:translateX(-50%);font-weight:800;font-size:4.300cqw;line-height:1;pointer-events:none}.rn small{display:block;font-weight:600;font-size:max(11.500px,3cqw);color:#f3cf7e;margin-top:2px}
+.pe{flex:none;text-align:center;font-size:15px;line-height:1.2;padding:0 16px 8px;min-height:26px}.pe a,.pe button{text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+/* ---- o centro ---- */
+.cen{max-width:900px;margin:0 auto;padding:0 12px 14px}
+.sig{font-size:14.500px;line-height:1.18;color:var(--me);padding:0 2px 8px}.sig b{color:var(--ro);font-weight:800}
+.fx{position:sticky;top:0;z-index:4;background:var(--ac);padding:6px 0 8px;margin:0 -12px;padding-inline:12px}
+.fx label{position:relative;display:block}.fx label svg{position:absolute;left:13px;top:13px;width:20px;height:20px;pointer-events:none;color:var(--me)}
+.fx input{width:100%;height:46px;border:2px solid var(--ve);border-radius:6px;background:#fff;color:var(--ti);padding:0 10px 0 41px;font-size:16px;-webkit-appearance:none;appearance:none}.fx input::placeholder{color:var(--me);opacity:1}.fx input::-webkit-search-cancel-button{display:none}
+#limpar{position:absolute;right:1px;top:1px;width:44px;height:44px;display:grid;place-items:center}#limpar svg{position:static;width:15px;height:15px;color:inherit}
+.fi{display:flex;gap:6px;margin-top:8px}.fi a{flex:1 1 auto;height:42px;padding:0 6px;border-radius:6px;border:2px solid var(--ve);display:grid;place-items:center;font-size:clamp(14px,3.900vw,17px);white-space:nowrap}.fi a[aria-current]{background:var(--ve);color:#fff}
+.le{margin-top:10px;background:#a5bcaa;border-radius:8px;box-shadow:inset 0 2px 5px #10261d40,inset 0 0 0 1px #8aa491;padding:0 6px 8px}
+.le h2{display:flex;align-items:baseline;gap:8px;width:max-content;max-width:100%;margin:0 auto 8px;background:var(--pa);border:3px solid var(--la);border-top:0;border-radius:0 0 4px 4px;padding:5px 12px 5px;font-weight:800;font-size:18px;line-height:1.05;color:#1b1710}.le h2 i{font-style:normal;font-weight:600;font-size:15px;color:#6a5b3a}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 4px}
+.it{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:3px 1px;position:relative;width:100%}.it:active img{transform:translateY(2px);box-shadow:0 1px 0 #0006}
+.it img,.sh .gi,.li img{object-fit:cover;background:var(--c)}
+.it img{width:62px;height:62px;border-radius:17px;box-shadow:0 3px 0 #10261d59,0 5px 7px #10261d4d,inset 0 1px #fff;transition:transform .1s}
+.it span{font-size:13.500px;line-height:1.05}.it span.lg{font-size:12px;letter-spacing:-.02em}
+.it em{position:absolute;top:-2px;left:calc(50% + 8px);font-style:normal;font-size:11.500px;background:var(--ro);color:#fff;border-radius:3px;padding:1px 5px 2px}.it em.ok{background:var(--ve)}
+.cp{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--ve);color:#fff;width:100%;min-height:46px;border-radius:6px;font-size:16.500px;margin-top:10px}.cp svg{width:19px;height:19px}.cp.cl{background:none;color:var(--ti);border:2px solid var(--ve)}
+ul{list-style:none;padding:0;display:grid;gap:6px;margin-top:10px}
+.li button{display:flex;align-items:center;gap:12px;background:var(--pa);border-radius:8px;padding:8px 12px 8px 8px;width:100%;min-height:72px}.li img{width:56px;height:56px;border-radius:14px;flex:none}.li b{display:block;font-weight:800;font-size:18px;line-height:1.05}.li span span{display:block;font-size:14.500px;line-height:1.18;color:#4a4232;margin-top:2px}
+.nota{padding:18px 8px;font-size:15.500px;line-height:1.3;text-align:center;width:100%}
+/* ---- pestanas ---- */
+.ps{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--ti);color:#cfe0d3;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.ps a{flex:1;max-width:280px;height:58px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;border-top:4px solid transparent}.ps a[aria-current]{color:#fff;border-color:#e5483b;font-weight:800}.ps svg{width:24px;height:24px}
+/* ---- fichas ---- */
+dialog{border:0;padding:0;color:#1b1710;background:var(--pa)}dialog::backdrop{background:#0b1a14b3}
+.sh{width:min(100vw,520px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));overflow:auto}@media(min-width:620px){.sh{margin:auto;border-radius:16px}}
+.sh[open]{animation:sob .22s cubic-bezier(.2,.8,.3,1)}@keyframes sob{from{transform:translateY(40px);opacity:.3}}
+.px{position:absolute;right:6px;top:6px;width:44px;height:44px;display:grid;place-items:center}.px svg{width:17px}
+.sh .tp{display:flex;gap:14px;align-items:center;padding-right:34px}.sh .gi{width:92px;height:92px;border-radius:25px;flex:none;box-shadow:0 4px 0 #10261d40,0 6px 9px #10261d40}
+.sh .nn{font-size:14px;color:#6a5b3a}.sh h3{font-weight:800;font-size:27px;line-height:1;letter-spacing:-.02em}.sh .fr{font-size:16.500px;line-height:1.2;margin-top:5px}
+.dt{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:#4a4232;margin:14px 0 2px}.dt span{display:inline-flex;align-items:center;gap:6px}.dt svg{width:15px;height:15px}
+.ab{display:grid;place-items:center;background:var(--ro);color:#fff;font-weight:800;font-size:20px;min-height:54px;border-radius:8px;margin-top:12px}
+.du{display:flex;gap:8px;margin-top:8px}.du button,.sis button{flex:1;min-height:46px;border:2px solid var(--ve);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;line-height:1.05;text-align:center;padding:4px 8px}.du svg{width:18px;height:18px;flex:none}
+.sis{display:flex;gap:6px;margin:14px 0 4px}.sis button[aria-pressed=true]{background:var(--ve);color:#fff}
+ol{padding:0;list-style:none;counter-reset:p}ol li{counter-increment:p;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid #d8ceb4;font-size:16.500px;line-height:1.22}ol li:before{content:counter(p);font-weight:800;font-size:24px;width:20px;flex:none;color:var(--ro)}ol li svg{width:34px;height:34px;flex:none;margin-left:auto;color:var(--ve)}
+.av{font-size:14.500px;line-height:1.25;color:#4a4232;margin-top:12px}
+.sh .gr{margin-top:16px}.sh .it span{font-size:13.500px}
+#rk{background:var(--ti);color:#fff;border-radius:14px;width:min(560px,calc(100vw - 20px));height:min(760px,calc(100dvh - 30px));margin:auto;overflow:hidden}#rk[open]{display:flex;flex-direction:column}
 .rc{display:flex;align-items:center;padding:8px 8px 6px 16px;font-weight:800;font-size:22px}.rc button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center}.rc svg{width:18px}
-.rs{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none;flex:none}.rs::-webkit-scrollbar{display:none}
+.rs{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;flex:none}.rs::-webkit-scrollbar{display:none}
 .rs button{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;opacity:.55;background:var(--c)}.rs button[aria-pressed=true]{opacity:1;outline:3px solid #ffcf4a;outline-offset:1px}.rs img{width:100%;height:100%;object-fit:contain;display:block}
-dialog iframe{flex:1;border:0;background:#fff;width:100%}.ir{background:#ffcf4a;color:#241a45;font-weight:800;font-size:18px;text-align:center;padding:13px}
-/* especial do día: improvisación (2/1/2027). A escena é un render 3D propio: xogos/impro-*.webp */
-body.impro{background:#050507;max-width:none;padding:0;gap:0;min-height:100dvh;overflow-x:hidden}
-.impro header{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:calc(6px + env(safe-area-inset-top)) 12px 0;z-index:5}
-.impro h1{font-size:29px}.impro .busca,.impro #bel{display:none}.impro main{align-items:center}
-.esc{position:relative;width:min(100vw,620px,calc((100dvh - 168px)/1.2));aspect-ratio:1/1.2;flex:none;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.esc img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.esc .on{animation:acende 1.5s .35s both}
-@keyframes acende{0%{opacity:0}6%{opacity:.8}10%{opacity:.05}30%{opacity:.05}34%{opacity:1}40%{opacity:.25}48%{opacity:.3}52%,100%{opacity:1}}
-.esc h2{position:absolute;left:0;width:100%;top:9.500%;text-align:center;font-weight:600;font-size:clamp(13px,3.600vw,19px);color:#e9dcc0}
-.ob{position:absolute;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
-.ob:active .dy{transform:translateY(2px)}
-.dy{display:block;background:linear-gradient(#25262b,#0c0d10 18%,#0c0d10 80%,#000);color:#fff;font-weight:800;font-size:clamp(13.500px,3.900vw,21px);line-height:1;letter-spacing:.07em;text-transform:uppercase;padding:.42em .6em .46em;border-radius:2px;box-shadow:0 2px 0 #000,0 5px 12px #000c,inset 0 1px 0 #ffffff38;text-shadow:0 1px 1px #000,0 0 2px #fff8;white-space:nowrap;transform:rotate(var(--r));background-color:var(--d)}
-.dy.ve{background:linear-gradient(#f0524a,#c31f1d 18%,#b71a19 80%,#7d0d0d)}.dy.az{background:linear-gradient(#4f8ee6,#1f5cb8 18%,#1a52a8 80%,#0c2f66)}.dy.vd{background:linear-gradient(#3fb27a,#157a49 18%,#126d41 80%,#073e24)}
-.ob small{display:block;font-size:clamp(12.500px,3.400vw,17px);line-height:1.1;margin-top:5px;padding:2px 7px 3px;color:#fff;background:#050507c4;border-radius:2px;white-space:nowrap}
-.cintas{width:min(100%,600px);padding:4px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:8px 7px;flex:1;align-content:center;grid-auto-rows:45px}
-@media(min-height:780px){.cintas{grid-auto-rows:60px}}
-.ci{grid-column:span 2;min-height:43px;display:grid;place-items:center;text-align:center;background:linear-gradient(100deg,#efe8d6,#ddd4bd 40%,#eee7d5 70%,#d9cfb7);color:#15120d;font-weight:800;font-size:clamp(13.500px,3.800vw,19px);line-height:1;padding:4px 9px;transform:rotate(var(--r));clip-path:polygon(0 0,100% 0,98.500% 14%,100% 27%,98.300% 42%,99.800% 58%,98.400% 73%,100% 86%,99% 100%,0 100%,1.500% 87%,0 72%,1.600% 57%,.2% 43%,1.500% 29%,0 15%)}
-.ci.am{background:linear-gradient(100deg,#f3b21c,#e39d07 45%,#f2b01a 75%,#dc9705);grid-column:span 3}.ci.ros{background:linear-gradient(100deg,#e8405a,#cf2743 45%,#e53b56 75%,#c8213d);color:#fff;grid-column:span 3}
-.ci:active{filter:brightness(1.15)}
-@media(max-height:600px){.cintas{grid-auto-rows:38px;gap:6px 7px}.ci{min-height:38px}.esc h2{display:none}.bel,.bel img{height:54px}.ap span{padding:4px 10px 6px}.ap b{font-size:16.500px}.bel b{font-size:18px}.bel small{font-size:12.500px;margin-top:2px}.bel img{width:96px}}
+#rk iframe{flex:1;border:0;background:#fff;width:100%}.ir{background:#ffcf4a;color:#241a45;font-weight:800;font-size:18px;text-align:center;padding:13px}
+/* ao volver dunha app: levala ao inicio */
+#lev{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:8;max-width:520px;margin:auto;background:var(--pa);color:#1b1710;border-radius:12px;box-shadow:0 6px 18px #10261d80;display:flex;align-items:center;gap:10px;padding:8px 4px 8px 8px}#lev img{width:46px;height:46px;border-radius:12px;flex:none}#lev .s{flex:1;font-size:15px;line-height:1.15;min-height:44px;display:flex;align-items:center}#lev .s b{display:block;text-decoration:underline;text-underline-offset:3px}#lev .p{width:44px;height:44px;display:grid;place-items:center}#lev .p svg{width:14px}
+@media(max-height:600px){.pd h2{font-size:32px}.pd p{font-size:14.500px}header{height:44px}.pe{padding-bottom:3px;min-height:20px;font-size:13.500px}.ps a{height:50px}body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body class="casa">
-<header><h1><a href="#">cagando</a></h1><a class="mc" href="/conta.html" data-carne aria-label="O teu carné"></a><div class="ban" id="ban"></div></header>
-<div class="busca"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="limpar" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></label><a class="todo" id="todo" href="#todo"></a></div>
-<main id="m"></main>
-<a class="bel" id="bel" href="/?belen"></a>
-<dialog id="rk"></dialog>
+<body class="dias">
+<header><h1>cagando</h1><a class="mc" href="/conta.html" data-carne aria-label="O teu carné"></a><div class="ban" id="ban"></div></header>
+<main id="m" style="display:contents"></main>
+<nav class="ps" id="ps"></nav>
+<div id="lev" role="status" hidden></div>
+<dialog class="sh" id="sh"></dialog><dialog id="rk"></dialog>
 <script src="/oficina-datos.js?v=5"></script>
 <script src="/xogos/frases.js?v=1"></script>
 <script>
@@ -118,82 +110,140 @@ const BANDEIRAS={
  es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
  ca:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fcdd09"/><g fill="#da121a"><rect y="2.2" width="30" height="2.2"/><rect y="6.7" width="30" height="2.2"/><rect y="11.1" width="30" height="2.2"/><rect y="15.6" width="30" height="2.2"/></g></svg>',
  eu:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3.2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="2.6"/></svg>'};
+
 const NOMES={gl:'Galego',es:'Castellano',ca:'Català',eu:'Euskara'};
+/* ---------- os días: caixóns. Ao engadir un día: render en xogos/d<N>-0|1.webp (pechado|aberto) ----------
+   n: nome, u: enderezo, h: hora á que sae, t: [gl, es, ca, eu] */
+const DIAS={
+1:{t:['Silencio','Silencio','Silenci','Isiltasuna'],a:[['Foi o mordomo','https://foiomordomo.vercel.app',0,['Descobre quen foi','Descubre quién fue','Descobreix qui ha estat','Aurkitu nor izan den']],['In bocca al lupo','https://inboccalupo.vercel.app',0,['Xogo de óperas','Juego de óperas',"Joc d'òperes",'Opera jokoa']],['Chuletaria','https://chuletaria.vercel.app',0,['Axuda a copiar','Ayuda a copiar','Ajuda a copiar','Kopiatzen lagundu']],['Chis!','https://acaramelados.vercel.app',0,['Caramelos no concerto','Caramelos en el concierto','Caramels al concert','Gozokiak kontzertuan']]]},
+2:{t:['Impro','Impro','Impro','Inpro'],a:[['Escaleta','https://escaletasimpro.vercel.app',0,['Os tempos do show','Los tiempos del show','Els temps del xou','Ikuskizunaren denborak']],['ImproApp','https://improapp.vercel.app',6,['Ideas para a escena','Ideas para la escena',"Idees per a l'escena",'Eszenarako ideiak']],['Son do show','https://sondoxou.vercel.app',12,['Música e sons','Música y sonidos','Música i sons','Musika eta soinuak']],['Goboteca','https://goboteca.vercel.app',14,['Luces e gobos','Luces y gobos','Llums i gobos','Argiak eta goboak']]]},
+3:{t:['Pensar','Pensar','Pensar','Pentsatu'],a:[['Matamiolos','https://matamiolos.vercel.app',0,['Lóxica e pistas','Lógica y pistas','Lògica i pistes','Logika eta pistak']],['Xadrez','https://xadrezcoalicions.vercel.app',6,['Para catro','Para cuatro','Per a quatre','Lau jokalari']],['Minigolfo','https://minigolfo.vercel.app',12,['O burato móvese','El hoyo se mueve','El forat es mou','Zuloa mugitzen da']],['Terna','https://ternaset.vercel.app',18,['Tres que casen','Tres que casen','Tres que lliguin','Hiru bat datozenak']]]},
+4:{t:['Papel','Papel','Paper','Papera'],a:[['Particol','https://particol.vercel.app',0,['Partituras compartidas','Partituras compartidas','Partitures compartides','Partitura partekatuak']],['Rastral','https://ra5tral.vercel.app',8,['Papel pautado','Papel pautado','Paper pautat','Pentagrama-papera']],['Pedeefe','https://pedeefe.vercel.app',16,['Arranxa os teus PDF','Arregla tus PDF','Arregla els teus PDF','Konpondu zure PDFak']]]},
+5:{t:['Heroes','Héroes','Herois','Heroiak'],a:[['Axente KK','https://axentekk.vercel.app',0,['Multa cacas de can','Multa cacas de perro','Multa caques de gos','Txakur-kaken isunak']],['Sinapse','https://sinapserun.vercel.app',8,['Do estímulo ao músculo','Del estímulo al músculo',"De l'estímul al múscul",'Estimulutik muskulura']],['Mito Mito Gorgorito','https://mitomito.vercel.app',16,['Mitoloxía grega','Mitología griega','Mitologia grega','Greziar mitologia']]]},
+6:{t:['Reis','Reyes','Reis','Erregeak'],a:[]}};
+const REIS=[['ouro',['Melchor','Melchor','Melcior','Meltxor']],['incenso',['Gaspar','Gaspar','Gaspar','Gaspar']],['mirra',['Baltasar','Baltasar','Baltasar','Baltasar']]];
 const T={
-gl:{im:["Hoxe, especial improvisación", "Os tempos do show", "Ideas para a escena", "Música e sons", "Luces e gobos", "Buscar, da A ao Z"],q:'Que buscas?',todo:'A–Z',tt:'Todo, da A ao Z',ts:n=>`${n} xogos e ferramentas`,limpar:'Borrar',volver:'Volver',
- reto:['Reto de hoxe','Un por día','Cada día un novo, igual para todo o mundo'],rapido:['Un minuto e listo','Partidas curtas','Partidas curtas, dende o primeiro toque'],calma:['Con calma','Para botar un anaco','Historias, carreiras e niveis'],xente:['Con xente','Na casa ou en liña','Na tele, na mesa ou cada quen no seu móbil'],musica:['Música e escena','Ópera, oído e impro','Ópera, coro, oído, instrumentos'],ferramentas:['Ferramentas','Cousas útiles','Serven para algo, que tamén fai falta'],
- b:'O Belén',bt:'Os Reis veñen de camiño',br:'Os Reis xa chegaron!',feitos:(a,b)=>`${a} de ${b} feitos`,novo:'Novo',ok:'Feito hoxe',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele e móbiles',mob:'Varios móbiles',rk:'Ver os rankings',rkt:'Rankings',xogar:'Xogar a ',mais:'Ata Reis van chegando máis.',nada:'Non hai nada con iso. Proba cunha soa palabra, como «mapa», «tele» ou «ópera».',carga:'Cargando…',erro:'Non se puido cargar a lista. Comproba a conexión e toca aquí para probar outra vez.',
- tr:'Minixogos na tele',dq:'Retos para coñecervos',ba:'Os móbiles na mesa',mo:'Un crime na casa'},
-es:{im:["Hoy, especial improvisación", "Los tiempos del show", "Ideas para la escena", "Música y sonidos", "Luces y gobos", "Buscar, de la A a la Z"],q:'¿Qué buscas?',todo:'A–Z',tt:'Todo, de la A a la Z',ts:n=>`${n} juegos y herramientas`,limpar:'Borrar',volver:'Volver',
- reto:['Reto de hoy','Uno por día','Cada día uno nuevo, igual para todo el mundo'],rapido:['Un minuto y listo','Partidas cortas','Partidas cortas, desde el primer toque'],calma:['Con calma','Para echar un rato','Historias, carreras y niveles'],xente:['Con gente','En casa o en línea','En la tele, en la mesa o cada cual en su móvil'],musica:['Música y escena','Ópera, oído e impro','Ópera, coro, oído, instrumentos'],ferramentas:['Herramientas','Cosas útiles','Sirven para algo, que también hace falta'],
- b:'El Belén',bt:'Los Reyes vienen de camino',br:'¡Los Reyes ya han llegado!',feitos:(a,b)=>`${a} de ${b} hechos`,novo:'Nuevo',ok:'Hecho hoy',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele y móviles',mob:'Varios móviles',rk:'Ver los rankings',rkt:'Rankings',xogar:'Jugar a ',mais:'Hasta Reyes van llegando más.',nada:'No hay nada con eso. Prueba con una sola palabra, como «mapa», «tele» u «ópera».',carga:'Cargando…',erro:'No se ha podido cargar la lista. Comprueba la conexión y toca aquí para probar otra vez.',
- tr:'Minijuegos en la tele',dq:'Retos para conoceros',ba:'Los móviles en la mesa',mo:'Un crimen en casa'},
-ca:{im:["Avui, especial improvisació", "Els temps del xou", "Idees per a l'escena", "Música i sons", "Llums i gobos", "Buscar, de la A a la Z"],q:'Què busques?',todo:'A–Z',tt:'Tot, de la A a la Z',ts:n=>`${n} jocs i eines`,limpar:'Esborrar',volver:'Tornar',
- reto:["Repte d'avui",'Un per dia','Cada dia un de nou, igual per a tothom'],rapido:['Un minut i llest','Partides curtes','Partides curtes, des del primer toc'],calma:['Amb calma','Per passar una estona','Històries, carreres i nivells'],xente:['Amb gent','A casa o en línia','A la tele, a taula o cadascú al seu mòbil'],musica:['Música i escena','Òpera, oïda i impro','Òpera, cor, oïda, instruments'],ferramentas:['Eines','Coses útils','Serveixen per a alguna cosa'],
- b:'El pessebre',bt:'Els Reis són de camí',br:'Els Reis ja han arribat!',feitos:(a,b)=>`${a} de ${b} fets`,novo:'Nou',ok:'Fet avui',min:t=>t===1?'1 minut':t>=30?'mitja hora':t+' minuts',tele:'Tele i mòbils',mob:'Diversos mòbils',rk:'Veure els rànquings',rkt:'Rànquings',xogar:'Jugar a ',mais:"Fins a Reis n'aniran arribant més.",nada:'No hi ha res amb això. Prova amb una sola paraula, com «mapa», «tele» o «òpera».',carga:'Carregant…',erro:"No s'ha pogut carregar la llista. Comprova la connexió i toca aquí per tornar-ho a provar.",
- tr:'Minijocs a la tele',dq:'Reptes per conèixer-vos',ba:'Els mòbils a taula',mo:'Un crim a casa'},
-eu:{im:["Gaur, inprobisazio berezia", "Ikuskizunaren denborak", "Eszenarako ideiak", "Musika eta soinuak", "Argiak eta goboak", "Bilatu, Atik Zra"],q:'Zer bilatzen duzu?',todo:'A–Z',tt:'Dena, Atik Zra',ts:n=>`${n} joko eta tresna`,limpar:'Ezabatu',volver:'Itzuli',
- reto:['Gaurko erronka','Bat egunean','Egunero berri bat, denontzat bera'],rapido:['Minutu batean','Partida laburrak','Partida laburrak, lehen ukitutik'],calma:['Lasai','Tarte bat pasatzeko','Istorioak, lasterketak eta mailak'],xente:['Jendearekin','Etxean edo sarean','Telebistan, mahaian edo nork bere mugikorrean'],musica:['Musika','Opera eta inpro','Opera, abesbatza, belarria, instrumentuak'],ferramentas:['Tresnak','Gauza erabilgarriak','Zerbaitetarako balio dute'],
- b:'Jaiotza',bt:'Erregeak bidean datoz',br:'Erregeak iritsi dira!',feitos:(a,b)=>`${b}tik ${a} eginda`,novo:'Berria',ok:'Gaur eginda',min:t=>t===1?'minutu 1':t>=30?'ordu erdi':t+' minutu',tele:'Telebista eta mugikorrak',mob:'Hainbat mugikor',rk:'Ikusi sailkapenak',rkt:'Sailkapenak',xogar:'Jokatu: ',mais:'Errege egunera arte gehiago iritsiko dira.',nada:'Ez dago horrelakorik. Saiatu hitz bakar batekin: «mapa», «tele» edo «opera».',carga:'Kargatzen…',erro:'Ezin izan da zerrenda kargatu. Egiaztatu konexioa eta ukitu hemen berriro saiatzeko.',
- tr:'Minijokoak telebistan',dq:'Elkar ezagutzeko',ba:'Mugikorrak mahaian',mo:'Krimen bat etxean'}};
+gl:{dt:d=>`${d} de xaneiro`,dias:'Os días',cen:'O centro',ant:'Día anterior',seg:'Día seguinte',as:h=>`Ás ${h}:00`,dia:d=>`Día ${d}`,q:n=>n?`Buscar en ${n} xogos e ferramentas`:'Buscar',fi:['Todo','Retos','Xogos','Ferramentas'],
+ le:{reto:'Un reto cada día',xente:'Para xogar con xente',so:'Para xogar pola túa conta',musica:'Música e ópera',ferr:'Ferramentas'},bel:'O Belén',belf:'Os Reis veñen de camiño polo Belén',pr:'Os cofres ábrense o día 6. ',prl:'Mentres, os Reis andan polo Belén',pe:'Toca un cofre para abrilo',cof:r=>`O cofre de ${r}`,abr:'Abrir',abe:'Aberto',sol:'O que sae cada día queda gardado no centro',
+ novo:'Novo',ok:'Feito',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele e móbiles',mob:'Varios móbiles',rk:'Ver os rankings',rkt:'Rankings',rk1:'Ranking',xogar:'Xogar a ',exp:n=>`Expediente n.º ${n}`,pec:'Pechar',limpar:'Borrar',
+ nada:'Non hai nada con iso. Proba cunha soa palabra, como «mapa», «tele» ou «ópera».',carga:'Cargando…',erro:'Non se puido cargar a lista. Comproba a conexión e toca aquí para probar outra vez.',
+ lv:'Levala ao teu inicio',lvx:'Leva ao teu inicio as que che gusten',lvt:n=>n?`${n}, na túa pantalla de inicio`:'As que che gusten, na túa pantalla de inicio',lvq:n=>`Gustouche ${n}?`,pc:'Ordenador',
+ ab1:n=>n?`Abre ${n}`:'Abre a que che guste',io:['Toca o botón de compartir. Se non o ves, está dentro dos tres puntos.','Baixa e toca «Engadir á pantalla de inicio»'],an:['Toca os tres puntos de arriba','Toca «Engadir á pantalla de inicio» ou «Instalar»'],or:['Preme Ctrl + D (ou ⌘ + D nun Mac)','Gárdaa na barra de marcadores'],ig:'Se viñeches dende Instagram ou WhatsApp, abre antes a páxina no teu navegador. Non ocupa sitio nin hai que baixar nada: é un acceso directo.'},
+es:{dt:d=>`${d} de enero`,dias:'Los días',cen:'El centro',ant:'Día anterior',seg:'Día siguiente',as:h=>`A las ${h}:00`,dia:d=>`Día ${d}`,q:n=>n?`Buscar en ${n} juegos y herramientas`:'Buscar',fi:['Todo','Retos','Juegos','Herramientas'],
+ le:{reto:'Un reto cada día',xente:'Para jugar con gente',so:'Para jugar por tu cuenta',musica:'Música y ópera',ferr:'Herramientas'},bel:'El Belén',belf:'Los Reyes vienen de camino por el Belén',pr:'Los cofres se abren el día 6. ',prl:'Mientras, los Reyes andan por el Belén',pe:'Toca un cofre para abrirlo',cof:r=>`El cofre de ${r}`,abr:'Abrir',abe:'Abierto',sol:'Lo que sale cada día queda guardado en el centro',
+ novo:'Nuevo',ok:'Hecho',min:t=>t===1?'1 minuto':t>=30?'media hora':t+' minutos',tele:'Tele y móviles',mob:'Varios móviles',rk:'Ver los rankings',rkt:'Rankings',rk1:'Ranking',xogar:'Jugar a ',exp:n=>`Expediente n.º ${n}`,pec:'Cerrar',limpar:'Borrar',
+ nada:'No hay nada con eso. Prueba con una sola palabra, como «mapa», «tele» u «ópera».',carga:'Cargando…',erro:'No se ha podido cargar la lista. Comprueba la conexión y toca aquí para probar otra vez.',
+ lv:'Llevarla a tu inicio',lvx:'Lleva a tu inicio las que te gusten',lvt:n=>n?`${n}, en tu pantalla de inicio`:'Las que te gusten, en tu pantalla de inicio',lvq:n=>`¿Te ha gustado ${n}?`,pc:'Ordenador',
+ ab1:n=>n?`Abre ${n}`:'Abre la que te guste',io:['Toca el botón de compartir. Si no lo ves, está dentro de los tres puntos.','Baja y toca «Añadir a pantalla de inicio»'],an:['Toca los tres puntos de arriba','Toca «Añadir a pantalla de inicio» o «Instalar»'],or:['Pulsa Ctrl + D (o ⌘ + D en un Mac)','Guárdala en la barra de marcadores'],ig:'Si has venido desde Instagram o WhatsApp, abre antes la página en tu navegador. No ocupa sitio ni hay que descargar nada: es un acceso directo.'},
+ca:{dt:d=>`${d} de gener`,dias:'Els dies',cen:'El centre',ant:'Dia anterior',seg:'Dia següent',as:h=>`A les ${h}:00`,dia:d=>`Dia ${d}`,q:n=>n?`Buscar en ${n} jocs i eines`:'Buscar',fi:['Tot','Reptes','Jocs','Eines'],
+ le:{reto:'Un repte cada dia',xente:'Per jugar amb gent',so:'Per jugar pel teu compte',musica:'Música i òpera',ferr:'Eines'},bel:'El pessebre',belf:'Els Reis són de camí pel pessebre',pr:"Els cofres s'obren el dia 6. ",prl:'Mentrestant, els Reis volten pel pessebre',pe:'Toca un cofre per obrir-lo',cof:r=>`El cofre de ${r}`,abr:'Obrir',abe:'Obert',sol:'El que surt cada dia queda desat al centre',
+ novo:'Nou',ok:'Fet',min:t=>t===1?'1 minut':t>=30?'mitja hora':t+' minuts',tele:'Tele i mòbils',mob:'Diversos mòbils',rk:'Veure els rànquings',rkt:'Rànquings',rk1:'Rànquing',xogar:'Jugar a ',exp:n=>`Expedient núm. ${n}`,pec:'Tancar',limpar:'Esborrar',
+ nada:'No hi ha res amb això. Prova amb una sola paraula, com «mapa», «tele» o «òpera».',carga:'Carregant…',erro:"No s'ha pogut carregar la llista. Comprova la connexió i toca aquí per tornar-ho a provar.",
+ lv:"Dur-la a l'inici",lvx:"Porta a l'inici les que t'agradin",lvt:n=>n?`${n}, a la pantalla d'inici`:"Les que t'agradin, a la pantalla d'inici",lvq:n=>`T'ha agradat ${n}?`,pc:'Ordinador',
+ ab1:n=>n?`Obre ${n}`:"Obre la que t'agradi",io:['Toca el botó de compartir. Si no el veus, és dins dels tres punts.',"Baixa i toca «Afegeix a la pantalla d'inici»"],an:['Toca els tres punts de dalt',"Toca «Afegeix a la pantalla d'inici» o «Instal·la»"],or:['Prem Ctrl + D (o ⌘ + D en un Mac)','Desa-la a la barra de marcadors'],ig:"Si vens d'Instagram o WhatsApp, obre abans la pàgina al navegador. No ocupa espai ni cal baixar res: és un accés directe."},
+eu:{dt:d=>`Urtarrilak ${d}`,dias:'Egunak',cen:'Zentroa',ant:'Aurreko eguna',seg:'Hurrengo eguna',as:h=>`${h}:00`,dia:d=>`${d}. eguna`,q:n=>n?`Bilatu ${n} joko eta tresnatan`:'Bilatu',fi:['Dena','Erronkak','Jokoak','Tresnak'],
+ le:{reto:'Erronka bat egunero',xente:'Jendearekin jokatzeko',so:'Zure kabuz jokatzeko',musica:'Musika eta opera',ferr:'Tresnak'},bel:'Jaiotza',belf:'Erregeak bidean datoz jaiotzan',pr:'Kutxak 6an irekiko dira. ',prl:'Bitartean, Erregeak jaiotzan dabiltza',pe:'Ukitu kutxa bat irekitzeko',cof:r=>`${r}: kutxa`,abr:'Ireki',abe:'Irekita',sol:'Egunero ateratzen dena zentroan gordetzen da',
+ novo:'Berria',ok:'Eginda',min:t=>t===1?'minutu 1':t>=30?'ordu erdi':t+' minutu',tele:'Telebista eta mugikorrak',mob:'Hainbat mugikor',rk:'Ikusi sailkapenak',rkt:'Sailkapenak',rk1:'Sailkapena',xogar:'Jokatu: ',exp:n=>`${n}. espedientea`,pec:'Itxi',limpar:'Ezabatu',
+ nada:'Ez dago horrelakorik. Saiatu hitz bakar batekin: «mapa», «tele» edo «opera».',carga:'Kargatzen…',erro:'Ezin izan da zerrenda kargatu. Egiaztatu konexioa eta ukitu hemen berriro saiatzeko.',
+ lv:'Eraman hasierako pantailara',lvx:'Eraman gustukoak hasierako pantailara',lvt:n=>n?`${n}, zure hasierako pantailan`:'Gustukoak, zure hasierako pantailan',lvq:n=>`${n} gustatu zaizu?`,pc:'Ordenagailua',
+ ab1:n=>n?`Ireki ${n}`:'Ireki gustukoa duzuna',io:['Ukitu partekatzeko botoia. Ikusten ez baduzu, hiru puntuen barruan dago.','Jaitsi eta ukitu «Gehitu hasierako pantailan»'],an:['Ukitu goiko hiru puntuak','Ukitu «Gehitu hasierako pantailan» edo «Instalatu»'],or:['Sakatu Ktrl + D (edo ⌘ + D Mac batean)','Gorde laster-marken barran'],ig:'Instagram edo WhatsApp bidez etorri bazara, ireki lehenengo orria nabigatzailean. Ez du lekurik hartzen eta ez da ezer deskargatu behar: lasterbide bat da.'}};
 const QN={'1 ou máis':['1 o más','1 o més','1 edo gehiago'],'Só ti':['Solo tú','Només tu','Zu bakarrik'],'1 ou 2':['1 o 2','1 o 2','1 edo 2'],'1 a 6':['1 a 6','1 a 6','1-6'],'1 a 4':['1 a 4','1 a 4','1-4'],'1 a 8':['1 a 8','1 a 8','1-8'],'3 a 12':['3 a 12','3 a 12','3-12'],'2 a 16':['2 a 16','2 a 16','2-16'],'4 a 20':['4 a 20','4 a 20','4-20'],'Ata 20':['Hasta 20','Fins a 20','20 arte'],'En grupo':['En grupo','En grup','Taldean'],'2, por quendas':['2, por turnos','2, per torns','2, txandaka'],'En comunidade':['En comunidad','En comunitat','Komunitatean'],'En equipo':['En equipo','En equip','Taldean']};
-// apartado: [id, cor, texto escuro?, que apps entran]
-const AP=[['reto','#edb953',1,a=>a.diario||a.d.includes('diarios')],['rapido','#5b86c9',0,a=>a.d.includes('urxencias')||(a.t&&a.t<=3&&a.d[0]!=='arquivo')],['calma','#1f5a50',0,a=>a.d.includes('longa')],['xente','#43367f',0,a=>a.d.includes('convivencia')||(a.g&&a.d[0]==='culturais'&&a.t>=10)],['musica','#8a2f42',0,a=>a.d.includes('culturais')||/teatro|impro/.test(a.k)],['ferramentas','#2f8f86',0,a=>a.d.includes('tecnica')]];
-const CATRO=[['tr','Trangalladas','#edb953',1],['dq','De quen vés sendo','#3a2f6e'],['ba','Barullo','#4a6fb0'],['mo','Foi o mordomo','#1f4a45']];
 const I={xente:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="4.600" r="3.100"/><path d="M2 14.600c0-3.400 2.600-5.600 6-5.600s6 2.200 6 5.600z"/></svg>',tempo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.200"/><path d="M8 4.400V8l2.400 1.700"/></svg>',tele:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.600" y="3" width="12.800" height="8.400" rx="1"/><path d="M5.500 14h5"/></svg>',copa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12v2h4v4a5 5 0 0 1-5 5 6 6 0 0 1-3.500 2.700V18H17v4H7v-4h3.500v-2.300A6 6 0 0 1 7 13a5 5 0 0 1-5-5V4h4zM4 6v2a3 3 0 0 0 2 2.800V6zm16 0h-2v4.800A3 3 0 0 0 20 8z"/></svg>',
  frecha:'<svg viewBox="0 0 11 20" aria-hidden="true"><path d="M1.500 1.500L9.500 10L1.500 18.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',atras:'<svg viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2L2 11l9 9"/></svg>',x:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'};
+Object.assign(I,{dir:'<svg viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l9 9-9 9"/></svg>',
+cax:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/><path d="M6.500 9h2M15.500 9h2M6.500 18h2M15.500 18h2" stroke-linecap="round"/></svg>',
+arq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.500h16v19H4zM4 8.800h16M4 15.200h16"/><path d="M10 5.700h4M10 12h4M10 18.400h4" stroke-linecap="round"/></svg>',
+lupa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg>',
+ini:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5.500" y="2" width="13" height="20" rx="2.500"/><path d="M12 8v7M8.500 11.500h7"/></svg>',
+comp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 9H5.500v12h13V9H16M12 15V2.500M8 6l4-3.700L16 6"/></svg>',mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+ptos:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="12" cy="19" r="2.200"/></svg>',estr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.800l2.900 6 6.500.9-4.700 4.600 1.100 6.500L12 17.700l-5.800 3.100 1.100-6.500L2.600 9.700l6.500-.9z"/></svg>'});
 const VER=new URLSearchParams(location.search).get('ver'),DESF=VER?Date.parse(VER+(VER.length>10?':00+01:00':'T12:00:00+01:00'))-Date.now():0,agora=()=>Date.now()+DESF;
 let L='gl';try{L=localStorage.getItem('cag-lingua')||'gl'}catch(_){} if(!T[L])L='gl';
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},
 plano=s=>s.toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ').replace(/[\u0300-\u036f\u00AD]/g,''),hoxe=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date(agora()));
-let APPS=null,ERRO=false,CLICS={},por={};
+let APPS=null,TODAS=null,ERRO=false,CLICS={},por={};
+const REI6=Date.parse('2027-01-06T00:00:00+01:00'),XAN=d=>Date.parse(`2027-01-0${d}T00:00:00+01:00`),KR='cag-reis-2027',iL=()=>li.indexOf(L),li=Object.keys(NOMES);
 /* ---------- datos: APPS, LOGOS e calendario saen de index.html ---------- */
 function anaco(s,ini,fin){const i=s.indexOf(ini);if(i<0)throw Error(ini);const a=i+ini.length-1;return Function('return ('+s.slice(a,s.indexOf(fin,a)+fin.length-1)+')')()}
 async function cargar(){ERRO=false;try{const r=await fetch('/index.html',{cache:'no-cache'});if(!r.ok)throw Error(r.status);const s=await r.text(),logos=anaco(s,'const LOGOS = {','\n};'),adv=anaco(s,'const ADVENTO = [','];'),HO=anaco(s,'const HORAS = {','},'),nad=anaco(s,'const NADAL = {','\n};'),lim=n=>n.replace(/\u00AD/g,''),sae={};
- adv.forEach((n,i)=>sae[lim(n)]=Date.parse(`2026-12-${String(i+1).padStart(2,'0')}T00:00:00+01:00`));nad.arbore.forEach(([n])=>sae[n]=Date.parse('2026-12-25T00:00:00+01:00'));
+ adv.forEach((n,i)=>sae[lim(n)]=Date.parse(`2026-12-${String(i+1).padStart(2,'0')}T00:00:00+01:00`));nad.arbore.forEach(([n],i)=>sae[n]=Date.parse('2026-12-25T00:00:00+01:00')+i);
  for(const k in nad.dias)nad.dias[k].forEach((n,i,l)=>sae[n]=Date.parse(`${k[0]==='1'?2026:2027}-${k}T00:00:00+01:00`)+(HO[k]?HO[k][i]*36e5:i*864e5/l.length));
- nad.reis.forEach(c=>c[4].forEach(n=>sae[n]=Date.parse('2027-01-06T00:00:00+01:00')));
- const t=agora();APPS=anaco(s,'const APPS = [','\n];').filter(a=>!a.encamino).map(a=>{const id=lim(a.nome),f=FICHAS[id]||{d:['arquivo'],f:a.desc||'',q:'',t:0,k:''};return{...a,id,...f,img:a.logo||logos[a.nome]||'',sae:sae[id]??Date.parse('2027-01-07T00:00:00+01:00')}}).filter(a=>a.sae<=t);
- por={};for(const a of APPS){por[a.id]=a;a.pl=plano(a.id);a.bus=' '+plano([a.id,a.f,a.desc||'',a.k,...(window.FRASES[a.id]||[]),a.diario?'diario reto hoxe hoy avui gaur':'',a.g?'grupo amigos familia multixogador multijugador xente gente':'',a.ranking?'ranking':'',a.e==='tele'?'tele television':''].join(' ')).replace(/[^a-zñ0-9&]+/g,' ')+' '}
- pinta();fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_estatisticas',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.clics){for(const c of r.clics)CLICS[c.nome]=c.n;if(scrollY<30&&!$('#q').value)pinta()}}).catch(()=>{})
+ const cof={};nad.reis.forEach((c,j)=>c[4].forEach((n,i)=>{sae[n]=REI6+j*10+i;cof[n]=c[0]}));
+ TODAS=anaco(s,'const APPS = [','\n];').filter(a=>!a.encamino).map(a=>{const id=lim(a.nome),f=FICHAS[id]||{d:['arquivo'],f:a.desc||'',q:'',t:0,k:''};return{...a,id,...f,cof:cof[id],img:a.logo||logos[a.nome]||'',sae:sae[id]??Date.parse('2027-01-07T00:00:00+01:00')}}).sort((a,b)=>a.sae-b.sae);
+ TODAS.forEach((a,i)=>{a.num=i+1;a.gr=a.d.includes('tecnica')?'ferr':a.diario?'reto':a.d[0]==='convivencia'?'xente':a.d[0]==='culturais'?'musica':'so'});
+ TODAS.push({id:'O Belén',nome:'O Belén',bel:1,url:'/?belen',cor:'#17683f',img:'/noitevella/belen.webp',sae:0,gr:'so',d:['longa'],f:'',q:'',t:0,k:'belen nadal navidad pesebre pessebre jaiotza reis reyes cofres'});
+ for(const a of TODAS){a.pl=plano(a.id);a.bus=' '+plano([a.id,a.f,a.desc||'',a.k,...(window.FRASES[a.id]||[]),a.diario?'diario reto hoxe hoy avui gaur':'',a.g?'grupo amigos familia multixogador multijugador xente gente':'',a.ranking?'ranking':'',a.e==='tele'?'tele television':'',a.gr==='ferr'?'ferramenta herramienta eina tresna':''].join(' ')).replace(/[^a-zñ0-9&]+/g,' ')+' '}
+ pinta();fetch('https://pmvbllviitutbnoqpnrs.supabase.co/rest/v1/rpc/cag_estatisticas',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.clics)for(const c of r.clics)CLICS[c.nome]=c.n}).catch(()=>{})
 }catch(e){ERRO=true;pinta()}}
-const clave=a=>a.pl.replace(/^[^a-zñ0-9]+/,''),az=(x,y)=>clave(x).localeCompare(clave(y),'gl',{numeric:true}),pop=(x,y)=>(CLICS[y.nome]||0)-(CLICS[x.nome]||0)||az(x,y),feito=a=>a.diario&&(ler('cagando-visitas',{})[a.nome]===hoxe()),novo=a=>agora()-a.sae<2.5*864e5,li=Object.keys(NOMES);
-const ligaz=a=>`href="${esc(a.url)}" data-nome="${esc(a.nome)}" target="_blank" rel="noopener"`;
-function fila(a,t){const k=li.indexOf(L)-1,fr=L==='gl'?a.f:(window.FRASES[a.id]||[])[k]||a.f,q=L==='gl'?a.q:(QN[a.q]||[])[k]||a.q,dt=[];if(q)dt.push(`<span>${I.xente}${esc(q)}</span>`);if(a.t)dt.push(`<span>${I.tempo}${t.min(a.t)}</span>`);if(a.e)dt.push(`<span>${I.tele}${a.e==='tele'?t.tele:t.mob}</span>`);
- return`<li class="li"><a ${ligaz(a)} style="--c:${esc(a.cor)}"><img src="${esc(a.img)}" alt="" loading="lazy"><span class="tx"><b>${esc(a.id)}${feito(a)?`<i class="ok">${t.ok}</i>`:novo(a)?`<i>${t.novo}</i>`:''}</b><span class="fr">${esc(fr)}</span>${dt.length?`<span class="dt">${dt.join('')}</span>`:''}</span></a></li>`}
-const espera=t=>ERRO?`<button type="button" class="nota" data-outra style="width:100%">${t.erro}</button>`:`<p class="nota" role="status">${t.carga}</p>`;
+// o que xa saíu. O 6 de xaneiro, o que vai nun cofre espera a que o abras; dende o 7 está todo
+function aldia(){if(!TODAS)return;const t=agora(),ab=ler(KR,{}),re=hoxe()==='2027-01-06';APPS=TODAS.filter(a=>a.sae<=t&&!(re&&a.cof&&!ab[a.cof]));por={};for(const a of APPS)por[a.id]=a}
+const clave=a=>a.pl.replace(/^[^a-zñ0-9]+/,''),az=(x,y)=>clave(x).localeCompare(clave(y),'gl',{numeric:true}),pop=(x,y)=>(CLICS[y.nome]||0)-(CLICS[x.nome]||0)||az(x,y),feito=a=>a.diario&&(ler('cagando-visitas',{})[a.nome]===hoxe()),novo=a=>a.sae&&agora()-a.sae<1.5*864e5;
+const ligaz=a=>`href="${esc(a.url)}" data-nome="${esc(a.nome)}"`+(a.bel?'':' target="_blank" rel="noopener"');
+const nomeDe=(a,t)=>a.bel?t.bel:a.nome,frase=a=>a.bel?T[L].belf:L==='gl'?a.f:(window.FRASES[a.id]||[])[iL()-1]||a.f;
+const espera=t=>ERRO?`<button type="button" class="nota" data-outra>${t.erro}</button>`:`<p class="nota" role="status">${t.carga}</p>`;
+/* ---------- os días ---------- */
+const dHoxe=()=>{const t=agora();for(let d=6;d>1;d--)if(t>=XAN(d))return d;return 1},posto=()=>{const m=/^#dia-([1-6])$/.exec(location.hash);return m?+m[1]:location.hash?0:agora()<XAN(7)?dHoxe():0};
+const saiu=(d,h)=>agora()>=XAN(d)+h*36e5;
+// celas do caixón en % : [x, y, ancho, alto]; etiqueta [cx, cy, ancho]
+const CEL=[[4.500,3.900,45,46],[50.500,3.900,45,46],[4.500,50.200,45,46],[50.500,50.200,45,46]],ETQ=[[27.300,43.200,36],[72.700,43.200,36],[27.300,89.300,36],[72.700,89.300,36]];
+let ultimo=0;
+function dia(d,t){const D=DIAS[d],k=iL(),tres=D.a.length===3;let h='',pe='';
+ if(d===6){const re=agora()>=REI6,ab=re?ler(KR,{}):{};h=`<img src="/xogos/d6-0.webp?v=1" alt="">`;REIS.forEach(([id,n],i)=>{const x=i*32.300+3.500;if(ab[id])h+=`<img src="/xogos/d6-1.webp?v=1" alt="" style="clip-path:inset(0 ${100-x-31}% 0 ${x}%)">`;
+   h+=`<button type="button" class="ob" ${re?`data-cofre="${id}"`:'disabled'} style="left:${x}%;top:4%;width:31%;height:92%" aria-label="${t.cof(n[k])}"></button><span class="rn" style="left:${19.600+i*30.400}%">${n[k]}${re?`<small>${ab[id]?t.abe:t.abr}</small>`:''}</span>`});
+   pe=re?(REIS.every(r=>ab[r[0]])?t.sol:t.pe):`${t.pr}<a href="/?belen">${t.prl}</a>`}
+ else{const s=D.a.map(a=>saiu(d,a[2]));h=s.some(x=>!x)?`<img src="/xogos/d${d}-0.webp?v=1" alt="">`:'';
+  if(s.every(x=>x))h=`<img src="/xogos/d${d}-1.webp?v=1" alt="">`;
+  D.a.forEach(([n,u,hr,tx],i)=>{let[x,y,w,a]=CEL[i],[ex,ey,ew]=ETQ[i];if(tres&&i===2){x=4.500;w=91;ex=50;ew=43}
+   if(s[i]&&!s.every(x=>x))h+=`<img src="/xogos/d${d}-1.webp?v=1" alt="" style="clip-path:inset(${y}% ${100-x-w}% ${100-y-a}% ${x}%)">`;
+   h+=`<span class="et${n.length>15?' lg':''}" style="--x:${ex}%;--y:${ey}%;--a:${ew}%">${s[i]?`<b>${esc(n)}</b><small>${tx[k]}</small>`:`<b>${t.as(hr)}</b><small>${t.dia(d)}</small>`}</span>`;
+   if(s[i])h+=`<a class="ob" href="${u}" data-nome="${esc(n)}" target="_blank" rel="noopener" aria-label="${esc(n)}: ${tx[k]}" style="left:${x}%;top:${y}%;width:${w}%;height:${a}%"></a>`});
+  pe=d<=dHoxe()?`<button type="button" data-levar="">${t.lvx}</button>`:''}
+ return`<div class="pd"><button type="button" class="fl" data-ir="${d-1}" aria-label="${t.ant}"${d===1?' disabled':''}>${I.atras}</button><div><p>${t.dt(d)}</p><h2>${D.t[k]}</h2></div><button type="button" class="fl" data-ir="${d+1}" aria-label="${t.seg}"${d===6?' disabled':''}>${I.dir}</button></div><div class="cx"><div class="ca${ultimo&&ultimo!==d?' ent':''}" style="--d:${ultimo>d?-60:60}px">${h}</div></div><p class="pe">${pe}</p>`}
+function ir(d){if(d<1||d>6)return;history.replaceState(null,'',(d===dHoxe()&&agora()<XAN(7))?location.pathname+location.search:'#dia-'+d);pinta()}
+function axusta(){const c=$('.cx');if(c){const h=c.clientHeight-12;c.firstChild.style.setProperty('--w',Math.floor(h*1000/1164)+'px')}}
+addEventListener('resize',axusta);
+/* ---------- o centro ---------- */
+const LES=['reto','xente','so','musica','ferr'],FIL=[['centro',LES],['centro-retos',['reto']],['centro-xogos',['xente','so','musica','reto']],['centro-ferramentas',['ferr']]];
+const item=(a,t)=>`<button type="button" class="it" data-f="${esc(a.id)}"><img src="${esc(a.img)}" alt="" loading="lazy" style="--c:${esc(a.cor)}"><span${/\S{12,}/.test(a.id)?' class="lg"':''}>${esc(nomeDe(a,t))}</span>${feito(a)?`<em class="ok">${t.ok}</em>`:novo(a)?`<em>${t.novo}</em>`:''}</button>`;
+function centro(t,f){if(!APPS)return espera(t);return f[1].map(g=>{const l=APPS.filter(a=>a.gr===g).sort(az);return l.length?`<section class="le"><h2>${t.le[g]}<i>${l.length}</i></h2><div class="gr">${l.map(a=>item(a,t)).join('')}</div></section>`:''}).join('')+(f[0]==='centro-ferramentas'?'':`<button type="button" class="cp" id="verrk">${I.copa}${t.rk}</button>`)+`<button type="button" class="cp cl" data-levar="">${I.ini}${t.lvx}</button>`}
 function buscar(txt,t){if(!APPS)return espera(t);const B=new Set('a o as os un unha de do da e y i en no na con para que el la los las xogo juego joc app'.split(' '));let p=plano(txt).split(/[^a-zñ0-9&]+/).filter(Boolean);const u=p.filter(w=>!B.has(w));if(u.length)p=u;
  const pt=a=>{let n=0;for(const w of p){if(clave(a).startsWith(w))n+=8;else if(a.pl.includes(w))n+=5;else if(a.bus.includes(' '+w))n+=2;else return 0}return n},r=APPS.map(a=>[pt(a),a]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]||pop(x[1],y[1]));
- return r.length?`<ul>${r.map(x=>fila(x[1],t)).join('')}</ul>`:`<p class="nota">${t.nada}</p>`}
-function casa(t){return`<nav class="aps">${AP.map(([id,c,o,f])=>{let s=t[id][1];if(id==='reto'&&APPS){const d=APPS.filter(f),n=d.filter(feito).length;if(n)s=t.feitos(n,d.length)}return`<a class="ap${o?' osc':''}" style="--c:${c}" href="#${id}"><img src="/xogos/a-${id}.webp?v=1" alt=""><span><b>${t[id][0]}</b><small>${s}</small></span></a>`}).join('')}</nav>`}
-/* especial improvisación: [app, url, cor da etiqueta, xiro, left, top, width, height (en % da escena)] */
-const IMPRO=[['Escaleta','https://escaletasimpro.vercel.app','ve',-1.5,11,36,37,30.5],['ImproApp','https://improapp.vercel.app','vd',1.2,54,32,37,32.5],['Son do show','https://sondoxou.vercel.app','az',-1,10,67,38,27.5],['Goboteca','https://goboteca.vercel.app','',1,56,66,34,33]];
-const ESPECIAL=()=>hoxe()==='2027-01-02';
-function impro(t){return`<div class="esc"><img src="/xogos/impro-off.webp?v=1" alt=""><img class="on" src="/xogos/impro-on.webp?v=1" alt="Impro"><h2>${t.im[0]}</h2>${IMPRO.map(([n,u,c,r,x,y,w,h],i)=>`<a class="ob" href="${u}" data-nome="${n}" target="_blank" rel="noopener" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--r:${r}deg"><span class="dy ${c}">${n}</span><small>${t.im[i+1]}</small></a>`).join('')}</div>
-<nav class="cintas">${AP.map((a,i)=>`<a class="ci" href="#${a[0]}" style="--r:${[-.7,.5,-.3,.6,-.5,.4][i]}deg">${t[a[0]][0]}</a>`).join('')}<a class="ci am" href="/?belen" style="--r:-.4deg">${t.b}</a><a class="ci ros" href="#todo" style="--r:.5deg">${t.im[5]}</a></nav>`}
-const volve=t=>`<a class="volve" href="#" aria-label="${t.volver}">${I.atras}</a>`;
-function apartado(id,t){const A=AP.find(x=>x[0]===id);
- if(!A){let l='',ant='';if(APPS)for(const a of[...APPS].sort(az)){let c=clave(a)[0].toUpperCase();if(/\d/.test(c))c='0–9';if(c!==ant)l+=`<li class="letra">${ant=c}</li>`;l+=fila(a,t)}
-  return`<div class="cab sen osc" style="--c:#ffcf4a;min-height:72px">${volve(t)}<div class="tx"><h2>${t.tt}</h2>${APPS?`<p>${t.ts(APPS.length)}</p>`:''}</div></div>${APPS?`<ul>${l}</ul>`:espera(t)}`}
- const cab=`<div class="cab${A[2]?' osc':''}" style="--c:${A[1]}">${volve(t)}<div class="tx"><h2>${t[id][0]}</h2><p>${t[id][2]}</p></div><div class="im"><img src="/xogos/a-${id}.webp?v=1" alt=""></div></div>`;
- if(!APPS)return cab+espera(t);let l=APPS.filter(A[3]).sort(pop),ex='';
- if(id==='reto'){l.sort((a,b)=>feito(a)-feito(b));ex=`<button type="button" class="copa" id="verrk">${I.copa}${t.rk}</button>`}
- if(id==='xente'){const q=CATRO.filter(c=>por[c[1]]);ex=`<div class="catro">${q.map(([k,n,c,o])=>`<a class="x${o?' osc':''}" style="--c:${c}" ${ligaz(por[n])}><span><b>${n}</b><small>${t[k]}</small></span><img src="/xogos/${k}.webp?v=2" alt=""></a>`).join('')}</div>`;l=l.filter(a=>!q.some(c=>c[1]===a.id))}
- return cab+ex+`<ul>${l.map(a=>fila(a,t)).join('')}</ul>${agora()<Date.parse('2027-01-06T00:00:00+01:00')?`<p class="nota">${t.mais}</p>`:''}`}
-function pinta(){const t=T[L],q=$('#q'),v=q.value.trim(),h=location.hash.slice(1),en=!v&&!h;document.documentElement.lang=L;const esp=en&&ESPECIAL();document.body.classList.toggle('casa',en&&!esp);document.body.classList.toggle('impro',esp);q.placeholder=t.q;q.setAttribute('aria-label',t.q);$('#limpar').hidden=!v;$('#limpar').setAttribute('aria-label',t.limpar);$('#todo').textContent=t.todo;$('#todo').setAttribute('aria-label',t.tt);$('#todo').hidden=!v&&h==='todo';
-$('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${li.filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
-if(!(esp&&$('.esc')&&$('.esc').dataset.l===L)){$('#m').innerHTML=v?buscar(v,t):h?apartado(h,t):esp?impro(t):casa(t);if(esp)$('.esc').dataset.l=L}
-$('#bel').innerHTML=`<img src="/noitevella/belen.webp" alt=""><span><b>${t.b}</b><small>${agora()<Date.parse('2027-01-06T00:00:00+01:00')?t.bt:t.br}</small></span>${I.frecha}`;$('#bel').hidden=!en&&!!v}
-function rankings(){const t=T[L],d=$('#rk'),l=APPS.filter(a=>a.ranking).sort(pop);if(!l.length)return;let el=ler('cagando-ranking-elixido',null);if(!l.some(a=>a.nome===el))el=l[0].nome;
+ return r.length?`<ul>${r.map(([,a])=>`<li class="li"><button type="button" data-f="${esc(a.id)}"><img src="${esc(a.img)}" alt="" style="--c:${esc(a.cor)}"><span><b>${esc(nomeDe(a,t))}</b><span>${esc(frase(a))}</span></span></button></li>`).join('')}</ul>`:`<p class="nota">${t.nada}</p>`}
+function pinta(){aldia();const t=T[L],d=posto(),m=$('#m');document.documentElement.lang=L;document.body.classList.toggle('dias',!!d);
+ $('#ban').innerHTML=`<button type="button" aria-label="Idioma: ${NOMES[L]}">${BANDEIRAS[L]}</button><div>${li.filter(k=>k!==L).map(k=>`<button type="button" data-l="${k}">${BANDEIRAS[k]}${NOMES[k]}</button>`).join('')}</div>`;
+ $('#ps').innerHTML=`<a href="#dia-${dHoxe()}"${d?' aria-current="page"':''}>${I.cax}${t.dias}</a><a href="#centro"${d?'':' aria-current="page"'}>${I.arq}${t.cen}</a>`;
+ if(d){const h=dia(d,t),c=d+L+h.length+h.replace(/ ent"/,'"').replace(/--d:-?\d+px/,'');if(m.dataset.c!==c){m.dataset.c=c;m.innerHTML=h}ultimo=d;axusta();[d-1,d+1].forEach(x=>{if(DIAS[x]&&x>0){const s=x<6&&DIAS[x].a.every(a=>saiu(x,a[2]))?1:0;new Image().src=`/xogos/d${x}-${s}.webp?v=1`}});return}
+ m.dataset.c='';ultimo=0;const f=FIL.find(x=>'#'+x[0]===location.hash)||FIL[0];let q=$('#q');
+ if(!q||m.dataset.l!==L){const vv=q?q.value:'';m.innerHTML=`<div class="cen"><p class="sig">${'Centro Avanzado Global de Absurdas Necesidades e Dinámicas Ociosas'.replace(/\b([CAGND]|O(?=c))(?=[a-zá])/g,'<b>$1</b>')}</p><div class="fx"><label>${I.lupa}<input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="limpar" aria-label="${t.limpar}" hidden>${I.x}</button></label><nav class="fi" id="fi"></nav></div><div id="r"></div></div>`;m.dataset.l=L;q=$('#q');q.value=vv}
+ q.placeholder=t.q(APPS?APPS.length:0);q.setAttribute('aria-label',q.placeholder);$('#limpar').hidden=!q.value;const v=q.value.trim();
+ $('#fi').innerHTML=FIL.map((x,i)=>`<a href="#${x[0]}"${!v&&x===f?' aria-current="true"':''}>${t.fi[i]}</a>`).join('');$('#r').innerHTML=v?buscar(v,t):centro(t,f)}
+/* ---------- fichas ---------- */
+const SH=()=>$('#sh');function mostra(h){const d=SH();d.innerHTML=`<button type="button" class="px" data-pecha aria-label="${T[L].pec}">${I.x}</button>`+h;if(!d.open)d.showModal();d.scrollTop=0}
+function ficha(a){const t=T[L],q=L==='gl'?a.q:(QN[a.q]||[])[iL()-1]||a.q,dt=[];if(q)dt.push(`<span>${I.xente}${esc(q)}</span>`);if(a.t)dt.push(`<span>${I.tempo}${t.min(a.t)}</span>`);if(a.e)dt.push(`<span>${I.tele}${a.e==='tele'?t.tele:t.mob}</span>`);
+ mostra(`<div class="tp"><img class="gi" src="${esc(a.img)}" alt="" style="--c:${esc(a.cor)}"><div>${a.num?`<p class="nn">${t.exp(a.num)}</p>`:''}<h3>${esc(nomeDe(a,t))}</h3><p class="fr">${esc(frase(a))}</p></div></div>${dt.length?`<p class="dt">${dt.join('')}</p>`:''}<a class="ab" ${ligaz(a)}>${t.abr}</a>${a.bel?'':`<div class="du">${a.ranking?`<button type="button" data-rk="${esc(a.nome)}">${I.copa}${t.rk1}</button>`:''}<button type="button" data-levar="${esc(a.id)}">${I.ini}${t.lv}</button></div>`}`)}
+const SIS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?'io':/Android/.test(navigator.userAgent)?'an':'or';
+function levar(id,s=SIS()){const t=T[L],a=por[id],ic={io:[I.comp,I.mais],an:[I.ptos,I.ini],or:[I.estr,'']}[s];
+ mostra(`<div class="tp">${a?`<img class="gi" src="${esc(a.img)}" alt="" style="--c:${esc(a.cor)}">`:''}<h3>${esc(t.lvt(a?a.id:''))}</h3></div><div class="sis">${[['io','iPhone'],['an','Android'],['or',t.pc]].map(([k,n])=>`<button type="button" data-sis="${k}" data-id="${esc(id)}" aria-pressed="${k===s}">${n}</button>`).join('')}</div><ol><li><span>${esc(t.ab1(a?a.id:''))}</span></li>${t[s].map((x,i)=>`<li><span>${x}</span>${ic[i]}</li>`).join('')}</ol>${s==='or'?'':`<p class="av">${t.ig}</p>`}${a?`<a class="ab" ${ligaz(a)}>${t.ab1(esc(a.id))}</a>`:''}`)}
+function cofre(id){const ab=ler(KR,{});if(!ab[id]){ab[id]=1;try{localStorage.setItem(KR,JSON.stringify(ab))}catch(_){}}pinta();if(!TODAS)return;const t=T[L],r=REIS.find(x=>x[0]===id);setTimeout(()=>mostra(`<h3 style="padding-right:40px">${t.cof(r[1][iL()])}</h3><div class="gr">${TODAS.filter(a=>a.cof===id).map(a=>item(a,t).replace(/<em.*?<\/em>/,'')).join('')}</div>`),350)}
+function rankings(n0){const t=T[L],d=$('#rk'),l=APPS.filter(a=>a.ranking).sort(pop);if(!l.length)return;let el=n0||ler('cagando-ranking-elixido',null);if(!l.some(a=>a.nome===el))el=l[0].nome;
  d.innerHTML=`<div class="rc">${t.rkt}<button type="button" aria-label="${t.volver}">${I.x}</button></div><div class="rs">${l.map(a=>`<button type="button" data-n="${esc(a.nome)}" aria-label="${esc(a.id)}" style="--c:${esc(a.cor)}"><img src="${esc(a.img)}" alt=""></button>`).join('')}</div><iframe title="${t.rkt}" referrerpolicy="no-referrer"></iframe><a class="ir" target="_blank" rel="noopener"></a>`;
  const pon=n=>{const a=l.find(x=>x.nome===n);d.querySelectorAll('[data-n]').forEach(b=>{const s=b.dataset.n===n;b.setAttribute('aria-pressed',s);if(s)b.scrollIntoView({inline:'center',block:'nearest'})});d.querySelector('iframe').src=a.ranking;const x=d.querySelector('.ir');x.href=a.url;x.dataset.nome=a.nome;x.textContent=t.xogar+a.id;try{localStorage.setItem('cagando-ranking-elixido',JSON.stringify(n))}catch(_){}};
  d.onclick=e=>{const b=e.target.closest('[data-n]');if(b&&b.tagName==='BUTTON')pon(b.dataset.n);else if(e.target===d||e.target.closest('.rc button'))d.close()};d.onclose=()=>d.innerHTML='';d.showModal();pon(el)}
-$('#ban').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('cag-lingua',L)}catch(_){}$('#ban').classList.remove('on');pinta()}else $('#ban').classList.toggle('on')};
-document.addEventListener('click',e=>{if(!e.target.closest('#ban'))$('#ban').classList.remove('on');if(e.target.closest('#verrk'))rankings();if(e.target.closest('[data-outra]')){ERRO=false;pinta();cargar()}
- const v=e.target.closest('a[href="#"]');if(v){e.preventDefault();$('#q').value='';if(location.hash){if(DENTRO)history.back();else{history.pushState(null,'',location.pathname+location.search);pinta();scrollTo(0,0)}}else{pinta();scrollTo(0,0)}}});
-let DENTRO=0,tq=0;addEventListener('popstate',()=>{if(!location.hash){$('#q').value='';pinta()}});addEventListener('hashchange',e=>{DENTRO=location.hash&&!new URL(e.oldURL).hash?1:0;$('#q').value='';pinta();scrollTo(0,0)});
-$('#q').oninput=()=>{clearTimeout(tq);tq=setTimeout(pinta,80)};$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};$('#limpar').onclick=()=>{$('#q').value='';pinta();$('#q').focus()};
-addEventListener('pageshow',e=>{if(e.persisted)pinta()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&APPS&&!$('#rk').open){const y=scrollY;pinta();scrollTo(0,y)}});
+$('#ban').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('cag-lingua',L)}catch(_){}$('#ban').classList.remove('on');$('#lev').hidden=true;pinta()}else $('#ban').classList.toggle('on')};
+let saidas=null;
+document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let x;if(!c('#ban'))$('#ban').classList.remove('on');
+ if(c('#verrk'))rankings();else if(x=c('[data-rk]')){SH().close();rankings(x.dataset.rk)}else if(c('[data-outra]')){ERRO=false;pinta();cargar()}
+ else if(x=c('[data-ir]'))ir(+x.dataset.ir);else if(x=c('[data-cofre]'))cofre(x.dataset.cofre);else if(x=c('[data-f]')){const a=por[x.dataset.f];if(a)ficha(a)}
+ else if(x=c('[data-levar]')){$('#lev').hidden=true;levar(x.dataset.levar)}else if(x=c('[data-sis]'))levar(x.dataset.id,x.dataset.sis);else if(c('[data-pecha]')||e.target===SH())SH().close();
+ else if(c('#limpar')){$('#q').value='';pinta();$('#q').focus()}else if(c('[data-non]'))$('#lev').hidden=true;
+ if(c('#fi a')){$('#q').value='';if(c('a').getAttribute('href')===location.hash){e.preventDefault();pinta()}}
+ if((x=c('a[data-nome]'))&&x.target==='_blank'&&!c('#sh'))saidas=x.dataset.nome;});
+let tq=0;document.addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(tq);tq=setTimeout(pinta,80)}});document.addEventListener('keydown',e=>{if(e.target.id==='q'){if(e.key==='Enter')e.target.blur();return}const d=posto();if(d&&!SH().open&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))ir(d+(e.key==='ArrowLeft'?-1:1))});
+{let x0=null,y0=0;const m=$('#m');m.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const d=posto();if(x0===null||!d)return;const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;if(Math.abs(x)>55&&Math.abs(x)>2*Math.abs(y))ir(d+(x<0?1:-1))},{passive:true})}
+addEventListener('hashchange',e=>{const c=h=>/#centro/.test(h);if(SH().open)SH().close();pinta();if(!(c(e.oldURL)&&c(e.newURL)))scrollTo(0,0);else if(scrollY>60)scrollTo(0,60)});
+// ao volver dunha app, unha vez por app: convidar a levala ao inicio
+function volta(){if(!saidas)return;const n=saidas;saidas=null;const k=ler('cag-levar',[]);if(k.includes(n))return;const a=(TODAS||[]).find(x=>x.nome===n||x.id===n);if(!a)return;k.push(n);try{localStorage.setItem('cag-levar',JSON.stringify(k))}catch(_){}const t=T[L],l=$('#lev');l.innerHTML=`<img src="${esc(a.img)}" alt=""><button type="button" class="s" data-levar="${esc(a.id)}"><span>${esc(t.lvq(a.id))}<b>${t.lv}</b></span></button><button type="button" class="p" data-non aria-label="${t.pec}">${I.x}</button>`;l.hidden=false}
+addEventListener('pageshow',e=>{if(e.persisted)pinta()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!SH().open&&!$('#rk').open)pinta();volta()}});setInterval(()=>{if(!document.hidden&&posto())pinta()},20000);
 const CHAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtdmJsbHZpaXR1dGJub3FwbnJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MTE3NTAsImV4cCI6MjEwNTM4Nzc1MH0.5WMnLv9oY3PXXLjCrxukt6qu2xkNwOvrkbcxYqUrdgo';
 pinta();cargar();
 // contas: a visita do día e os xogos abertos, coma na portada de sempre
